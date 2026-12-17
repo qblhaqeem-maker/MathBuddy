@@ -15,6 +15,8 @@ const translations = {
     btn_start: "Mula Latihan →",
     btn_open_notes: "Buka Nota →",
     footer_text: "MathBuddy: Media Pembelajaran Interaktif STEM (Matematik Tahun 4 KSSR)",
+	footer_team: "Pasukan Pembangun",
+	footer_back_hub: "Kembali ke Hab Utama",
     brand_name: "MathBuddy Adventure",
     brand_sub: "Pusat Ilmu Matematik",
 
@@ -111,7 +113,9 @@ const translations = {
     nav_menu: "← Main Menu",
     btn_start: "Start Practice →",
     btn_open_notes: "Open Notes →",
-    footer_text: "MathBuddy: Interactive STEM Learning Media (Year 4 Primary Mathematics)",
+    footer_text: "MathBuddy: Interactive STEM Learning Media (Year 4 KSSR Mathematics)",
+	footer_team: "Development Team",
+	footer_back_hub: "Back to Main Hub",
     brand_name: "MathBuddy Adventure",
     brand_sub: "Math Learning Center",
 
