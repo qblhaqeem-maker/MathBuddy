@@ -396,6 +396,7 @@ const DYNAMIC_PHRASES = {
   "Cuba Cabaran Kayak": "Try the Kayak Challenge",
   "Baca 1 nota pembelajaran": "Read 1 learning note",
   "Pakar Wang": "Money Master",
+  "Pasukan": "Team",
   "Raja Pecahan": "Fraction Master",
   "Juara Kayak": "Kayak Champion",
   "Pelajar Rajin": "Diligent Learner",
