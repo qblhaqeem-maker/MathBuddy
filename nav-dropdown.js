@@ -108,16 +108,16 @@
           id="mb-hamburger-btn"
           aria-expanded="false"
           aria-haspopup="true"
-          aria-label="Open page menu"
+          aria-label="Open menu"
           onclick="toggleNavDropdown(event)"
           class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-bold transition flex items-center gap-2"
         >
           <svg id="mb-hamburger-icon" class="w-4 h-4 stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="2.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
-          <span data-ms="Halaman" data-en="Pages" class="hidden sm:inline">
-            ${lang === "en" ? "Pages" : "Halaman"}
-          </span>
+		<span data-ms="Menu" data-en="Menu" class="hidden sm:inline">
+		  Menu
+		</span>
         </button>
 
         <div
