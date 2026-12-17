@@ -13,6 +13,56 @@
     { href: "team.html", icon: "👥", ms: "Pasukan Pembangun", en: "Development Team" }
   ];
 
+  function injectDropdownStyles() {
+    if (document.getElementById("mb-nav-dropdown-styles")) return;
+    const style = document.createElement("style");
+    style.id = "mb-nav-dropdown-styles";
+    style.textContent = `
+      /* Override .module-header span { color: #fff !important; } */
+      .module-header #mb-dropdown-panel,
+      .module-header #mb-dropdown-panel button,
+      .module-header #mb-dropdown-panel span {
+        color: #1e293b !important;
+      }
+      .module-header #mb-dropdown-panel .mb-dd-title,
+      .module-header #mb-dropdown-panel .mb-dd-title span {
+        color: #64748b !important;
+      }
+      .module-header #mb-dropdown-panel button:not(.mb-dd-active):hover {
+        background-color: #eef2ff !important;
+      }
+      .module-header #mb-dropdown-panel button:not(.mb-dd-active):hover span {
+        color: #3730a3 !important;
+      }
+      .module-header #mb-dropdown-panel button.mb-dd-active,
+      .module-header #mb-dropdown-panel button.mb-dd-active span {
+        color: #ffffff !important;
+      }
+
+      /* Dark mode overrides */
+      .dark .module-header #mb-dropdown-panel,
+      .dark .module-header #mb-dropdown-panel button,
+      .dark .module-header #mb-dropdown-panel span {
+        color: #e2e8f0 !important;
+      }
+      .dark .module-header #mb-dropdown-panel .mb-dd-title,
+      .dark .module-header #mb-dropdown-panel .mb-dd-title span {
+        color: #94a3b8 !important;
+      }
+      .dark .module-header #mb-dropdown-panel button:not(.mb-dd-active):hover {
+        background-color: rgba(51, 65, 85, 0.85) !important;
+      }
+      .dark .module-header #mb-dropdown-panel button:not(.mb-dd-active):hover span {
+        color: #ffffff !important;
+      }
+      .dark .module-header #mb-dropdown-panel button.mb-dd-active,
+      .dark .module-header #mb-dropdown-panel button.mb-dd-active span {
+        color: #ffffff !important;
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
   function getCurrentFile() {
     const file = window.location.pathname.split("/").pop();
     return file || "index.html";
@@ -23,6 +73,7 @@
   }
 
   function renderNavDropdown() {
+    injectDropdownStyles();
     const mount = document.getElementById("nav-dropdown-mount");
     if (!mount) return;
 
@@ -38,9 +89,7 @@
           type="button"
           onclick="navigateToPage('${page.href}')"
           class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-left text-xs font-bold transition ${
-            isActive
-              ? "bg-indigo-600 text-white shadow-sm"
-              : "text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-700/80"
+            isActive ? "mb-dd-active bg-indigo-600 shadow-sm" : ""
           }"
         >
           <span class="flex items-center gap-2.5">
@@ -63,7 +112,6 @@
           onclick="toggleNavDropdown(event)"
           class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-bold transition flex items-center gap-2"
         >
-          <!-- 3-Line Hamburger Icon -->
           <svg id="mb-hamburger-icon" class="w-4 h-4 stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="2.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -72,12 +120,12 @@
           </span>
         </button>
 
-        <!-- Dropdown Panel -->
         <div
           id="mb-dropdown-panel"
-          class="hidden absolute right-0 mt-2 w-60 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 shadow-2xl p-2 z-50 origin-top-right transition"
+          style="z-index: 9999;"
+          class="hidden absolute right-0 mt-2 w-60 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 shadow-2xl p-2 origin-top-right transition"
         >
-          <div class="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-400">
+          <div class="mb-dd-title px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider">
             <span data-ms="Pindah Halaman" data-en="Switch Page">
               ${lang === "en" ? "Switch Page" : "Pindah Halaman"}
             </span>
@@ -129,12 +177,9 @@
     window.location.href = href;
   };
 
-  // Close when clicking outside or pressing Escape
   document.addEventListener("click", function (e) {
     const wrapper = document.getElementById("mb-nav-dropdown");
-    if (wrapper && !wrapper.contains(e.target)) {
-      closeNavDropdown();
-    }
+    if (wrapper && !wrapper.contains(e.target)) closeNavDropdown();
   });
 
   document.addEventListener("keydown", function (e) {

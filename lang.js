@@ -202,7 +202,8 @@ const translations = {
 // PADANAN FRASA DINAMIK LENGKAP SEMUA MODUL
 // ==========================================
 const DYNAMIC_PHRASES = {
-  // 1. PECAHAN.HTML (termasuk campuran istilah Inggeris dalam teks asal)
+  // 1. PECAHAN.HTML (termasuk header, label & AI Buddy)
+  "Modul Pecahan Pizza": "Pizza Fraction Module",
   "Dapur Pecahan Interaktif · Tahun 4": "Interactive Fraction Kitchen · Year 4",
   "Dapur Pecahan Interaktif • Tahun 4": "Interactive Fraction Kitchen • Year 4",
   "Dapur Pecahan Interaktif": "Interactive Fraction Kitchen",
@@ -219,6 +220,7 @@ const DYNAMIC_PHRASES = {
   "Klik pada mana-mana kepingan pizza untuk pilih atau batal.": "Click on any pizza slices to select or deselect.",
   "NILAI PILIHAN ANDA": "YOUR SELECTED VALUE",
   "PECAHAN SEMASA": "CURRENT FRACTION",
+  "Pecahan Semasa": "Current Fraction",
   "pizza slices dipilih": "pizza slices selected",
   "pizza slice dipilih": "pizza slice selected",
   "kepingan pizza dipilih": "pizza slices selected",
@@ -230,6 +232,20 @@ const DYNAMIC_PHRASES = {
   "· Sedia membimbing anda": "· Ready to guide you",
   "• Sedia membimbing anda": "• Ready to guide you",
   "Sedia membimbing anda": "Ready to guide you",
+  "· Penerangan aras": "· Level guide",
+  "• Penerangan aras": "• Level guide",
+  "Penerangan aras": "Level guide",
+  "Misi:": "Mission:",
+  "Sasaran ialah": "The target is",
+  "Setiap pizza dipotong kepada": "Each pizza is cut into",
+  ". Setiap pizza dipotong kepada": ". Each pizza is cut into",
+  "Setiap cupcake dipotong kepada": "Each cupcake is cut into",
+  ". Setiap cupcake dipotong kepada": ". Each cupcake is cut into",
+  "Setiap cendawan dipotong kepada": "Each mushroom is cut into",
+  ". Setiap cendawan dipotong kepada": ". Each mushroom is cut into",
+  "Klik": "Click",
+  ". Klik": ". Click",
+  "Tips": "Tips",
   "Fakta": "Facts",
   "Misi Ini": "This Mission",
   "Petunjuk": "Hint",
@@ -288,10 +304,20 @@ const DYNAMIC_PHRASES = {
   "Jarak": "Distance",
   "Kelajuan": "Speed",
 
-  // 3. PETA.HTML (Peta Pengembaraan & Peta Pecahan)
+  // 3. PETA.HTML (Peta Pengembaraan, Peta Wang & Peta Pecahan)
   "Peta Pengembaraan": "Adventure Map",
   "Peta Misi": "Quest Map",
+  "Peta Misi: Mata Wang Malaysia": "Quest Map: Malaysian Currency",
+  "Peta Misi: Pecahan Pizza": "Quest Map: Pizza Fractions",
+  "Peta Misi: Pecahan": "Quest Map: Fractions",
+  "Matematik Tahun 4 KSSR": "Year 4 KSSR Mathematics",
+  "← Hab Utama": "← Main Hub",
+  "Hab Utama": "Main Hub",
   "Peta Wang": "Money Map",
+  "Level 1: Tambang Bas": "Level 1: Bus Fare",
+  "Level 2: Buku Latihan": "Level 2: Exercise Books",
+  "Level 3: Pasar Raya": "Level 3: Supermarket",
+  "Level 4: Jimat & Derma": "Level 4: Save & Donate",
   "Pulau Pecahan": "Fraction Island",
   "Zon Pecahan": "Fraction Zone",
   "Stesen Pecahan": "Fraction Station",
@@ -393,7 +419,11 @@ const DYNAMIC_PHRASES = {
   "Sila masukkan duit ke dalam bekas dahulu.": "Please place money into the tray first."
 };
 
-// Corak dinamik (mengandungi nombor / tajuk tahap)
+const DYNAMIC_PHRASES_LOWER = Object.fromEntries(
+  Object.entries(DYNAMIC_PHRASES).map(([k, v]) => [k.toLowerCase(), v])
+);
+
+// Corak dinamik (mengandungi nombor / tajuk tahap / ayat AI Buddy)
 const DYNAMIC_PATTERNS = [
   // Pecahan: Tajuk level & pembilang
   [/^Level\s+(\d+):\s*Pecahan Wajar(.*)$/i, "Level $1: Proper Fractions$2"],
@@ -403,6 +433,40 @@ const DYNAMIC_PATTERNS = [
   [/^Level\s+(\d+):\s*Banding Pecahan(.*)$/i, "Level $1: Comparing Fractions$2"],
   [/^(\d+)\s+pizza\s+slices?\s+dipilih$/i, "$1 pizza slices selected"],
   [/^(\d+)\s+keping(?:an)?\s+pizza\s+dipilih$/i, "$1 pizza slices selected"],
+
+  // Pecahan: AI Buddy (ayat penuh & pecahan tag <b>/<strong>)
+  [
+    /^Misi:\s*Sasaran\s+ialah\s+(\d+\s*\/\s*\d+)\.\s*Setiap\s+(pizza|cupcake|cendawan)\s+dipotong\s+kepada\s+(\d+)\s+keping\.\s*Klik\s+(\d+)\s+keping!?$/i,
+    (m, frac, item, cut, click) => {
+      const itemEn = item.toLowerCase() === "cendawan" ? "mushroom" : item.toLowerCase();
+      return `Mission: The target is ${frac}. Each ${itemEn} is cut into ${cut} ${cut === "1" ? "slice" : "slices"}. Click ${click} ${click === "1" ? "slice" : "slices"}!`;
+    }
+  ],
+  [
+    /^(\.\s*)?Setiap\s+(pizza|cupcake|cendawan)\s+dipotong\s+kepada$/i,
+    (m, dot = "", item) => {
+      const itemEn = item.toLowerCase() === "cendawan" ? "mushroom" : item.toLowerCase();
+      return `${dot}Each ${itemEn} is cut into`;
+    }
+  ],
+  [
+    /^(\.\s*)?Klik\s+(\d+)\s+keping(!?)$/i,
+    (m, dot = "", n, bang) => `${dot}Click ${n} ${n === "1" ? "slice" : "slices"}${bang}`
+  ],
+  [
+    /^(\d+)\s+keping(!?)$/i,
+    (m, n, bang) => `${n} ${n === "1" ? "slice" : "slices"}${bang}`
+  ],
+  [/^Sasaran\s+ialah\s+(\d+\s*\/\s*\d+)\.?$/i, "The target is $1."],
+
+  // Peta: Tajuk halaman & level Peta Wang
+  [/^Peta\s+Misi:\s*Mata\s+Wang\s+Malaysia$/i, "Quest Map: Malaysian Currency"],
+  [/^Peta\s+Misi:\s*Pecahan\s+Pizza$/i, "Quest Map: Pizza Fractions"],
+  [/^Peta\s+Misi:\s*Pecahan$/i, "Quest Map: Fractions"],
+  [/^Level\s+(\d+):\s*Tambang\s+Bas(.*)$/i, "Level $1: Bus Fare$2"],
+  [/^Level\s+(\d+):\s*Buku\s+Latihan(.*)$/i, "Level $1: Exercise Books$2"],
+  [/^Level\s+(\d+):\s*Pasar\s+Raya(.*)$/i, "Level $1: Supermarket$2"],
+  [/^Level\s+(\d+):\s*Jimat\s*&\s*Derma(.*)$/i, "Level $1: Save & Donate$2"],
 
   // Kayak: Pembilang halangan & tahap
   [/^HALANGAN\s+(\d+)\s*\/\s*(\d+)$/i, "OBSTACLE $1 / $2"],
@@ -429,19 +493,49 @@ window.t = function (key, fallback = '') {
   return (translations[currentLang] && translations[currentLang][key]) || fallback || key;
 };
 
+function lookupDynamicPhrase(text) {
+  if (DYNAMIC_PHRASES[text]) return DYNAMIC_PHRASES[text];
+  const lower = text.toLowerCase();
+  if (DYNAMIC_PHRASES_LOWER[lower]) return DYNAMIC_PHRASES_LOWER[lower];
+  return null;
+}
+
 function translateDynamicString(rawText) {
   const leadingSpace = rawText.match(/^\s*/)[0];
   const trailingSpace = rawText.match(/\s*$/)[0];
   const normalized = rawText.replace(/\s+/g, ' ').trim();
   if (!normalized) return rawText;
 
-  if (DYNAMIC_PHRASES[normalized]) {
-    return leadingSpace + DYNAMIC_PHRASES[normalized] + trailingSpace;
+  // 1. Padanan frasa tepat (termasuk emoji/anak panah penuh)
+  const exact = lookupDynamicPhrase(normalized);
+  if (exact) {
+    return leadingSpace + exact + trailingSpace;
   }
 
+  // 2. Padanan corak regex (nombor / ayat dinamik)
   for (const [regex, replacement] of DYNAMIC_PATTERNS) {
     if (regex.test(normalized)) {
       return leadingSpace + normalized.replace(regex, replacement).trim() + trailingSpace;
+    }
+  }
+
+  // 3. Buang awalan emoji / peluru / anak panah ("🍕 Fakta", "💰 Peta Wang", "← Hab Utama") dan cuba semula
+  const prefixMatch = normalized.match(/^((?:[\p{Extended_Pictographic}\uFE0F\u200D·•\-–—←→↑↓✓✔★⭐⚡]+(?:\s*))+)/u);
+  if (prefixMatch) {
+    const prefix = prefixMatch[1];
+    const core = normalized.slice(prefix.length).trim();
+
+    if (core) {
+      const coreExact = lookupDynamicPhrase(core);
+      if (coreExact) {
+        return leadingSpace + prefix + coreExact + trailingSpace;
+      }
+
+      for (const [regex, replacement] of DYNAMIC_PATTERNS) {
+        if (regex.test(core)) {
+          return leadingSpace + prefix + core.replace(regex, replacement).trim() + trailingSpace;
+        }
+      }
     }
   }
 
@@ -463,7 +557,15 @@ function translateDynamicNodes(root = document.body) {
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') {
           return NodeFilter.FILTER_REJECT;
         }
-        if (parent.closest('[data-i18n], [data-ms][data-en]')) {
+        const i18nEl = parent.closest('[data-i18n]');
+        if (
+          i18nEl &&
+          translations[currentLang] &&
+          translations[currentLang][i18nEl.getAttribute('data-i18n')]
+        ) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        if (parent.closest('[data-ms][data-en]')) {
           return NodeFilter.FILTER_REJECT;
         }
         if (!node.nodeValue || !node.nodeValue.trim()) {
@@ -521,7 +623,9 @@ function refreshModuleUIs() {
     'renderStations',
     'updateKayakUI',
     'renderKayakQuestion',
-    'updateSettingsModalUI'
+    'updateSettingsModalUI',
+    'renderNavDropdown',
+    'renderTeam'
   ];
 
   refreshFns.forEach(fnName => {
@@ -600,6 +704,8 @@ const langMutationObserver = new MutationObserver(mutations => {
         if (node.nodeType === Node.ELEMENT_NODE) {
           applyTranslations(node);
           translateDynamicNodes(node);
+        } else if (node.nodeType === Node.TEXT_NODE && node.parentElement) {
+          translateDynamicNodes(node.parentElement);
         }
       }
     }
