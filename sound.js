@@ -184,6 +184,7 @@ const AudioEngine = (function () {
   };
 })();
 
+window.AudioEngine = AudioEngine;
 window.playClickSound = AudioEngine.playClick;
 window.playCorrectSound = AudioEngine.playCorrect;
 window.playWrongSound = AudioEngine.playWrong;
