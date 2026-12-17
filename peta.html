@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4338ca" />
+  <title>MathBuddy | Peta Pengembaraan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <link rel="stylesheet" href="style.css" />
+  <script src="theme.js"></script>
+  <script src="sound.js"></script>
+  <script src="settings-modal.js"></script>
+  <script src="nav-dropdown.js"></script>
+  <script src="lang.js"></script>
+  <script src="avatar.js"></script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+
+    .saga-viewport {
+      width: min(520px, calc(100% - 24px));
+      margin-inline: auto;
+      height: calc(100vh - 155px);
+      min-height: 560px;
+      position: relative;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(49, 46, 129, 0.14);
+      border: 3px solid rgba(165, 180, 252, 0.45);
+      background: linear-gradient(180deg, #eef2ff 0%, #e0e7ff 55%, #f5f3ff 100%);
+    }
+    html.dark .saga-viewport {
+      background: linear-gradient(180deg, #1e1b4b 0%, #312e81 55%, #0f172a 100%);
+      border-color: rgba(99, 102, 241, 0.35);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .road-stroke-border { stroke: #4338ca; }
+    .road-stroke-main { stroke: #c7d2fe; }
+    html.dark .road-stroke-border { stroke: #1e1b4b; }
+    html.dark .road-stroke-main { stroke: #6366f1; }
+
+    .map-scroll-area {
+      height: 100%;
+      overflow-y: auto;
+      position: relative;
+      scroll-behavior: smooth;
+    }
+    .map-scroll-area::-webkit-scrollbar { width: 6px; }
+    .map-scroll-area::-webkit-scrollbar-thumb {
+      background: rgba(79, 70, 229, 0.25);
+      border-radius: 10px;
+    }
+
+    .map-canvas-height { position: relative; width: 100%; height: 820px; }
+    .road-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+    .nodes-layer { position: absolute; inset: 0; z-index: 10; }
+
+    .map-node-wrapper {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .node-disc {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #ffffff;
+      position: relative;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+      box-shadow: 0 7px 0 rgba(30, 27, 75, 0.28), 0 12px 18px rgba(30, 27, 75, 0.18);
+    }
+    .map-node-wrapper:active .node-disc { transform: translateY(4px); box-shadow: 0 3px 0 rgba(30, 27, 75, 0.28); }
+
+    .map-node-wrapper.locked { cursor: not-allowed; filter: grayscale(0.85); opacity: 0.72; }
+    .map-node-wrapper.locked .node-disc {
+      background: linear-gradient(180deg, #94a3b8 0%, #64748b 100%);
+      border: 4px solid #cbd5e1;
+      box-shadow: 0 6px 0 #475569;
+    }
+
+    .map-node-wrapper.active .node-disc {
+      background: linear-gradient(180deg, #6366f1 0%, #4338ca 100%);
+      border: 5px solid #ffffff;
+      animation: pulseNode 2s infinite ease-in-out;
+    }
+
+    .map-node-wrapper.cleared .node-disc {
+      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+      border: 4px solid #fde68a;
+    }
+
+    @keyframes pulseNode {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .node-title-tag {
+      margin-top: 6px;
+      padding: 4px 11px;
+      border-radius: 12px;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.96);
+      color: #1e293b;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+      white-space: nowrap;
+    }
+
+    .node-stars {
+      display: flex;
+      gap: 2px;
+      margin-top: 2px;
+      font-size: 12px;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+    }
+
+    .player-locator {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      font-size: 32px;
+      display: grid;
+      place-items: center;
+      transform: translate(-50%, -100%);
+      z-index: 30;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
+      transition: left 0.8s cubic-bezier(0.34, 1.3, 0.64, 1), top 0.8s cubic-bezier(0.34, 1.3, 0.64, 1);
+    }
+    .player-locator.hopping { animation: hopAnimation 0.8s cubic-bezier(0.25, 1, 0.5, 1); }
+    @keyframes hopAnimation {
+      0% { transform: translate(-50%, -100%) scale(1); }
+      50% { transform: translate(-50%, -140%) scale(1.25) rotate(-6deg); }
+      100% { transform: translate(-50%, -100%) scale(1) rotate(0deg); }
+    }
+  </style>
+</head>
+<body class="adventure-body min-h-screen flex flex-col justify-between">
+
+  <!-- UNIFIED INDIGO HEADER -->
+  <header class="module-header sticky top-0 z-40 text-white shadow-lg">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span id="topic-mascot-icon" class="grid place-items-center w-10 h-10 bg-white/20 rounded-2xl text-2xl shadow-inner">💰</span>
+        <div>
+          <span id="topic-title-text" class="font-black text-sm sm:text-base block leading-tight">Peta Misi: Mata Wang Malaysia</span>
+          <span class="text-[11px] text-indigo-100 font-semibold block">Matematik Tahun 4 KSSR</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span class="px-3 py-1.5 rounded-xl bg-white/15 border border-white/20 text-xs font-extrabold">
+          🏆 <span id="hud-total-xp">0 XP</span>
+        </span>
+		<div class="flex items-center gap-2">
+		  <button
+			type="button"
+			onclick="openSettingsModal()"
+			class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-bold transition flex items-center gap-1.5"
+		  >
+			⚙️ <span data-ms="Tetapan" data-en="Settings" class="hidden sm:inline">Tetapan</span>
+		  </button>
+
+		  <!-- Hamburger Page Dropdown Mount -->
+		  <div id="nav-dropdown-mount"></div>
+		</div>
+        <a href="index.html" class="px-3.5 py-1.5 rounded-xl bg-indigo-900/60 hover:bg-indigo-900 text-xs font-bold transition">
+          ← Hab Utama
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAP VIEWPORT -->
+  <main class="w-full flex-1 flex flex-col items-center justify-center py-4 px-3 gap-3">
+    <!-- Quick Topic Switcher Pill -->
+    <div class="inline-flex p-1 rounded-2xl bg-white/90 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm gap-1">
+      <a href="peta.html?topic=money" id="switch-money" class="px-4 py-1.5 rounded-xl text-xs font-extrabold transition">💰 Peta Wang</a>
+      <a href="peta.html?topic=fraction" id="switch-fraction" class="px-4 py-1.5 rounded-xl text-xs font-extrabold transition">🍕 Peta Pecahan</a>
+    </div>
+
+    <div class="saga-viewport">
+      <div class="map-scroll-area" id="sagaScrollArea">
+        <div class="map-canvas-height" id="canvasWrapper">
+          <svg class="road-svg" viewBox="0 0 400 820" preserveAspectRatio="none">
+            <path d="
+              M 200 740
+              C 80 670, 70 570, 110 500
+              C 160 420, 340 420, 310 320
+              C 280 230, 120 220, 110 140
+              C 100 80,  200 80,  200 50
+            " class="road-stroke-border" stroke-width="32" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+
+            <path d="
+              M 200 740
+              C 80 670, 70 570, 110 500
+              C 160 420, 340 420, 310 320
+              C 280 230, 120 220, 110 140
+              C 100 80,  200 80,  200 50
+            " class="road-stroke-main" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+
+            <path d="
+              M 200 740
+              C 80 670, 70 570, 110 500
+              C 160 420, 340 420, 310 320
+              C 280 230, 120 220, 110 140
+              C 100 80,  200 80,  200 50
+            " stroke="#ffffff" stroke-width="3" stroke-dasharray="8 10" fill="none" stroke-linecap="round" />
+          </svg>
+
+          <div class="nodes-layer" id="nodesLayer"></div>
+          <div class="player-locator" id="playerLocator">🧑‍🚀</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="adventure-footer">
+    Selesaikan misi semasa untuk melangkah ke tahap seterusnya di sepanjang laluan!
+  </footer>
+
+  <script>
+    const TOPIC_CONFIG = {
+      money: {
+        title: "Peta Misi: Mata Wang Malaysia",
+        mascot: "💰",
+        moduleUrl: "wang.html",
+        storageKey: "MATH_SAGA_MONEY_PROGRESS",
+        nodes: [
+          { level: 1, x: 200, y: 740, icon: '💵', title: 'Level 1: Tambang Bas' },
+          { level: 2, x: 100, y: 550, icon: '📚', title: 'Level 2: Buku Latihan' },
+          { level: 3, x: 290, y: 380, icon: '🛒', title: 'Level 3: Pasar Raya' },
+          { level: 4, x: 120, y: 200, icon: '🎁', title: 'Level 4: Jimat & Derma' },
+          { level: 5, x: 200, y: 50,  icon: '🏆', title: 'Level 5: Cabaran UASA' }
+        ]
+      },
+      fraction: {
+        title: "Peta Misi: Pecahan Pizza",
+        mascot: "🍕",
+        moduleUrl: "pecahan.html",
+        storageKey: "MATH_SAGA_FRACTION_PROGRESS",
+        nodes: [
+          { level: 1, x: 200, y: 740, icon: '🍕', title: 'Level 1: Pecahan Wajar' },
+          { level: 2, x: 100, y: 550, icon: '🍕', title: 'Level 2: Pecahan Setara' },
+          { level: 3, x: 290, y: 380, icon: '🍕', title: 'Level 3: Pecahan Tak Wajar' },
+          { level: 4, x: 120, y: 200, icon: '🍕', title: 'Level 4: Nombor Bercampur' },
+          { level: 5, x: 200, y: 50,  icon: '👑', title: 'Level 5: Chef Pizza' }
+        ]
+      }
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const activeTopic = urlParams.get('topic') === 'fraction' ? 'fraction' : 'money';
+    const config = TOPIC_CONFIG[activeTopic];
+
+    function getProgress() {
+      const fallback = { unlockedLevel: 1, previousLevel: 1, stars: {} };
+      try {
+        const raw = localStorage.getItem(config.storageKey);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function renderSagaMap() {
+      const progress = getProgress();
+
+      document.getElementById("topic-title-text").textContent = config.title;
+      document.getElementById("topic-mascot-icon").textContent = config.mascot;
+      document.getElementById("hud-total-xp").textContent = (localStorage.getItem("mathBuddyXP") || "0") + " XP";
+
+      const mBtn = document.getElementById("switch-money");
+      const fBtn = document.getElementById("switch-fraction");
+      const activePill = "px-4 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm";
+      const idlePill = "px-4 py-1.5 rounded-xl text-xs font-bold text-slate-500 dark:text-slate-300 hover:text-indigo-600";
+      if (mBtn && fBtn) {
+        mBtn.className = activeTopic === "money" ? activePill : idlePill;
+        fBtn.className = activeTopic === "fraction" ? activePill : idlePill;
+      }
+
+      const container = document.getElementById("nodesLayer");
+      container.innerHTML = "";
+
+      config.nodes.forEach((node) => {
+        const isUnlocked = node.level <= progress.unlockedLevel;
+        const isCurrentActive = node.level === progress.unlockedLevel;
+        const isCleared = !!progress.stars[node.level];
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "map-node-wrapper";
+        wrapper.style.left = `${(node.x / 400) * 100}%`;
+        wrapper.style.top = `${node.y}px`;
+
+        if (!isUnlocked) wrapper.classList.add("locked");
+        else if (isCurrentActive) wrapper.classList.add("active");
+        else if (isCleared) wrapper.classList.add("cleared");
+
+        const disc = document.createElement("div");
+        disc.className = "node-disc";
+        disc.textContent = isUnlocked ? node.icon : "🔒";
+        wrapper.appendChild(disc);
+
+        if (isCleared) {
+          const starsEl = document.createElement("div");
+          starsEl.className = "node-stars";
+          starsEl.textContent = "⭐".repeat(progress.stars[node.level] || 1);
+          wrapper.appendChild(starsEl);
+        }
+
+        const tag = document.createElement("div");
+        tag.className = "node-title-tag";
+        tag.textContent = node.title;
+        wrapper.appendChild(tag);
+
+        wrapper.addEventListener("click", () => {
+          if (!isUnlocked) {
+            if (typeof playWrongSound === 'function') playWrongSound();
+            return;
+          }
+          if (typeof playClickSound === 'function') playClickSound();
+          window.location.href = `${config.moduleUrl}?level=${node.level}`;
+        });
+
+        container.appendChild(wrapper);
+      });
+
+      animatePlayerAvatar(progress);
+    }
+
+    function animatePlayerAvatar(progress) {
+      const pin = document.getElementById("playerLocator");
+      pin.textContent = localStorage.getItem("mathBuddyAvatar") || "🧑‍🚀";
+
+      const prevLevelNum = progress.previousLevel || 1;
+      const targetLevelNum = progress.unlockedLevel;
+      const prevNode = config.nodes.find(n => n.level === prevLevelNum) || config.nodes[0];
+      const targetNode = config.nodes.find(n => n.level === targetLevelNum) || config.nodes[0];
+
+      if (prevLevelNum !== targetLevelNum) {
+        pin.style.left = `${(prevNode.x / 400) * 100}%`;
+        pin.style.top = `${prevNode.y - 32}px`;
+
+        setTimeout(() => {
+          pin.classList.add("hopping");
+          pin.style.left = `${(targetNode.x / 400) * 100}%`;
+          pin.style.top = `${targetNode.y - 32}px`;
+          if (typeof playCorrectSound === 'function') playCorrectSound();
+          progress.previousLevel = targetLevelNum;
+          localStorage.setItem(config.storageKey, JSON.stringify(progress));
+        }, 400);
+
+        setTimeout(() => pin.classList.remove("hopping"), 1300);
+      } else {
+        pin.style.left = `${(targetNode.x / 400) * 100}%`;
+        pin.style.top = `${targetNode.y - 32}px`;
+      }
+
+      setTimeout(() => {
+        const scrollArea = document.getElementById("sagaScrollArea");
+        scrollArea.scrollTop = targetNode.y - 250;
+      }, 200);
+    }
+
+    document.addEventListener("DOMContentLoaded", renderSagaMap);
+  </script>
+</body>
+</html>

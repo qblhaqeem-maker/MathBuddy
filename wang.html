@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4338ca" />
+  <title>MathBuddy - Modul Wang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <link rel="stylesheet" href="style.css" />
+  <script src="theme.js"></script>
+  <script src="game-engine.js"></script>
+  <script src="sound.js"></script>
+  <script src="settings-modal.js"></script>
+  <script src="nav-dropdown.js"></script>
+  <script src="lang.js"></script>
+  <script src="avatar.js"></script>
+  <script src="ux-effects.js"></script>
+  <script src="gamification.js"></script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .module-header, .module-header h1, .module-header span, .module-header a { color: #ffffff !important; }
+
+    .money-note-card { cursor: pointer; user-select: none; transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .money-note-card:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 8px 16px -2px rgba(0, 0, 0, 0.12); }
+    .money-note-card:active { transform: scale(0.96); }
+
+    .coin-chip { cursor: pointer; user-select: none; transition: all 0.15s ease; }
+    .coin-chip:hover { transform: scale(1.06); }
+    .coin-chip:active { transform: scale(0.94); }
+
+    @keyframes botBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .bot-float { animation: botBob 3s ease-in-out infinite; }
+  </style>
+</head>
+<body class="module-body bg-slate-100 dark:bg-slate-900 min-h-screen text-slate-800 dark:text-slate-100 pb-36 transition-colors duration-200">
+
+  <!-- UNIFIED INDIGO HEADER -->
+  <header class="module-header sticky top-0 z-40 text-white shadow-lg">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center gap-3">
+      <div class="flex items-center gap-3">
+        <span class="student-avatar-display grid place-items-center w-10 h-10 bg-white/20 rounded-2xl text-2xl shadow-inner">
+          🧑‍🚀
+        </span>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-lg">💰</span>
+            <h1 class="text-sm sm:text-base font-black tracking-wide leading-tight">Modul Mata Wang Malaysia</h1>
+          </div>
+          <span class="text-[11px] text-indigo-100 font-semibold block">Misi Pasar Raya MathBuddy · Tahun 4</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+		<div class="flex items-center gap-2">
+		  <button
+			type="button"
+			onclick="openSettingsModal()"
+			class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-bold transition flex items-center gap-1.5"
+		  >
+			⚙️ <span data-ms="Tetapan" data-en="Settings" class="hidden sm:inline">Tetapan</span>
+		  </button>
+
+		  <!-- Hamburger Page Dropdown Mount -->
+		  <div id="nav-dropdown-mount"></div>
+		</div>
+        <a href="peta.html?topic=money" class="px-3.5 py-2 rounded-xl bg-indigo-900/60 hover:bg-indigo-900 text-xs font-bold transition">
+          ← Peta Wang
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-4">
+
+    <!-- 1. Level Target Banner + Beg Alat Trigger -->
+    <section class="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-3xl shadow-xs shrink-0">
+          💰
+        </div>
+        <div>
+          <span id="level-badge" class="text-[10px] font-extrabold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950 px-2.5 py-0.5 rounded-full uppercase">
+            LEVEL 1 / 5
+          </span>
+          <h2 id="task-title" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-1">
+            Level 1: Tambang Bas Ekspres
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Pilih wang kertas dan syiling untuk dimasukkan ke dalam bekas bayaran.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 w-full md:w-auto justify-between md:justify-end">
+        <!-- BEG ALAT (TOOL BAG) -->
+        <div class="relative" id="tool-bag-wrapper">
+          <button
+            type="button"
+            onclick="toggleToolBag()"
+            class="px-4 py-2.5 rounded-2xl bg-indigo-50 hover:bg-indigo-100 dark:bg-slate-700 dark:hover:bg-slate-600 border border-indigo-200 dark:border-slate-600 text-indigo-800 dark:text-indigo-200 text-xs font-extrabold flex items-center gap-2 shadow-xs transition"
+          >
+            <span class="text-lg leading-none">🎒</span>
+            <span>Beg Alat</span>
+            <span id="bag-total-badge" class="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-black">8</span>
+          </button>
+
+          <div id="tool-bag-popover" class="hidden absolute left-0 md:left-auto md:right-0 mt-2 w-72 bg-white dark:bg-slate-800 rounded-3xl p-4 shadow-2xl border-2 border-indigo-200 dark:border-slate-600 z-50 space-y-2.5">
+            <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-700">
+              <span class="text-xs font-black text-slate-900 dark:text-white flex items-center gap-1.5">
+                <span>🎒</span> Beg Alat Booster
+              </span>
+              <button type="button" onclick="toggleToolBag(false)" class="text-xs font-bold text-slate-400 hover:text-rose-500">✕</button>
+            </div>
+
+            <button type="button" onclick="boosterHintMoney(); toggleToolBag(false);" class="w-full p-2.5 rounded-2xl bg-amber-50/70 hover:bg-amber-100/80 dark:bg-slate-900/70 dark:hover:bg-slate-700 border border-amber-200/80 dark:border-slate-700 flex items-center justify-between transition text-left">
+              <div class="flex items-center gap-2.5">
+                <span class="text-xl">💡</span>
+                <div>
+                  <span class="block text-xs font-extrabold text-slate-900 dark:text-white">Mentol Petunjuk</span>
+                  <span class="block text-[10px] text-slate-500 dark:text-slate-400">Semak baki kurang/lebih</span>
+                </div>
+              </div>
+              <span id="count-hint" class="px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-black">0</span>
+            </button>
+
+            <button type="button" onclick="boosterMagnetMoney(); toggleToolBag(false);" class="w-full p-2.5 rounded-2xl bg-rose-50/70 hover:bg-rose-100/80 dark:bg-slate-900/70 dark:hover:bg-slate-700 border border-rose-200/80 dark:border-slate-700 flex items-center justify-between transition text-left">
+              <div class="flex items-center gap-2.5">
+                <span class="text-xl">🧲</span>
+                <div>
+                  <span class="block text-xs font-extrabold text-slate-900 dark:text-white">Magnet Pintar</span>
+                  <span class="block text-[10px] text-slate-500 dark:text-slate-400">Tarik 1 kepingan wang tepat</span>
+                </div>
+              </div>
+              <span id="count-magnet" class="px-2.5 py-0.5 rounded-full bg-rose-500 text-white text-[11px] font-black">0</span>
+            </button>
+
+            <button type="button" onclick="boosterMagicMoney(); toggleToolBag(false);" class="w-full p-2.5 rounded-2xl bg-indigo-50/70 hover:bg-indigo-100/80 dark:bg-slate-900/70 dark:hover:bg-slate-700 border border-indigo-200/80 dark:border-slate-700 flex items-center justify-between transition text-left">
+              <div class="flex items-center gap-2.5">
+                <span class="text-xl">🪄</span>
+                <div>
+                  <span class="block text-xs font-extrabold text-slate-900 dark:text-white">Tongkat Ajaib</span>
+                  <span class="block text-[10px] text-slate-500 dark:text-slate-400">Isi baki wang automatik</span>
+                </div>
+              </div>
+              <span id="count-magic" class="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-[11px] font-black">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-emerald-50 dark:bg-emerald-950/40 border-2 border-emerald-200 dark:border-emerald-800 px-5 py-2 rounded-2xl text-right shadow-xs">
+          <span class="text-[10px] font-black text-emerald-700 dark:text-emerald-400 block uppercase tracking-wider">SASARAN</span>
+          <span id="target-display" class="text-2xl sm:text-3xl font-black text-emerald-900 dark:text-emerald-200">RM 15.50</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Situasi Soalan (KBAT) -->
+    <section class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm flex items-start gap-3">
+      <span class="text-2xl mt-0.5">📜</span>
+      <div class="flex-1">
+        <span class="text-[10px] font-black uppercase text-indigo-600 dark:text-indigo-400 tracking-wider block mb-0.5">SITUASI SOALAN (KBAT)</span>
+        <p id="task-story" class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed font-semibold"></p>
+      </div>
+    </section>
+
+    <!-- 3. Bank Wang & Bekas Bayaran -->
+    <section class="grid grid-cols-1 md:grid-cols-12 gap-5">
+      <div class="md:col-span-5 bg-white dark:bg-slate-800 p-4 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-3.5">
+        <span class="text-xs font-extrabold text-slate-700 dark:text-slate-200 block pb-1.5 border-b border-slate-100 dark:border-slate-700">
+          💵 Bank Wang Malaysia
+        </span>
+        
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="addMoney(100)" class="money-note-card p-1.5 rounded-2xl bg-slate-50 dark:bg-slate-700/60 border border-slate-200 dark:border-slate-600 flex flex-col items-center">
+            <img src="images/rm100.png" class="h-11 w-full object-contain rounded-lg" alt="RM100" />
+            <span class="text-[10px] font-black text-slate-800 dark:text-slate-200 mt-1">RM 100</span>
+          </button>
+          <button type="button" onclick="addMoney(50)" class="money-note-card p-1.5 rounded-2xl bg-slate-50 dark:bg-slate-700/60 border border-slate-200 dark:border-slate-600 flex flex-col items-center">
+            <img src="images/rm50.png" class="h-11 w-full object-contain rounded-lg" alt="RM50" />
+            <span class="text-[10px] font-black text-slate-800 dark:text-slate-200 mt-1">RM 50</span>
+          </button>
+          <button type="button" onclick="addMoney(20)" class="money-note-card p-1.5 rounded-2xl bg-slate-50 dark:bg-slate-700/60 border border-slate-200 dark:border-slate-600 flex flex-col items-center">
+            <img src="images/rm20.png" class="h-11 w-full object-contain rounded-lg" alt="RM20" />
+            <span class="text-[10px] font-black text-slate-800 dark:text-slate-200 mt-1">RM 20</span>
+          </button>
+          <button type="button" onclick="addMoney(10)" class="money-note-card p-1.5 rounded-2xl bg-slate-50 dark:bg-slate-700/60 border border-slate-200 dark:border-slate-600 flex flex-col items-center">
+            <img src="images/rm10.png" class="h-11 w-full object-contain rounded-lg" alt="RM10" />
+            <span class="text-[10px] font-black text-slate-800 dark:text-slate-200 mt-1">RM 10</span>
+          </button>
+          <button type="button" onclick="addMoney(5)" class="money-note-card p-1.5 rounded-2xl bg-slate-50 dark:bg-slate-700/60 border border-slate-200 dark:border-slate-600 flex flex-col items-center">
+            <img src="images/rm5.png" class="h-11 w-full object-contain rounded-lg" alt="RM5" />
+            <span class="text-[10px] font-black text-slate-800 dark:text-slate-200 mt-1">RM 5</span>
+          </button>
+          <button type="button" onclick="addMoney(1)" class="money-note-card p-1.5 rounded-2xl bg-slate-50 dark:bg-slate-700/60 border border-slate-200 dark:border-slate-600 flex flex-col items-center">
+            <img src="images/rm1.png" class="h-11 w-full object-contain rounded-lg" alt="RM1" />
+            <span class="text-[10px] font-black text-slate-800 dark:text-slate-200 mt-1">RM 1</span>
+          </button>
+        </div>
+
+        <div class="pt-2 border-t border-slate-100 dark:border-slate-700">
+          <span class="text-[10px] font-black text-slate-400 uppercase tracking-wider block mb-2">Duit Syiling:</span>
+          <div class="grid grid-cols-3 gap-2 place-items-center">
+            <button type="button" onclick="addMoney(0.50)" class="coin-chip p-1.5 rounded-2xl bg-slate-50 hover:bg-amber-50 dark:bg-slate-700/60 border border-slate-200 dark:border-slate-600 flex flex-col items-center w-full">
+              <img src="images/50sen.png" class="w-11 h-11 object-contain" alt="50 sen" />
+              <span class="text-[10px] font-black text-slate-700 dark:text-slate-200 mt-1">50 sen</span>
+            </button>
+            <button type="button" onclick="addMoney(0.20)" class="coin-chip p-1.5 rounded-2xl bg-slate-50 hover:bg-amber-50 dark:bg-slate-700/60 border border-slate-200 dark:border-slate-600 flex flex-col items-center w-full">
+              <img src="images/20sen.png" class="w-10 h-10 object-contain" alt="20 sen" />
+              <span class="text-[10px] font-black text-slate-700 dark:text-slate-200 mt-1">20 sen</span>
+            </button>
+            <button type="button" onclick="addMoney(0.10)" class="coin-chip p-1.5 rounded-2xl bg-slate-50 hover:bg-amber-50 dark:bg-slate-700/60 border border-slate-200 dark:border-slate-600 flex flex-col items-center w-full">
+              <img src="images/10sen.png" class="w-9 h-9 object-contain" alt="10 sen" />
+              <span class="text-[10px] font-black text-slate-700 dark:text-slate-200 mt-1">10 sen</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-7 flex flex-col justify-between gap-3">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 min-h-[340px] flex flex-col justify-between border border-slate-200 dark:border-slate-700 shadow-sm">
+          <div>
+            <div class="flex justify-between items-center pb-2.5 border-b border-slate-100 dark:border-slate-700">
+              <span class="text-xs font-extrabold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                <span>📥</span> BEKAS BAYARAN
+              </span>
+              <button type="button" onclick="clearBasket()" class="text-[11px] font-extrabold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 px-2.5 py-1 rounded-xl transition">
+                🗑️ Padam Semua
+              </button>
+            </div>
+
+            <div id="basket-container" class="py-4 flex flex-wrap gap-2.5 min-h-[190px] content-start">
+              <p id="empty-basket-tip" class="text-xs text-slate-400 my-auto mx-auto text-center font-medium">
+                Klik wang kertas atau syiling di sebelah kiri untuk meletakkannya di sini...
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 dark:border-slate-700 flex justify-between items-center">
+            <span class="text-xs font-bold text-slate-400">JUMLAH SEMASA:</span>
+            <span id="current-total-display" class="text-3xl font-black text-emerald-600 dark:text-emerald-400 tracking-tight">RM 0.00</span>
+          </div>
+        </div>
+
+        <button onclick="checkAnswer()" class="w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-black py-3.5 rounded-2xl text-sm transition shadow-lg shadow-indigo-600/20 flex items-center justify-center gap-1.5">
+          <span>✨ Sahkan Bayaran Wang →</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM-DOCKED MATHBUDDY AI HELPER -->
+  <section class="fixed bottom-0 inset-x-0 z-40 px-3 sm:px-6 pb-3 pointer-events-none" aria-label="Bimbingan MathBuddy AI">
+    <div class="max-w-5xl mx-auto pointer-events-auto bg-white/95 dark:bg-slate-800/95 backdrop-blur-md rounded-3xl border-2 border-indigo-200 dark:border-indigo-800 shadow-2xl px-4 py-3">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+        
+        <div class="flex items-center gap-3 flex-1 min-w-0 w-full">
+          <div class="relative shrink-0">
+            <div class="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-2xl shadow-md bot-float border-2 border-indigo-300">
+              🤖
+            </div>
+            <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-white dark:border-slate-800"></span>
+          </div>
+
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400">MathBuddy AI</span>
+              <span id="ai-mood-status" class="text-[10px] font-bold text-slate-400 truncate">· Sedia membimbing anda</span>
+            </div>
+            <p id="tutor-text" class="text-xs sm:text-[13px] text-slate-700 dark:text-slate-200 font-semibold leading-snug mt-0.5">
+              Gunakan strategi nilai besar dahulu (RM100, RM50) sebelum menambah duit syiling sen.
+            </p>
+          </div>
+
+          <button
+            id="btn-tts-speaker"
+            type="button"
+            onclick="if(window.UXEffects) UXEffects.speakText(document.getElementById('tutor-text').innerText)"
+            class="shrink-0 w-9 h-9 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-slate-700 dark:hover:bg-slate-600 text-sm flex items-center justify-center transition border border-indigo-200/70 dark:border-slate-600"
+            title="Dengar Arahan Suara"
+          >
+            🔊
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5 w-full md:w-auto shrink-0 border-t md:border-t-0 md:border-l border-slate-100 dark:border-slate-700 pt-2 md:pt-0 md:pl-3">
+          <button type="button" onclick="askAIWangTip()" class="flex-1 md:flex-none px-3 py-2 text-[11px] font-extrabold rounded-xl bg-slate-100 hover:bg-indigo-100 dark:bg-slate-700 dark:hover:bg-indigo-900 text-indigo-700 dark:text-indigo-300 transition">💡 Tips</button>
+          <button type="button" onclick="askAIWangFact()" class="flex-1 md:flex-none px-3 py-2 text-[11px] font-extrabold rounded-xl bg-slate-100 hover:bg-amber-100 dark:bg-slate-700 dark:hover:bg-amber-900 text-amber-700 dark:text-amber-300 transition">💵 Fakta</button>
+          <button type="button" onclick="askAIExplainWangMission()" class="flex-1 md:flex-none px-3 py-2 text-[11px] font-extrabold rounded-xl bg-slate-100 hover:bg-emerald-100 dark:bg-slate-700 dark:hover:bg-emerald-900 text-emerald-700 dark:text-emerald-300 transition">🎯 Misi Ini</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Reward Modal -->
+  <div id="reward-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 max-w-sm w-full text-center border-4 border-amber-400 shadow-2xl">
+      <div class="text-6xl animate-bounce mb-2">🎁</div>
+      <span class="inline-block bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-200 font-extrabold text-[10px] px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+        Tahniah! Bayaran Tepat!
+      </span>
+      <h3 class="text-xl font-black text-slate-900 dark:text-white">Misi Wang Selesai! 🎉</h3>
+      <p class="text-xs text-slate-600 dark:text-slate-300 mt-2">Jumlah bayaran anda tepat mengikut sasaran! Ganjaran XP telah ditambah:</p>
+      
+      <div class="flex justify-center items-center gap-4 my-5">
+        <div class="flex flex-col items-center bg-slate-50 dark:bg-slate-700 p-3 rounded-2xl border border-slate-200 dark:border-slate-600 shadow-sm w-28">
+          <span class="text-3xl">💰</span>
+          <span class="text-xs font-bold text-slate-700 dark:text-slate-200 mt-1">Juruwang Bijak</span>
+          <span class="text-[10px] font-extrabold text-emerald-600 dark:text-emerald-400">Selesai</span>
+        </div>
+        <div class="flex flex-col items-center bg-slate-50 dark:bg-slate-700 p-3 rounded-2xl border border-slate-200 dark:border-slate-600 shadow-sm w-28">
+          <span class="text-3xl">⭐</span>
+          <span class="text-xs font-bold text-slate-700 dark:text-slate-200 mt-1" id="reward-stars-display">3 Bintang</span>
+          <span class="text-[10px] font-extrabold text-amber-600 dark:text-amber-400">+50 XP</span>
+        </div>
+      </div>
+
+      <button onclick="claimGiftAndProceed()" class="w-full bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-black py-3.5 rounded-2xl text-xs shadow-lg transition">
+        Terima & Kembali Ke Peta Wang →
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const levels = [
+      { level: 1, target: 15.50, title: "Level 1: Tambang Bas Ekspres", story: "Aiman menaiki bas dari Shah Alam ke Klang berharga RM 15.50. Bantu Aiman memilih wang pas yang mencukupi untuk pemandu bas." },
+      { level: 2, target: 78.40, title: "Level 2: Membeli Alat Tulis & Buku", story: "Di kedai buku, Siti membeli sebuah kamus (RM 50) dan set alat tulis (RM 28.40). Sediakan bayaran tunai tepat di kaunter." },
+      { level: 3, target: 124.80, title: "Level 3: Misi Baki Wang Pasar Raya", story: "Ibu membayar barang dapur bernilai RM 75.20 dengan wang kertas RM 200. Berapakah baki wang yang perlu dipulangkan oleh juruwang?" },
+      { level: 4, target: 235.60, title: "Level 4: Jimat & Derma Komuniti", story: "Kelab STEM mengumpul sumbangan RM 135.60 pada hari Sabtu dan RM 100.00 pada hari Ahad. Sediakan jumlah kutipan ini ke dalam beg simpanan." },
+      { level: 5, target: 552.30, title: "Level 5: Cabaran UASA (Yuran & Pendaftaran)", story: "Farhan mendaftar 3 orang peserta untuk bengkel robotik. Yuran penuh berjumlah RM 552.30. Susun gabungan wang kertas dan syiling terbesar." }
+    ];
+
+    const urlParams = new URLSearchParams(window.location.search);
+    let requestedLevel = parseInt(urlParams.get('level')) || 1;
+    let currentIdx = Math.max(0, Math.min(requestedLevel - 1, levels.length - 1));
+
+    let basket = [];
+    let wrongAttempts = 0;
+    let usedMagicWand = false;
+    let usedOtherBoosters = false;
+
+    const NOTE_IMG_MAP = { 100: "images/rm100.png", 50: "images/rm50.png", 20: "images/rm20.png", 10: "images/rm10.png", 5: "images/rm5.png", 1: "images/rm1.png" };
+    const COIN_IMG_MAP = { 50: "images/50sen.png", 20: "images/20sen.png", 10: "images/10sen.png" };
+
+    function toggleToolBag(forceState) {
+      const popover = document.getElementById('tool-bag-popover');
+      if (!popover) return;
+      const shouldShow = typeof forceState === 'boolean' ? forceState : popover.classList.contains('hidden');
+      popover.classList.toggle('hidden', !shouldShow);
+      if (shouldShow && typeof playClickSound === 'function') playClickSound();
+      syncBagBadge();
+    }
+
+    function syncBagBadge() {
+      if (typeof updateBoosterUI === 'function') updateBoosterUI();
+      if (typeof getGameState === 'function') {
+        const b = getGameState().boosters || {};
+        const total = (b.hint || 0) + (b.magnet || 0) + (b.magic || 0);
+        const badge = document.getElementById('bag-total-badge');
+        if (badge) badge.textContent = total;
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('tool-bag-wrapper');
+      if (wrap && !wrap.contains(e.target)) toggleToolBag(false);
+    });
+
+    function addMoney(val) {
+      basket.push(val);
+      if (typeof playClickSound === 'function') playClickSound();
+      renderBasket();
+    }
+
+    function removeMoney(index) {
+      basket.splice(index, 1);
+      if (typeof playClickSound === 'function') playClickSound();
+      renderBasket();
+    }
+
+    function clearBasket() {
+      basket = [];
+      renderBasket();
+    }
+
+    function getCurrentTotal() {
+      return basket.reduce((acc, curr) => acc + curr, 0);
+    }
+
+    function renderBasket() {
+      const container = document.getElementById('basket-container');
+      document.getElementById('current-total-display').textContent = `RM ${getCurrentTotal().toFixed(2)}`;
+
+      if (basket.length === 0) {
+        container.innerHTML = `<p id="empty-basket-tip" class="text-xs text-slate-400 my-auto mx-auto text-center font-medium">Klik wang kertas atau syiling di sebelah kiri untuk meletakkannya di sini...</p>`;
+        return;
+      }
+
+      container.innerHTML = basket.map((val, idx) => {
+        if (val >= 1) {
+          return `
+            <div onclick="removeMoney(${idx})" title="Klik untuk pulangkan" class="relative cursor-pointer group rounded-xl overflow-hidden border-2 border-emerald-500/60 shadow-md hover:border-rose-500 transition active:scale-95 h-12 w-24 flex-shrink-0 bg-slate-800">
+              <img src="${NOTE_IMG_MAP[val]}" class="w-full h-full object-cover" alt="RM${val}" />
+              <div class="absolute inset-0 bg-rose-950/80 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white text-[11px] font-black transition">✕ Batal</div>
+            </div>`;
+        } else {
+          const senVal = Math.round(val * 100);
+          return `
+            <div onclick="removeMoney(${idx})" title="Klik untuk pulangkan" class="relative cursor-pointer group w-12 h-12 rounded-full flex items-center justify-center transition active:scale-90 flex-shrink-0">
+              <img src="${COIN_IMG_MAP[senVal]}" class="w-full h-full object-contain drop-shadow-md" alt="${senVal} sen" />
+              <div class="absolute inset-0 rounded-full bg-rose-600/85 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white text-[10px] font-black transition">✕</div>
+            </div>`;
+        }
+      }).join('');
+    }
+
+    function boosterMagicMoney() {
+      const cur = levels[currentIdx];
+      const currentCents = Math.round(getCurrentTotal() * 100);
+      const targetCents = Math.round(cur.target * 100);
+      if (currentCents === targetCents) return;
+      if (typeof useBooster === 'function' && !useBooster('magic')) return;
+
+      usedMagicWand = true;
+      let diff = targetCents - currentCents;
+      if (diff < 0) { clearBasket(); diff = targetCents; }
+
+      [10000, 5000, 2000, 1000, 500, 100, 50, 20, 10].forEach(d => {
+        while (diff >= d) { basket.push(d / 100); diff -= d; }
+      });
+
+      renderBasket();
+      syncBagBadge();
+      if (typeof playCorrectSound === 'function') playCorrectSound();
+    }
+
+    function boosterMagnetMoney() {
+      const cur = levels[currentIdx];
+      const currentCents = Math.round(getCurrentTotal() * 100);
+      const targetCents = Math.round(cur.target * 100);
+      if (currentCents >= targetCents) return;
+      if (typeof useBooster === 'function' && !useBooster('magnet')) return;
+
+      usedOtherBoosters = true;
+      const diff = targetCents - currentCents;
+      for (const d of [10000, 5000, 2000, 1000, 500, 100, 50, 20, 10]) {
+        if (d <= diff) { basket.push(d / 100); break; }
+      }
+
+      renderBasket();
+      syncBagBadge();
+      if (typeof playCorrectSound === 'function') playCorrectSound();
+    }
+
+    function boosterHintMoney() {
+      const cur = levels[currentIdx];
+      const diff = Math.round(cur.target * 100) - Math.round(getCurrentTotal() * 100);
+      usedOtherBoosters = true;
+      if (typeof useBooster === 'function' && !useBooster('hint')) return;
+      syncBagBadge();
+
+      if (diff > 0) setAIMessage(`💡 <strong>Bimbingan AI:</strong> Anda masih kekurangan <strong>RM ${(diff / 100).toFixed(2)}</strong> untuk mencukupkan sasaran!`, "Memberi petunjuk");
+      else if (diff < 0) setAIMessage(`⚠️ <strong>Bimbingan AI:</strong> Terlebih bayar <strong>RM ${(Math.abs(diff) / 100).toFixed(2)}</strong>. Klik wang dalam bekas untuk keluarkan.`, "Semak lebihan");
+      else setAIMessage(`✨ <strong>Bagus!</strong> Nilai bayaran tepat RM ${cur.target.toFixed(2)}. Sedia untuk disahkan!`, "Jawapan tepat");
+    }
+
+    function setAIMessage(text, mood = "Sedia membimbing anda") {
+      const tutorText = document.getElementById("tutor-text");
+      const moodStatus = document.getElementById("ai-mood-status");
+      tutorText.style.opacity = "0.35";
+      setTimeout(() => {
+        tutorText.innerHTML = text;
+        tutorText.style.opacity = "1";
+      }, 120);
+      if (moodStatus) moodStatus.textContent = `· ${mood}`;
+    }
+
+    function askAIWangTip() {
+      if (typeof playClickSound === 'function') playClickSound();
+      if (window.Gamification) Gamification.reportQuestProgress("ask_ai", 1);
+      setAIMessage("💡 <strong>Tips:</strong> Mulakan dengan wang kertas besar dahulu (RM100, RM50). Selepas ringgit hampir cukup, baru lengkapkan bahagian sen!", "Tips operasi");
+    }
+
+    function askAIWangFact() {
+      if (typeof playClickSound === 'function') playClickSound();
+      if (window.Gamification) Gamification.reportQuestProgress("ask_ai", 1);
+      setAIMessage("💵 <strong>Fakta:</strong> Mata wang Ringgit Malaysia menggunakan simbol RM. 1 Ringgit bersamaan dengan tepat 100 sen!", "Fakta wang");
+    }
+
+    function askAIExplainWangMission() {
+      if (typeof playClickSound === 'function') playClickSound();
+      if (window.Gamification) Gamification.reportQuestProgress("ask_ai", 1);
+      const cur = levels[currentIdx];
+      setAIMessage(`🎯 <strong>Misi:</strong> Sasaran anda ialah <strong>RM ${cur.target.toFixed(2)}</strong>. Pilih gabungan wang kertas dan syiling yang mencukupi.`, "Penerangan misi");
+    }
+
+    function checkAnswer() {
+      const cur = levels[currentIdx];
+      const diffCents = Math.round(getCurrentTotal() * 100) - Math.round(cur.target * 100);
+
+      if (diffCents === 0) {
+        if (typeof playCorrectSound === 'function') playCorrectSound();
+        if (window.UXEffects) UXEffects.launchConfetti(2600);
+
+        setAIMessage(`🎉 Tahniah! Bayaran RM ${cur.target.toFixed(2)} tepat sama dengan sasaran!`, "Misi berjaya");
+        let earnedStars = window.Gamification && Gamification.evaluateStars
+          ? Gamification.evaluateStars(wrongAttempts, usedMagicWand, usedOtherBoosters)
+          : (usedMagicWand ? 1 : (wrongAttempts > 0 ? 2 : 3));
+
+        const starDisplay = "⭐".repeat(earnedStars) + "☆".repeat(3 - earnedStars);
+        document.getElementById("reward-stars-display").textContent = `${earnedStars} Bintang (${starDisplay})`;
+        document.getElementById("reward-modal").classList.remove("hidden");
+      } else {
+        wrongAttempts++;
+        if (typeof playWrongSound === 'function') playWrongSound();
+        setAIMessage(diffCents > 0
+          ? `⚠️ Terlebih bayar RM ${(diffCents / 100).toFixed(2)}. Klik wang dalam bekas untuk mengeluarkannya.`
+          : `💡 Kurang RM ${(Math.abs(diffCents) / 100).toFixed(2)}. Tambah wang dari bank di sebelah kiri.`, "Cuba lagi");
+      }
+    }
+
+    function claimGiftAndProceed() {
+      const currentXP = Number(localStorage.getItem("mathBuddyXP")) || 0;
+      localStorage.setItem("mathBuddyXP", currentXP + 50);
+
+      const SAGA_KEY = "MATH_SAGA_MONEY_PROGRESS";
+      let progress = { unlockedLevel: 1, previousLevel: 1, stars: {} };
+      try {
+        const raw = localStorage.getItem(SAGA_KEY);
+        if (raw) progress = JSON.parse(raw);
+      } catch (e) {}
+
+      const currentFinishedLevel = currentIdx + 1;
+      let earnedStars = window.Gamification && Gamification.evaluateStars
+        ? Gamification.evaluateStars(wrongAttempts, usedMagicWand, usedOtherBoosters)
+        : 3;
+
+      if (window.Gamification) {
+        Gamification.reportQuestProgress("money_clear", 1);
+        if (earnedStars === 3 && !usedMagicWand && !usedOtherBoosters) {
+          Gamification.reportQuestProgress("perfect_star", 1);
+        }
+      }
+
+      progress.stars[currentFinishedLevel] = Math.max(progress.stars[currentFinishedLevel] || 0, earnedStars);
+      if (progress.unlockedLevel === currentFinishedLevel && currentFinishedLevel < levels.length) {
+        progress.previousLevel = currentFinishedLevel;
+        progress.unlockedLevel = currentFinishedLevel + 1;
+      }
+      localStorage.setItem(SAGA_KEY, JSON.stringify(progress));
+      document.getElementById("reward-modal").classList.add("hidden");
+      window.location.href = "peta.html?topic=money";
+    }
+
+    function updateLevelUI() {
+      wrongAttempts = 0;
+      usedMagicWand = false;
+      usedOtherBoosters = false;
+
+      const cur = levels[currentIdx];
+      document.getElementById("level-badge").textContent = `LEVEL ${currentIdx + 1} / ${levels.length}`;
+      document.getElementById("task-title").textContent = cur.title;
+      document.getElementById("target-display").textContent = `RM ${cur.target.toFixed(2)}`;
+      document.getElementById("task-story").textContent = cur.story;
+
+      renderBasket();
+      syncBagBadge();
+    }
+
+    document.addEventListener("DOMContentLoaded", updateLevelUI);
+  </script>
+</body>
+</html>

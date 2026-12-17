@@ -1,0 +1,1088 @@
+/* ==========================================================================
+   MATHBUDDY ADVENTURE - COMPLETE UNIFIED STYLESHEET
+   Supports: Core System, Responsive Breakpoints, Dark Mode, & Multi-Themes
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. ROOT VARIABLES & DEFAULT DESIGN TOKENS
+   -------------------------------------------------------------------------- */
+:root {
+  --purple: #6c5ce7;
+  --purple-dark: #5141c9;
+  --gold: #ffbd3d;
+  --coral: #ff718d;
+  --green: #36c98f;
+  --blue: #55b9f5;
+
+  --page-bg: #f5f6ff;
+  --surface: #ffffff;
+  --surface-soft: #f0eeff;
+  --text-main: #25264b;
+  --text-muted: #70728d;
+  --border: #e4e5f3;
+
+  --shadow-card: 0 10px 30px rgba(56, 49, 120, 0.09);
+  --shadow-hover: 0 16px 36px rgba(56, 49, 120, 0.16);
+
+  --font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body.adventure-body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 8% 10%, rgba(108, 92, 231, 0.09), transparent 24rem),
+    radial-gradient(circle at 95% 32%, rgba(255, 189, 61, 0.11), transparent 22rem),
+    var(--page-bg);
+  color: var(--text-main);
+  font-family: var(--font-family);
+  line-height: 1.6;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.page-container {
+  width: min(1120px, calc(100% - 36px));
+  margin-inline: auto;
+}
+
+/* --------------------------------------------------------------------------
+   2. HEADER & NAVIGATION
+   -------------------------------------------------------------------------- */
+header,
+.adventure-header {
+  position: relative;
+  z-index: 20;
+  background: linear-gradient(115deg, #5141c9, #7967ef);
+  color: #ffffff;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  transition: background 0.3s ease;
+}
+
+.header-inner {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-block: 14px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-mascot {
+  display: grid;
+  place-items: center;
+  width: 49px;
+  height: 49px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-radius: 16px;
+  font-size: 29px;
+  box-shadow: 0 4px 0 rgba(35, 27, 107, 0.16);
+}
+
+.brand-name,
+.brand-subtitle {
+  display: block;
+}
+
+.brand-name {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -0.4px;
+  line-height: 1.25;
+}
+
+.brand-subtitle {
+  margin-top: 4px;
+  color: #e5e1ff;
+  font-size: 12px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.header-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.13);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.header-button:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-1px);
+}
+
+.back-button {
+  background: #ffffff;
+  color: var(--purple-dark);
+  border-color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   3. HERO PANEL & HOMEPAGE INTRO
+   -------------------------------------------------------------------------- */
+.adventure-main {
+  flex: 1;
+  padding-block: 34px 46px;
+}
+
+.hero-panel {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  align-items: center;
+  min-height: 300px;
+  padding: clamp(25px, 5vw, 52px);
+  border: 1px solid rgba(108, 92, 231, 0.15);
+  border-radius: 30px;
+  background: linear-gradient(120deg, #ffffff 5%, #f0edff 100%);
+  box-shadow: var(--shadow-card);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.hero-panel::after {
+  content: "";
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  right: -95px;
+  top: -115px;
+  border-radius: 50%;
+  background: rgba(255, 189, 61, 0.19);
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 610px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--purple);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.1px;
+}
+
+.hero-copy h1,
+.notes-hero h1 {
+  margin: 10px 0 12px;
+  color: var(--text-main);
+  font-size: clamp(28px, 4vw, 43px);
+  font-weight: 950;
+  letter-spacing: -1.3px;
+  line-height: 1.15;
+}
+
+.hero-copy p {
+  max-width: 540px;
+  margin: 0 0 23px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.primary-button {
+  background: var(--purple);
+  color: #ffffff;
+  box-shadow: 0 5px 0 #4939b6;
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+  transform: translateY(-2px);
+}
+
+.primary-button:hover {
+  box-shadow: 0 7px 0 #4939b6;
+}
+
+.hero-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+}
+
+.hero-emoji {
+  display: grid;
+  place-items: center;
+  width: 150px;
+  height: 150px;
+  border: 8px solid #ffffff;
+  border-radius: 42px;
+  background: linear-gradient(145deg, #ffe08a, #ffbd3d);
+  font-size: 88px;
+  box-shadow: 0 12px 0 rgba(108, 92, 231, 0.12);
+  transform: rotate(4deg);
+  animation: buddy-float 3s ease-in-out infinite;
+}
+
+.hero-book {
+  position: absolute;
+  right: 6%;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border: 4px solid #ffffff;
+  border-radius: 20px;
+  background: #dff9ed;
+  font-size: 34px;
+  transform: rotate(-10deg);
+}
+
+.hero-speech {
+  position: absolute;
+  top: 12px;
+  right: 3%;
+  padding: 8px 13px;
+  border-radius: 15px 15px 15px 3px;
+  background: #ffffff;
+  color: var(--purple-dark);
+  font-size: 12px;
+  font-weight: 900;
+  box-shadow: var(--shadow-card);
+}
+
+.hero-spark {
+  position: absolute;
+  color: #ffb51b;
+  font-size: 30px;
+}
+
+.spark-one {
+  top: 20px;
+  left: 10%;
+}
+
+.spark-two {
+  right: 5%;
+  top: 50%;
+}
+
+/* --------------------------------------------------------------------------
+   4. PLAYER STATS / XP PROGRESS BAR
+   -------------------------------------------------------------------------- */
+.player-panel {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 23px;
+  padding: 21px 24px;
+  border: 1px solid var(--border);
+  border-radius: 23px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.player-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  border-radius: 19px;
+  background: #fff0cb;
+  font-size: 34px;
+}
+
+.player-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.player-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.player-heading h2 {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.level-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 30px;
+  background: #ece8ff;
+  color: #5844c8;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.muted-text {
+  color: var(--text-muted);
+}
+
+.player-details > .muted-text {
+  margin: 5px 0 11px;
+  font-size: 12px;
+}
+
+.progress-track {
+  overflow: hidden;
+  width: 100%;
+  height: 10px;
+  border-radius: 20px;
+  background: #e9e8f5;
+}
+
+.progress-fill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #6c5ce7, #aa8cff, #ffbd3d);
+  transition: width 0.6s ease;
+}
+
+.progress-caption {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.treasure-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 100px;
+  padding: 12px;
+  border: 1px solid #ffe1a0;
+  border-radius: 18px;
+  background: #fff8e6;
+  color: #865400;
+}
+
+.treasure-icon {
+  font-size: 25px;
+}
+
+.treasure-label {
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.treasure-card strong {
+  font-size: 23px;
+  font-weight: 950;
+}
+
+/* --------------------------------------------------------------------------
+   5. MISSION CARDS & ADVENTURE TILES
+   -------------------------------------------------------------------------- */
+.missions-section {
+  padding-top: 43px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  margin: 5px 0 3px;
+  color: var(--text-main);
+  font-size: 27px;
+  font-weight: 950;
+  letter-spacing: -0.7px;
+}
+
+.section-heading p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.mission-grid,
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 21px;
+}
+
+.mission-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 23px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.mission-card:hover,
+.note-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.money-card:hover { border-color: #9d91ff; }
+.fraction-card:hover { border-color: #ff9bad; }
+.notes-card:hover { border-color: #69d9ae; }
+
+.mission-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 155px;
+  overflow: hidden;
+}
+
+.money-art { background: linear-gradient(135deg, #e4ddff, #c9baff); }
+.fraction-art { background: linear-gradient(135deg, #ffe0e7, #ffc0ce); }
+.notes-art { background: linear-gradient(135deg, #d8f9e9, #a6edcf); }
+
+.mission-art::before,
+.mission-art::after {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border: 2px dashed rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+}
+
+.mission-art::before { top: -35px; left: -25px; }
+.mission-art::after { right: -35px; bottom: -45px; }
+
+.mission-number {
+  position: absolute;
+  top: 13px;
+  left: 14px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.78);
+  color: #5141a5;
+  font-size: 9px;
+  font-weight: 950;
+  letter-spacing: 0.5px;
+}
+
+.mission-emoji {
+  position: relative;
+  z-index: 1;
+  font-size: 76px;
+  filter: drop-shadow(0 7px 4px rgba(58, 44, 100, 0.12));
+  transition: transform 0.25s ease;
+}
+
+.mission-card:hover .mission-emoji {
+  transform: scale(1.1) rotate(-4deg);
+}
+
+.floating-emoji {
+  position: absolute;
+  right: 20%;
+  bottom: 20px;
+  font-size: 25px;
+}
+
+.mission-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.mission-tag {
+  align-self: flex-start;
+  padding: 5px 9px;
+  border-radius: 9px;
+  background: var(--surface-soft);
+  color: var(--purple-dark);
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.mission-content h3 {
+  margin: 13px 0 7px;
+  color: var(--text-main);
+  font-size: 17px;
+  font-weight: 950;
+  line-height: 1.35;
+}
+
+.mission-content p {
+  flex: 1;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.mission-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 21px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.reward-text {
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.mission-arrow {
+  color: var(--purple);
+  font-size: 11px;
+  font-weight: 950;
+}
+
+.encouragement-panel {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 25px;
+  padding: 21px;
+  border: 1px solid #ffe1a0;
+  border-radius: 20px;
+  background: linear-gradient(110deg, #fff9e8, #fffdf5);
+}
+
+.encouragement-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: #ffedbd;
+  font-size: 27px;
+}
+
+.encouragement-panel h2 {
+  margin: 0 0 4px;
+  color: #765016;
+  font-size: 14px;
+  font-weight: 950;
+}
+
+.encouragement-panel p {
+  margin: 0;
+  font-size: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   6. NOTES DIRECTORY
+   -------------------------------------------------------------------------- */
+.notes-main {
+  flex: 1;
+  padding-block: 44px 50px;
+}
+
+.notes-hero {
+  max-width: 650px;
+  margin: 0 auto 34px;
+  text-align: center;
+}
+
+.notes-hero-icon {
+  display: grid;
+  place-items: center;
+  width: 86px;
+  height: 86px;
+  margin: 0 auto 17px;
+  border: 5px solid #ffffff;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #e3dcff, #c7baff);
+  font-size: 48px;
+  box-shadow: var(--shadow-card);
+}
+
+.notes-hero h1 {
+  font-size: clamp(27px, 4vw, 38px);
+}
+
+.notes-hero p {
+  max-width: 560px;
+  margin: 0 auto;
+  font-size: 14px;
+}
+
+.notes-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 850px;
+  margin-inline: auto;
+}
+
+.note-card {
+  display: flex;
+  flex-direction: column;
+  padding: 27px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.note-money:hover { border-color: #9d91ff; }
+.note-fraction:hover { border-color: #ff9bad; }
+
+.note-icon {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  margin-bottom: 18px;
+  border-radius: 20px;
+  background: #ece8ff;
+  font-size: 36px;
+}
+
+.note-fraction .note-icon {
+  background: #ffe4eb;
+}
+
+.note-category {
+  color: var(--purple);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: 0.8px;
+}
+
+.note-card h2 {
+  margin: 8px 0 10px;
+  color: var(--text-main);
+  font-size: 20px;
+  font-weight: 950;
+  line-height: 1.4;
+}
+
+.note-card p {
+  flex: 1;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.note-link {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+  color: var(--purple);
+  font-size: 12px;
+  font-weight: 950;
+}
+
+.note-link span {
+  transition: transform 0.2s ease;
+}
+
+.note-card:hover .note-link span {
+  transform: translateX(5px);
+}
+
+.notes-back {
+  display: flex;
+  width: fit-content;
+  margin: 28px auto 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-main);
+}
+
+/* --------------------------------------------------------------------------
+   7. SHARED FOOTER & ANIMATIONS
+   -------------------------------------------------------------------------- */
+.adventure-footer {
+  padding: 20px 18px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  text-align: center;
+  font-size: 11px;
+}
+
+@keyframes buddy-float {
+  0%, 100% {
+    transform: translateY(0) rotate(4deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. BASE DARK MODE (FALLBACK)
+   -------------------------------------------------------------------------- */
+html.dark {
+  color-scheme: dark;
+  --page-bg: #15162a;
+  --surface: #22233d;
+  --surface-soft: #302c50;
+  --text-main: #f3f1ff;
+  --text-muted: #b8b8d1;
+  --border: #3a3b59;
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.18);
+  --shadow-hover: 0 16px 36px rgba(0, 0, 0, 0.3);
+}
+
+html.dark body.adventure-body {
+  background:
+    radial-gradient(circle at 8% 10%, rgba(108, 92, 231, 0.12), transparent 24rem),
+    var(--page-bg);
+  color: var(--text-main);
+}
+
+html.dark .hero-panel {
+  background: linear-gradient(120deg, #252541, #30294c);
+  border-color: #40385f;
+}
+
+html.dark .hero-copy h1,
+html.dark .notes-hero h1,
+html.dark .player-heading h2,
+html.dark .section-heading h2,
+html.dark .mission-content h3,
+html.dark .note-card h2 {
+  color: var(--text-main);
+}
+
+html.dark .hero-speech {
+  background: #302c50;
+  color: #e2dcff;
+}
+
+html.dark .player-avatar {
+  background: #514326;
+}
+
+html.dark .level-pill {
+  background: #39315e;
+  color: #d6ceff;
+}
+
+html.dark .progress-track {
+  background: #3b3b56;
+}
+
+html.dark .treasure-card {
+  background: #3c3320;
+  border-color: #68552c;
+  color: #ffe2a0;
+}
+
+html.dark .mission-tag {
+  background: #34304f;
+  color: #d6ceff;
+}
+
+html.dark .encouragement-panel {
+  background: linear-gradient(110deg, #332d20, #2b2930);
+  border-color: #5b4b2d;
+}
+
+html.dark .encouragement-panel h2 {
+  color: #ffe2a0;
+}
+
+html.dark .encouragement-icon {
+  background: #514326;
+}
+
+html.dark .notes-hero-icon {
+  border-color: #34304f;
+  background: linear-gradient(145deg, #39315e, #5141a5);
+}
+
+html.dark .note-icon {
+  background: #39315e;
+}
+
+html.dark .note-fraction .note-icon {
+  background: #512f43;
+}
+
+html.dark .notes-back {
+  background: var(--surface);
+  color: var(--text-main);
+}
+
+html.dark .adventure-footer {
+  border-color: var(--border);
+}
+
+
+/* ==========================================================================
+   9. UNIFIED INDIGO THEME ACCENTS & MODULE HEADERS
+   ========================================================================== */
+html.dark .header-button {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+html.dark .header-button:hover {
+  background: rgba(255, 255, 255, 0.20);
+}
+
+html.dark .adventure-footer {
+  border-color: rgba(255, 255, 255, 0.10);
+  color: rgba(255, 255, 255, 0.55);
+}
+
+header.module-header,
+header.top-notes-header {
+  background: linear-gradient(115deg, #4338ca, #6366f1) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 18px rgba(49, 46, 129, 0.18) !important;
+}
+
+html.dark header.module-header,
+html.dark header.top-notes-header {
+  background: linear-gradient(115deg, #312e81, #4338ca) !important;
+  border-bottom: 1px solid rgba(165, 180, 252, 0.18) !important;
+}
+
+/* --------------------------------------------------------------------------
+   12. RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+@media (max-width: 800px) {
+  .hero-panel {
+    grid-template-columns: 1fr 0.65fr;
+    padding: 28px;
+  }
+
+  .hero-emoji {
+    width: 120px;
+    height: 120px;
+    border-radius: 34px;
+    font-size: 70px;
+  }
+
+  .mission-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mission-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-container {
+    width: min(100% - 24px, 480px);
+  }
+
+  .header-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .brand-name {
+    font-size: 16px;
+  }
+
+  .hero-panel {
+    grid-template-columns: 1fr;
+    padding: 25px 21px;
+    border-radius: 24px;
+  }
+
+  .hero-copy h1 {
+    font-size: 31px;
+  }
+
+  .hero-copy p {
+    font-size: 13px;
+  }
+
+  .hero-art {
+    min-height: 175px;
+    margin-top: 8px;
+  }
+
+  .hero-emoji {
+    width: 112px;
+    height: 112px;
+    font-size: 66px;
+  }
+
+  .hero-speech {
+    right: 12%;
+  }
+
+  .player-panel {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 13px;
+    padding: 17px;
+  }
+
+  .player-avatar {
+    width: 49px;
+    height: 49px;
+    font-size: 28px;
+  }
+
+  .player-details {
+    flex-basis: calc(100% - 65px);
+  }
+
+  .treasure-card {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+    padding: 9px 13px;
+  }
+
+  .treasure-card strong {
+    margin-left: auto;
+    font-size: 19px;
+  }
+
+  .missions-section {
+    padding-top: 32px;
+  }
+
+  .section-heading h2 {
+    font-size: 24px;
+  }
+
+  .mission-grid,
+  .notes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mission-card:last-child {
+    grid-column: auto;
+  }
+
+  .mission-art {
+    min-height: 145px;
+  }
+
+  .mission-content {
+    padding: 19px;
+  }
+
+  .encouragement-panel {
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .notes-main {
+    padding-top: 30px;
+  }
+
+  .note-card {
+    padding: 22px;
+  }
+
+  .back-button {
+    flex: 1;
+  }
+}
+
+/* Reduced-motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4338ca" />
+  <title>MathBuddy - Nota Pecahan</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+
+  <!-- External Stylesheets -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="nota.css" />
+  <script src="theme.js"></script>
+  <script src="settings-modal.js"></script>
+  <script src="sound.js"></script>
+  <script src="nav-dropdown.js"></script>
+  <script src="lang.js"></script>
+  <script src="avatar.js"></script>
+  <script src="gamification.js"></script>
+</head>
+
+<body class="min-h-screen text-slate-800 dark:text-slate-100 transition-colors duration-200">
+  <!-- HEADER -->
+  <header class="top-notes-header sticky top-0 z-50 bg-indigo-700 text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-3">
+        <span class="grid place-items-center w-11 h-11 bg-white/15 rounded-2xl text-2xl">
+          🍕
+        </span>
+        <span>
+          <span class="font-black text-base block">MathBuddy</span>
+          <span class="text-[11px] text-indigo-200 block" data-ms="Nota Pecahan" data-en="Fraction Notes">
+            Nota Pecahan
+          </span>
+        </span>
+      </a>
+
+      <div class="flex items-center gap-2 flex-wrap">
+		<div class="flex items-center gap-2">
+		  <button
+			type="button"
+			onclick="openSettingsModal()"
+			class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-bold transition flex items-center gap-1.5"
+		  >
+			⚙️ <span data-ms="Tetapan" data-en="Settings" class="hidden sm:inline">Tetapan</span>
+		  </button>
+
+		  <!-- Hamburger Page Dropdown Mount -->
+		  <div id="nav-dropdown-mount"></div>
+		</div>
+
+        <a href="nota.html"
+           class="rounded-xl bg-indigo-900/50 hover:bg-indigo-900 px-3 py-2 text-xs font-bold transition"
+           data-ms="← Pusat Nota"
+           data-en="← Notes Centre">
+          ← Pusat Nota
+        </a>
+
+        <a href="index.html"
+           class="rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 px-3 py-2 text-xs font-extrabold shadow transition"
+           data-ms="Menu Utama"
+           data-en="Home">
+          Menu Utama
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- HERO BANNER -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-violet-600 to-blue-600 text-white p-6 sm:p-9 shadow-xl">
+      <div class="absolute -right-3 -top-6 text-[145px] opacity-10 select-none" aria-hidden="true">🍕</div>
+
+      <div class="relative max-w-3xl">
+        <span class="inline-flex rounded-full bg-white/15 border border-white/20 px-3 py-1 text-[10px] font-black uppercase tracking-widest"
+              data-ms="TAHUN 4 · PECAHAN"
+              data-en="YEAR 4 · FRACTIONS">
+          TAHUN 4 · PECAHAN
+        </span>
+
+        <h1 class="mt-4 text-3xl sm:text-4xl font-black leading-tight tracking-tight"
+            data-ms="Jom Terokai Dunia Pecahan! 🍕"
+            data-en="Let's Explore the World of Fractions! 🍕">
+          Jom Terokai Dunia Pecahan! 🍕
+        </h1>
+
+        <p class="mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-indigo-100"
+           data-ms="Kenali pengangka dan penyebut, fahami pecahan wajar, lihat bahagian pizza secara visual dan cuba aktiviti interaktif bersama MathBuddy."
+           data-en="Learn about numerators and denominators, understand proper fractions, explore pizza fractions visually, and try interactive activities with MathBuddy.">
+          Kenali pengangka dan penyebut, fahami pecahan wajar, lihat bahagian pizza secara visual dan cuba aktiviti interaktif bersama MathBuddy.
+        </p>
+
+        <div class="no-print mt-6 flex flex-wrap gap-3">
+          <a href="#asas"
+             class="rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 px-5 py-3 text-sm font-extrabold shadow"
+             data-ms="📖 Mula Belajar"
+             data-en="📖 Start Learning">
+            📖 Mula Belajar
+          </a>
+
+          <a href="#visual"
+             class="rounded-xl border border-white/30 bg-white/10 hover:bg-white/20 px-5 py-3 text-sm font-extrabold"
+             data-ms="🍕 Cuba Visual"
+             data-en="🍕 Try Visualiser">
+            🍕 Cuba Visual
+          </a>
+
+          <button onclick="window.print()"
+                  class="rounded-xl border border-white/30 bg-white/10 hover:bg-white/20 px-5 py-3 text-sm font-extrabold"
+                  data-ms="🖨️ Cetak Nota"
+                  data-en="🖨️ Print Notes">
+            🖨️ Cetak Nota
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK NAVIGATION -->
+    <section class="no-print grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <a href="#asas" class="interactive-card glass-card p-4 flex items-center gap-3">
+        <span class="text-2xl">📚</span>
+        <span class="text-sm font-extrabold" data-ms="Asas Pecahan" data-en="Fraction Basics">Asas Pecahan</span>
+      </a>
+
+      <a href="#visual" class="interactive-card glass-card p-4 flex items-center gap-3">
+        <span class="text-2xl">🍕</span>
+        <span class="text-sm font-extrabold" data-ms="Visual Pecahan" data-en="Fraction Visualiser">Visual Pecahan</span>
+      </a>
+
+      <a href="#kalkulator" class="interactive-card glass-card p-4 flex items-center gap-3">
+        <span class="text-2xl">🧮</span>
+        <span class="text-sm font-extrabold" data-ms="Kalkulator" data-en="Calculator">Kalkulator</span>
+      </a>
+
+      <a href="#kuiz" class="interactive-card glass-card p-4 flex items-center gap-3">
+        <span class="text-2xl">🎯</span>
+        <span class="text-sm font-extrabold" data-ms="Kuiz Pecahan" data-en="Fraction Quiz">Kuiz Pecahan</span>
+      </a>
+    </section>
+
+    <!-- VIDEO -->
+    <section class="video-section glass-card p-5 sm:p-7 space-y-4">
+      <div class="flex items-start gap-3 border-b border-slate-100 dark:border-slate-700 pb-4">
+        <span class="grid place-items-center w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-950/40 text-2xl">
+          📺
+        </span>
+        <div>
+          <h2 class="section-title" data-ms="Video Pembelajaran Pecahan" data-en="Fractions Learning Video">
+            Video Pembelajaran Pecahan
+          </h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1"
+             data-ms="Tonton penerangan visual tentang pengangka, penyebut dan pecahan wajar."
+             data-en="Watch a visual explanation of numerators, denominators, and proper fractions.">
+            Tonton penerangan visual tentang pengangka, penyebut dan pecahan wajar.
+          </p>
+        </div>
+      </div>
+
+      <div class="video-frame">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/fjDeq6hcyi4"
+          title="Video pembelajaran pecahan"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <p class="text-xs text-slate-500 dark:text-slate-400"
+         data-ms="💡 Tip: Perhatikan jumlah keseluruhan bahagian dan berapa bahagian yang dipilih."
+         data-en="💡 Tip: Pay attention to the total number of parts and how many parts are selected.">
+        💡 Tip: Perhatikan jumlah keseluruhan bahagian dan berapa bahagian yang dipilih.
+      </p>
+    </section>
+
+    <!-- FRACTION BASICS -->
+    <section id="asas" class="glass-card p-5 sm:p-7 space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="text-xs font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-300" data-ms="MODUL 01" data-en="MODULE 01">
+            MODUL 01
+          </p>
+          <h2 class="section-title mt-1" data-ms="Kenali Pecahan" data-en="Understanding Fractions">
+            Kenali Pecahan
+          </h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-2" data-ms="Pecahan mewakili sebahagian daripada satu keseluruhan." data-en="A fraction represents part of a whole.">
+            Pecahan mewakili sebahagian daripada satu keseluruhan.
+          </p>
+        </div>
+        <span class="text-3xl">📘</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <article class="rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900 p-5">
+          <div class="flex items-center gap-3">
+            <span class="grid place-items-center w-11 h-11 rounded-xl bg-white dark:bg-slate-800 text-xl">🔢</span>
+            <h3 class="font-extrabold text-indigo-900 dark:text-indigo-200" data-ms="Pengangka" data-en="Numerator">
+              Pengangka
+            </h3>
+          </div>
+
+          <div class="mt-4 flex items-center gap-5">
+            <div class="fraction-display text-indigo-700 dark:text-indigo-200">
+              <span>3</span>
+              <span class="fraction-line"></span>
+              <span>4</span>
+            </div>
+            <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed"
+               data-ms="Nombor di bahagian atas. Pengangka menunjukkan berapa banyak bahagian yang diambil atau dipilih."
+               data-en="The number on top. The numerator tells us how many parts are taken or selected.">
+              Nombor di bahagian atas. Pengangka menunjukkan berapa banyak bahagian yang diambil atau dipilih.
+            </p>
+          </div>
+        </article>
+
+        <article class="rounded-2xl bg-violet-50 dark:bg-violet-950/30 border border-violet-100 dark:border-violet-900 p-5">
+          <div class="flex items-center gap-3">
+            <span class="grid place-items-center w-11 h-11 rounded-xl bg-white dark:bg-slate-800 text-xl">🧩</span>
+            <h3 class="font-extrabold text-violet-900 dark:text-violet-200" data-ms="Penyebut" data-en="Denominator">
+              Penyebut
+            </h3>
+          </div>
+
+          <div class="mt-4 flex items-center gap-5">
+            <div class="fraction-display text-violet-700 dark:text-violet-200">
+              <span>3</span>
+              <span class="fraction-line"></span>
+              <span>4</span>
+            </div>
+            <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed"
+               data-ms="Nombor di bahagian bawah. Penyebut menunjukkan jumlah semua bahagian yang sama saiz."
+               data-en="The number on the bottom. The denominator tells us the total number of equal-sized parts.">
+              Nombor di bahagian bawah. Penyebut menunjukkan jumlah semua bahagian yang sama saiz.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <div class="rounded-2xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/30 p-5">
+        <h3 class="font-extrabold text-emerald-900 dark:text-emerald-200" data-ms="✅ Apakah pecahan wajar?" data-en="✅ What is a proper fraction?">
+          ✅ Apakah pecahan wajar?
+        </h3>
+        <p class="text-sm text-emerald-900 dark:text-emerald-100 mt-2 leading-relaxed"
+           data-ms="Pecahan wajar mempunyai pengangka yang lebih kecil daripada penyebut. Contohnya, 1/2, 2/3 dan 3/4."
+           data-en="A proper fraction has a numerator smaller than its denominator. Examples include 1/2, 2/3, and 3/4.">
+          Pecahan wajar mempunyai pengangka yang lebih kecil daripada penyebut. Contohnya, 1/2, 2/3 dan 3/4.
+        </p>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE PIZZA VISUALISER -->
+    <section id="visual" class="glass-card p-5 sm:p-7 space-y-5">
+      <div>
+        <p class="text-xs font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-300" data-ms="MODUL 02" data-en="MODULE 02">
+          MODUL 02
+        </p>
+        <h2 class="section-title mt-1" data-ms="🍕 Makmal Visual Pecahan" data-en="🍕 Fraction Visual Lab">
+          🍕 Makmal Visual Pecahan
+        </h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-2"
+           data-ms="Tukar pengangka dan penyebut untuk melihat bahagian pizza yang dipilih."
+           data-en="Change the numerator and denominator to see how much of the pizza is selected.">
+          Tukar pengangka dan penyebut untuk melihat bahagian pizza yang dipilih.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <div class="rounded-2xl bg-indigo-50 dark:bg-indigo-950/30 p-5">
+          <svg id="pizza-visual" class="pizza-svg" viewBox="0 0 220 220" role="img" aria-label="Pizza slice diagram"></svg>
+
+          <div class="text-center mt-4">
+            <p id="visual-fraction" class="text-3xl font-black text-indigo-700 dark:text-indigo-200">3/4</p>
+            <p id="visual-explanation" class="text-sm text-slate-600 dark:text-slate-300 mt-2">3 daripada 4 bahagian dipilih.</p>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-4 mt-4 text-xs font-bold">
+            <span class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-sm bg-rose-400"></span>
+              <span data-ms="Bahagian dipilih" data-en="Selected parts">Bahagian dipilih</span>
+            </span>
+            <span class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-sm bg-pink-100 border border-pink-200"></span>
+              <span data-ms="Bahagian baki" data-en="Remaining parts">Bahagian baki</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="space-y-5">
+          <div>
+            <label for="visual-numerator" class="block text-sm font-bold mb-2" data-ms="Pengangka — bahagian dipilih" data-en="Numerator — selected parts">
+              Pengangka — bahagian dipilih
+            </label>
+            <input id="visual-numerator" class="field" type="number" min="1" max="3" value="3" step="1" />
+          </div>
+
+          <div>
+            <label for="visual-denominator" class="block text-sm font-bold mb-2" data-ms="Penyebut — jumlah bahagian" data-en="Denominator — total parts">
+              Penyebut — jumlah bahagian
+            </label>
+            <input id="visual-denominator" class="field" type="number" min="2" max="12" value="4" step="1" />
+          </div>
+
+          <div class="rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 p-4">
+            <p class="font-extrabold text-amber-900 dark:text-amber-200" data-ms="💡 Ingat!" data-en="💡 Remember!">
+              💡 Ingat!
+            </p>
+            <p class="text-sm text-amber-900 dark:text-amber-100 mt-2 leading-relaxed"
+               data-ms="Penyebut menentukan jumlah potongan yang sama saiz. Pengangka pula menentukan berapa potongan yang dipilih."
+               data-en="The denominator determines the total number of equal-sized slices. The numerator determines how many slices are selected.">
+              Penyebut menentukan jumlah potongan yang sama saiz. Pengangka pula menentukan berapa potongan yang dipilih.
+            </p>
+          </div>
+
+          <button type="button" onclick="resetPizzaVisual()" class="secondary-btn w-full" data-ms="↻ Tetapkan Semula Visual" data-en="↻ Reset Visual">
+            ↻ Tetapkan Semula Visual
+          </button>
+          <p id="visual-feedback" class="text-xs text-slate-500 dark:text-slate-400" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EQUIVALENT FRACTIONS -->
+    <section class="glass-card p-5 sm:p-7 space-y-5">
+      <div>
+        <p class="text-xs font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-300" data-ms="MODUL 03" data-en="MODULE 03">
+          MODUL 03
+        </p>
+        <h2 class="section-title mt-1" data-ms="📊 Pecahan Setara" data-en="📊 Equivalent Fractions">
+          📊 Pecahan Setara
+        </h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-2"
+           data-ms="Pecahan setara mempunyai nilai yang sama walaupun nombor pengangka dan penyebutnya berbeza."
+           data-en="Equivalent fractions have the same value even when their numerators and denominators differ.">
+          Pecahan setara mempunyai nilai yang sama walaupun nombor pengangka dan penyebutnya berbeza.
+        </p>
+      </div>
+
+      <div class="space-y-5">
+        <div>
+          <div class="flex items-center justify-between gap-3 mb-2">
+            <span class="font-extrabold text-sm">1</span>
+            <span class="fraction-small"><span>1</span><span class="fraction-line"></span><span>2</span></span>
+          </div>
+          <div class="fraction-strip" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+            <div class="fraction-cell filled"></div>
+            <div class="fraction-cell"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between gap-3 mb-2">
+            <span class="font-extrabold text-sm">2</span>
+            <span class="fraction-small"><span>2</span><span class="fraction-line"></span><span>4</span></span>
+          </div>
+          <div class="fraction-strip" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
+            <div class="fraction-cell filled"></div>
+            <div class="fraction-cell filled"></div>
+            <div class="fraction-cell"></div>
+            <div class="fraction-cell"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between gap-3 mb-2">
+            <span class="font-extrabold text-sm">3</span>
+            <span class="fraction-small"><span>4</span><span class="fraction-line"></span><span>8</span></span>
+          </div>
+          <div class="fraction-strip" style="grid-template-columns: repeat(8, minmax(0, 1fr));">
+            <div class="fraction-cell filled"></div>
+            <div class="fraction-cell filled"></div>
+            <div class="fraction-cell filled"></div>
+            <div class="fraction-cell filled"></div>
+            <div class="fraction-cell"></div>
+            <div class="fraction-cell"></div>
+            <div class="fraction-cell"></div>
+            <div class="fraction-cell"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900 p-5 text-center">
+        <p class="text-sm text-indigo-900 dark:text-indigo-200 font-bold"
+           data-ms="Ketiga-tiga jalur menunjukkan separuh daripada satu keseluruhan."
+           data-en="All three bars show one-half of a whole.">
+          Ketiga-tiga jalur menunjukkan separuh daripada satu keseluruhan.
+        </p>
+        <p class="text-2xl font-black text-indigo-700 dark:text-indigo-200 mt-3">
+          1/2 = 2/4 = 4/8
+        </p>
+      </div>
+    </section>
+
+    <!-- FRACTION CALCULATOR -->
+    <section id="kalkulator" class="glass-card p-5 sm:p-7 space-y-5">
+      <div>
+        <p class="text-xs font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-300" data-ms="MODUL 04" data-en="MODULE 04">
+          MODUL 04
+        </p>
+        <h2 class="section-title mt-1" data-ms="🧮 Kalkulator Pecahan" data-en="🧮 Fraction Calculator">
+          🧮 Kalkulator Pecahan
+        </h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-2"
+           data-ms="Masukkan dua pecahan dan pilih operasi untuk mengira jawapan."
+           data-en="Enter two fractions and choose an operation to calculate the answer.">
+          Masukkan dua pecahan dan pilih operasi untuk mengira jawapan.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+        <!-- Fraction A -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-700 p-4">
+          <h3 class="font-extrabold text-center mb-4 text-sm" data-ms="Pecahan Pertama" data-en="First Fraction">
+            Pecahan Pertama
+          </h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="fraction-a-n" class="block text-xs font-bold mb-2" data-ms="Pengangka" data-en="Numerator">Pengangka</label>
+              <input id="fraction-a-n" type="number" min="0" max="1000" value="1" class="field" />
+            </div>
+            <div>
+              <label for="fraction-a-d" class="block text-xs font-bold mb-2" data-ms="Penyebut" data-en="Denominator">Penyebut</label>
+              <input id="fraction-a-d" type="number" min="1" max="1000" value="2" class="field" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Operation -->
+        <div>
+          <label for="fraction-operation" class="block text-sm font-bold mb-2" data-ms="Pilih Operasi" data-en="Choose Operation">
+            Pilih Operasi
+          </label>
+          <select id="fraction-operation" class="field font-bold">
+            <option value="add" data-ms="Tambah (+)" data-en="Add (+)">Tambah (+)</option>
+            <option value="subtract" data-ms="Tolak (−)" data-en="Subtract (−)">Tolak (−)</option>
+            <option value="multiply" data-ms="Darab (×)" data-en="Multiply (×)">Darab (×)</option>
+            <option value="divide" data-ms="Bahagi (÷)" data-en="Divide (÷)">Bahagi (÷)</option>
+          </select>
+
+          <button type="button" id="calculate-fraction-btn" class="primary-btn w-full mt-3" onclick="calculateFraction()" data-ms="🧮 Kira Jawapan" data-en="🧮 Calculate">
+            🧮 Kira Jawapan
+          </button>
+        </div>
+
+        <!-- Fraction B -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-700 p-4">
+          <h3 class="font-extrabold text-center mb-4 text-sm" data-ms="Pecahan Kedua" data-en="Second Fraction">
+            Pecahan Kedua
+          </h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="fraction-b-n" class="block text-xs font-bold mb-2" data-ms="Pengangka" data-en="Numerator">Pengangka</label>
+              <input id="fraction-b-n" type="number" min="0" max="1000" value="1" class="field" />
+            </div>
+            <div>
+              <label for="fraction-b-d" class="block text-xs font-bold mb-2" data-ms="Penyebut" data-en="Denominator">Penyebut</label>
+              <input id="fraction-b-d" type="number" min="1" max="1000" value="4" class="field" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 p-5">
+        <p class="text-xs font-bold text-indigo-700 dark:text-indigo-300" data-ms="JAWAPAN" data-en="ANSWER">JAWAPAN</p>
+        <p id="fraction-calc-result" class="text-2xl sm:text-3xl font-black text-indigo-700 dark:text-indigo-200 mt-3 break-words" aria-live="polite">
+          1/2 + 1/4 = 3/4
+        </p>
+        <p id="fraction-calc-explanation" class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+          Jawapan dipermudahkan kepada bentuk paling ringkas.
+        </p>
+      </div>
+    </section>
+
+    <!-- HOW TO ADD FRACTIONS -->
+    <section class="glass-card p-5 sm:p-7 space-y-5">
+      <div>
+        <p class="text-xs font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-300" data-ms="MODUL 05" data-en="MODULE 05">
+          MODUL 05
+        </p>
+        <h2 class="section-title mt-1" data-ms="✏️ Cara Mengira Pecahan" data-en="✏️ How to Calculate Fractions">
+          ✏️ Cara Mengira Pecahan
+        </h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-2" data-ms="Ikuti contoh langkah demi langkah ini." data-en="Follow these step-by-step examples.">
+          Ikuti contoh langkah demi langkah ini.
+        </p>
+      </div>
+
+      <div class="space-y-5">
+        <div class="flex gap-4 items-start">
+          <div class="step-number">1</div>
+          <div class="flex-1">
+            <h3 class="font-extrabold text-sm" data-ms="Tambah pecahan dengan penyebut yang sama" data-en="Add fractions with the same denominator">
+              Tambah pecahan dengan penyebut yang sama
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1" data-ms="Tambah pengangka, kemudian kekalkan penyebut yang sama." data-en="Add the numerators, then keep the same denominator.">
+              Tambah pengangka, kemudian kekalkan penyebut yang sama.
+            </p>
+            <div class="mt-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 p-4">
+              <p class="font-mono text-lg sm:text-xl font-bold">1/4 + 2/4 = 3/4</p>
+              <p class="text-xs text-indigo-700 dark:text-indigo-300 mt-2" data-ms="✅ Jawapan: tiga perempat" data-en="✅ Answer: three-quarters">
+                ✅ Jawapan: tiga perempat
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex gap-4 items-start">
+          <div class="step-number">2</div>
+          <div class="flex-1">
+            <h3 class="font-extrabold text-sm" data-ms="Tolak pecahan dengan penyebut yang sama" data-en="Subtract fractions with the same denominator">
+              Tolak pecahan dengan penyebut yang sama
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1" data-ms="Tolak pengangka, kemudian kekalkan penyebut yang sama." data-en="Subtract the numerators, then keep the same denominator.">
+              Tolak pengangka, kemudian kekalkan penyebut yang sama.
+            </p>
+            <div class="mt-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 p-4">
+              <p class="font-mono text-lg sm:text-xl font-bold">3/5 − 1/5 = 2/5</p>
+              <p class="text-xs text-emerald-800 dark:text-emerald-200 mt-2" data-ms="✅ Jawapan: dua perlima" data-en="✅ Answer: two-fifths">
+                ✅ Jawapan: dua perlima
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex gap-4 items-start">
+          <div class="step-number">3</div>
+          <div class="flex-1">
+            <h3 class="font-extrabold text-sm" data-ms="Kenal pasti pecahan setara" data-en="Identify equivalent fractions">
+              Kenal pasti pecahan setara
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1"
+               data-ms="Darab atau bahagi pengangka dan penyebut dengan nombor yang sama untuk mendapatkan pecahan setara."
+               data-en="Multiply or divide the numerator and denominator by the same number to get an equivalent fraction.">
+              Darab atau bahagi pengangka dan penyebut dengan nombor yang sama untuk mendapatkan pecahan setara.
+            </p>
+            <div class="mt-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 p-4">
+              <p class="font-mono text-lg sm:text-xl font-bold">1/2 = 2/4 = 4/8</p>
+              <p class="text-xs text-amber-800 dark:text-amber-200 mt-2" data-ms="✅ Semua pecahan ini mempunyai nilai yang sama." data-en="✅ All these fractions have the same value.">
+                ✅ Semua pecahan ini mempunyai nilai yang sama.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE QUIZ -->
+    <section id="kuiz" class="glass-card p-5 sm:p-7 space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="text-xs font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-300" data-ms="MODUL 06" data-en="MODULE 06">
+            MODUL 06
+          </p>
+          <h2 class="section-title mt-1" data-ms="🎯 Cabaran Mini MathBuddy" data-en="🎯 MathBuddy Mini Challenge">
+            🎯 Cabaran Mini MathBuddy
+          </h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-2" data-ms="Jawab soalan untuk menguji kefahaman anda." data-en="Answer the questions to test your understanding.">
+            Jawab soalan untuk menguji kefahaman anda.
+          </p>
+        </div>
+        <span class="text-3xl">🏆</span>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3">
+        <div class="rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 p-3 text-center">
+          <p class="text-xs font-bold text-indigo-600 dark:text-indigo-300" data-ms="Soalan" data-en="Question">Soalan</p>
+          <p id="quiz-count" class="text-xl font-black mt-1">1</p>
+        </div>
+        <div class="rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 p-3 text-center">
+          <p class="text-xs font-bold text-emerald-700 dark:text-emerald-300" data-ms="Betul" data-en="Correct">Betul</p>
+          <p id="quiz-correct" class="text-xl font-black mt-1">0</p>
+        </div>
+        <div class="rounded-2xl bg-amber-50 dark:bg-amber-950/40 p-3 text-center">
+          <p class="text-xs font-bold text-amber-700 dark:text-amber-300" data-ms="Markah" data-en="Score">Markah</p>
+          <p id="quiz-score" class="text-xl font-black mt-1">0%</p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-indigo-100 dark:border-indigo-900 bg-gradient-to-br from-indigo-50 to-violet-50 dark:from-indigo-950/50 dark:to-violet-950/30 p-5 sm:p-6">
+        <div class="flex items-center justify-between gap-3">
+          <span id="quiz-type" class="text-[10px] font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-300">
+            TAMBAH PECAHAN
+          </span>
+          <span class="text-xl">🧠</span>
+        </div>
+
+        <p id="quiz-question" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-4">
+          1/4 + 2/4 = ?
+        </p>
+
+        <p id="quiz-instruction" class="text-sm text-slate-500 dark:text-slate-400 mt-3" data-ms="Masukkan pengangka dan penyebut jawapan anda." data-en="Enter the numerator and denominator of your answer.">
+          Masukkan pengangka dan penyebut jawapan anda.
+        </p>
+
+        <form id="quiz-form" class="mt-5 space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="quiz-answer-n" class="block text-sm font-bold mb-2" data-ms="Pengangka jawapan" data-en="Answer numerator">
+                Pengangka jawapan
+              </label>
+              <input id="quiz-answer-n" type="number" min="0" max="1000" required class="field" placeholder="3" autocomplete="off" />
+            </div>
+
+            <div>
+              <label for="quiz-answer-d" class="block text-sm font-bold mb-2" data-ms="Penyebut jawapan" data-en="Answer denominator">
+                Penyebut jawapan
+              </label>
+              <input id="quiz-answer-d" type="number" min="1" max="1000" required class="field" placeholder="4" autocomplete="off" />
+            </div>
+          </div>
+
+          <button type="submit" class="primary-btn w-full sm:w-auto" data-ms="Semak Jawapan ✓" data-en="Check Answer ✓">
+            Semak Jawapan ✓
+          </button>
+        </form>
+
+        <div id="quiz-feedback" class="hidden mt-4 feedback" role="status" aria-live="polite"></div>
+
+        <div class="no-print mt-4 flex flex-wrap gap-3">
+          <button id="hint-quiz-btn" type="button" class="secondary-btn" data-ms="💡 Petunjuk" data-en="💡 Hint">
+            💡 Petunjuk
+          </button>
+          <button id="next-quiz-btn" type="button" class="primary-btn" data-ms="Soalan Seterusnya →" data-en="Next Question →">
+            Soalan Seterusnya →
+          </button>
+          <button id="reset-quiz-btn" type="button" class="rounded-xl border border-slate-300 dark:border-slate-600 px-4 py-3 text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-700 transition" data-ms="↻ Mula Semula" data-en="↻ Restart">
+            ↻ Mula Semula
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="glass-card p-5 sm:p-7 space-y-4">
+      <div>
+        <p class="text-xs font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-300" data-ms="ULANG KAJI" data-en="REVISION">
+          ULANG KAJI
+        </p>
+        <h2 class="section-title mt-1" data-ms="Soalan Lazim" data-en="Frequently Asked Questions">
+          Soalan Lazim
+        </h2>
+      </div>
+
+      <details class="rounded-xl border border-slate-200 dark:border-slate-700 p-4">
+        <summary class="font-bold text-sm" data-ms="Apakah pengangka?" data-en="What is a numerator?">
+          Apakah pengangka?
+        </summary>
+        <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed"
+           data-ms="Pengangka ialah nombor di atas garis pecahan. Ia menunjukkan bilangan bahagian yang dipilih."
+           data-en="The numerator is the number above the fraction bar. It shows how many parts are selected.">
+          Pengangka ialah nombor di atas garis pecahan. Ia menunjukkan bilangan bahagian yang dipilih.
+        </p>
+      </details>
+
+      <details class="rounded-xl border border-slate-200 dark:border-slate-700 p-4">
+        <summary class="font-bold text-sm" data-ms="Apakah penyebut?" data-en="What is a denominator?">
+          Apakah penyebut?
+        </summary>
+        <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed"
+           data-ms="Penyebut ialah nombor di bawah garis pecahan. Ia menunjukkan jumlah bahagian yang sama saiz."
+           data-en="The denominator is the number below the fraction bar. It shows the total number of equal-sized parts.">
+          Penyebut ialah nombor di bawah garis pecahan. Ia menunjukkan jumlah bahagian yang sama saiz.
+        </p>
+      </details>
+
+      <details class="rounded-xl border border-slate-200 dark:border-slate-700 p-4">
+        <summary class="font-bold text-sm" data-ms="Adakah 2/4 sama dengan 1/2?" data-en="Is 2/4 equal to 1/2?">
+          Adakah 2/4 sama dengan 1/2?
+        </summary>
+        <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed"
+           data-ms="Ya. Kedua-duanya mewakili nilai yang sama, iaitu separuh daripada satu keseluruhan."
+           data-en="Yes. Both fractions represent the same value: one-half of a whole.">
+          Ya. Kedua-duanya mewakili nilai yang sama, iaitu separuh daripada satu keseluruhan.
+        </p>
+      </details>
+    </section>
+
+    <!-- SCRATCHPAD -->
+    <section class="glass-card p-5 sm:p-7 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <p class="text-xs font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-300" data-ms="RUANG KENDIRI" data-en="PERSONAL SPACE">
+            RUANG KENDIRI
+          </p>
+          <h2 class="section-title mt-1" data-ms="📝 Buku Catatan Matematik" data-en="📝 Mathematics Notebook">
+            📝 Buku Catatan Matematik
+          </h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-2"
+             data-ms="Catat formula, contoh pengiraan atau perkara yang perlu diingat."
+             data-en="Write down formulas, calculation examples, or things to remember.">
+            Catat formula, contoh pengiraan atau perkara yang perlu diingat.
+          </p>
+        </div>
+
+        <span id="save-status" class="text-xs text-emerald-600 dark:text-emerald-400 font-bold" data-ms="✓ Simpanan automatik" data-en="✓ Auto-save">
+          ✓ Simpanan automatik
+        </span>
+      </div>
+
+      <textarea
+        id="scratchpad"
+        rows="4"
+        maxlength="10000"
+        class="field resize-y text-xs"
+        placeholder="Contoh: Pengangka = atas, Penyebut = bawah. 1/2 = 2/4 = 4/8"></textarea>
+
+      <div class="no-print flex flex-wrap items-center justify-between gap-3">
+        <p class="text-xs text-slate-400" data-ms="Catatan disimpan dalam pelayar pada peranti ini." data-en="Notes are saved in the browser on this device.">
+          Catatan disimpan dalam pelayar pada peranti ini.
+        </p>
+
+        <button
+          id="clear-notes-btn"
+          type="button"
+          class="rounded-xl border border-rose-200 dark:border-rose-900 px-4 py-2 text-xs font-bold text-rose-600 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition"
+          data-ms="🗑️ Padam Catatan"
+          data-en="🗑️ Clear Notes">
+          🗑️ Padam Catatan
+        </button>
+      </div>
+    </section>
+
+    <!-- PRACTICE CALL-TO-ACTION -->
+    <section class="no-print rounded-3xl bg-gradient-to-r from-indigo-600 to-violet-600 p-6 sm:p-8 text-white text-center">
+      <div class="text-4xl">🚀</div>
+      <h2 class="text-2xl font-black mt-3" data-ms="Sudah Bersedia untuk Berlatih?" data-en="Ready to Practise?">
+        Sudah Bersedia untuk Berlatih?
+      </h2>
+      <p class="text-sm text-indigo-100 max-w-xl mx-auto mt-2 leading-relaxed"
+         data-ms="Gunakan pengetahuan yang telah dipelajari untuk mencuba latihan pecahan bersama MathBuddy."
+         data-en="Use what you have learned to test your skills in the fraction training module.">
+        Gunakan pengetahuan yang telah dipelajari untuk mencuba latihan pecahan bersama MathBuddy.
+      </p>
+
+      <div class="mt-5 flex flex-col sm:flex-row justify-center gap-3">
+        <a href="pecahan.html"
+           class="inline-flex justify-center rounded-xl bg-white text-indigo-700 px-6 py-3 font-extrabold text-sm hover:bg-indigo-50 shadow transition"
+           data-ms="Mula Latihan Pecahan →"
+           data-en="Start Fraction Practice →">
+          Mula Latihan Pecahan →
+        </a>
+
+        <button onclick="window.print()"
+                class="rounded-xl border border-white/30 bg-white/10 px-6 py-3 font-extrabold text-sm hover:bg-white/20 transition"
+                data-ms="🖨️ Cetak Nota"
+                data-en="🖨️ Print Notes">
+          🖨️ Cetak Nota
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="no-print text-center px-4 py-6 text-xs text-slate-400">
+    <p class="font-bold">MathBuddy · 💜</p>
+    <p class="mt-1" data-ms="Nota pembelajaran pecahan untuk murid Tahun 4." data-en="Fraction learning notes for Year 4 pupils.">
+      Nota pembelajaran pecahan untuk murid Tahun 4.
+    </p>
+  </footer>
+
+  <!-- SCRIPT LOGIC -->
+  <script>
+    function getLang() {
+      return localStorage.getItem('app_lang') || 'ms';
+    }
+
+    function textFor(ms, en) {
+      return getLang() === 'ms' ? ms : en;
+    }
+
+    function toggleFractionLanguage() {
+      if (typeof toggleLanguage === 'function') {
+        toggleLanguage();
+      } else {
+        const next = getLang() === 'ms' ? 'en' : 'ms';
+        localStorage.setItem('app_lang', next);
+      }
+      applyFractionLanguage();
+    }
+
+    function applyFractionLanguage() {
+      const lang = getLang();
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll('[data-ms][data-en]').forEach(el => {
+        el.textContent = el.getAttribute('data-' + lang);
+      });
+
+      const langBtn = document.getElementById('lang-toggle-btn');
+      if (langBtn) {
+        langBtn.textContent = lang === 'ms' ? '🌐 BM' : '🌐 EN';
+      }
+
+      updatePizzaVisual();
+      calculateFraction();
+      renderQuizQuestion();
+
+      if (quizState.feedback) {
+        showQuizFeedback(quizState.feedback.ms, quizState.feedback.en, quizState.feedback.type);
+      }
+    }
+
+    const visualNumerator = document.getElementById('visual-numerator');
+    const visualDenominator = document.getElementById('visual-denominator');
+
+    function updatePizzaVisual() {
+      let denominator = Number(visualDenominator.value);
+      let numerator = Number(visualNumerator.value);
+
+      if (!Number.isInteger(denominator) || denominator < 2) {
+        denominator = 2;
+        visualDenominator.value = denominator;
+      }
+      if (denominator > 12) {
+        denominator = 12;
+        visualDenominator.value = denominator;
+      }
+      if (!Number.isInteger(numerator) || numerator < 1) {
+        numerator = 1;
+        visualNumerator.value = numerator;
+      }
+      if (numerator >= denominator) {
+        numerator = denominator - 1;
+        visualNumerator.value = numerator;
+      }
+
+      visualNumerator.max = denominator - 1;
+      visualDenominator.max = 12;
+
+      const svg = document.getElementById('pizza-visual');
+      const cx = 110, cy = 110, radius = 91;
+      let shapes = '';
+
+      for (let i = 0; i < denominator; i++) {
+        const startAngle = -90 + (i * 360 / denominator);
+        const endAngle = -90 + ((i + 1) * 360 / denominator);
+        const startRad = startAngle * Math.PI / 180;
+        const endRad = endAngle * Math.PI / 180;
+
+        const x1 = cx + radius * Math.cos(startRad);
+        const y1 = cy + radius * Math.sin(startRad);
+        const x2 = cx + radius * Math.cos(endRad);
+        const y2 = cy + radius * Math.sin(endRad);
+
+        const largeArc = (360 / denominator) > 180 ? 1 : 0;
+        const fill = i < numerator ? '#fb7185' : '#fce7f3';
+
+        const path = `M ${cx} ${cy} L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArc} 1 ${x2} ${y2} Z`;
+        shapes += `<path d="${path}" fill="${fill}" stroke="#ffffff" stroke-width="3"></path>`;
+      }
+
+      shapes += `<circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="#e11d48" stroke-width="3"></circle>`;
+
+      for (let i = 0; i < denominator; i++) {
+        const angle = (-90 + ((i + 0.5) * 360 / denominator)) * Math.PI / 180;
+        const dotX = cx + 53 * Math.cos(angle);
+        const dotY = cy + 53 * Math.sin(angle);
+        shapes += `<circle cx="${dotX}" cy="${dotY}" r="5" fill="#b91c1c" opacity="${i < numerator ? '0.9' : '0.2'}"></circle>`;
+      }
+
+      svg.innerHTML = shapes;
+      document.getElementById('visual-fraction').textContent = `${numerator}/${denominator}`;
+      document.getElementById('visual-explanation').textContent = textFor(
+        `${numerator} daripada ${denominator} bahagian dipilih.`,
+        `${numerator} out of ${denominator} parts are selected.`
+      );
+      document.getElementById('visual-feedback').textContent = textFor(
+        `Pengangka: ${numerator}. Penyebut: ${denominator}.`,
+        `Numerator: ${numerator}. Denominator: ${denominator}.`
+      );
+    }
+
+    visualNumerator.addEventListener('input', updatePizzaVisual);
+    visualDenominator.addEventListener('input', function() {
+      const d = Number(visualDenominator.value);
+      if (Number.isInteger(d) && d >= 2) {
+        visualNumerator.max = d - 1;
+        if (Number(visualNumerator.value) >= d) visualNumerator.value = d - 1;
+      }
+      updatePizzaVisual();
+    });
+
+    function resetPizzaVisual() {
+      visualNumerator.value = 3;
+      visualDenominator.value = 4;
+      updatePizzaVisual();
+    }
+
+    function gcd(a, b) {
+      a = Math.abs(a); b = Math.abs(b);
+      while (b !== 0) { const rem = a % b; a = b; b = rem; }
+      return a || 1;
+    }
+
+    function simplifyFraction(n, d) {
+      if (d < 0) { n *= -1; d *= -1; }
+      if (n === 0) return { n: 0, d: 1 };
+      const div = gcd(n, d);
+      return { n: n / div, d: d / div };
+    }
+
+    function calculateFraction() {
+      const aN = Number(document.getElementById('fraction-a-n').value);
+      const aD = Number(document.getElementById('fraction-a-d').value);
+      const bN = Number(document.getElementById('fraction-b-n').value);
+      const bD = Number(document.getElementById('fraction-b-d').value);
+      const op = document.getElementById('fraction-operation').value;
+      const res = document.getElementById('fraction-calc-result');
+      const exp = document.getElementById('fraction-calc-explanation');
+
+      if ([aN, aD, bN, bD].some(isNaN) || aD <= 0 || bD <= 0) {
+        res.textContent = textFor("Nombor tidak sah", "Invalid numbers");
+        exp.textContent = "";
+        return;
+      }
+
+      let n, d, sym;
+      if (op === 'add') { n = aN * bD + bN * aD; d = aD * bD; sym = '+'; }
+      else if (op === 'subtract') { n = aN * bD - bN * aD; d = aD * bD; sym = '−'; }
+      else if (op === 'multiply') { n = aN * bN; d = aD * bD; sym = '×'; }
+      else if (op === 'divide') {
+        if (bN === 0) {
+          res.textContent = textFor("Tidak boleh bahagi sifar", "Cannot divide by zero");
+          exp.textContent = "";
+          return;
+        }
+        n = aN * bD; d = aD * bN; sym = '÷';
+      }
+
+      const ans = simplifyFraction(n, d);
+      res.textContent = `${aN}/${aD} ${sym} ${bN}/${bD} = ${ans.n}/${ans.d}`;
+      exp.textContent = textFor(
+        `Jawapan termudah: ${ans.n}/${ans.d}.`,
+        `Simplest form answer: ${ans.n}/${ans.d}.`
+      );
+    }
+
+    ['fraction-a-n', 'fraction-a-d', 'fraction-b-n', 'fraction-b-d', 'fraction-operation'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calculateFraction);
+      document.getElementById(id).addEventListener('change', calculateFraction);
+    });
+
+    const quizState = { questionNumber: 1, correct: 0, answered: 0, current: null, answeredCurrent: false, feedback: null };
+
+    function randomInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function generateQuestion() {
+      const den = randomInt(3, 10);
+      const isAdd = Math.random() < 0.5;
+      let a, b, ans;
+
+      if (isAdd) {
+        a = randomInt(1, den - 2);
+        b = randomInt(1, den - a - 1);
+        ans = a + b;
+      } else {
+        a = randomInt(2, den - 1);
+        b = randomInt(1, a - 1);
+        ans = a - b;
+      }
+
+      quizState.current = { a, b, den, op: isAdd ? '+' : '−', ansN: ans, ansD: den };
+      quizState.answeredCurrent = false;
+      quizState.feedback = null;
+
+      document.getElementById('quiz-answer-n').value = '';
+      document.getElementById('quiz-answer-d').value = '';
+      renderQuizQuestion();
+      updateQuizScore();
+
+      const fb = document.getElementById('quiz-feedback');
+      fb.textContent = '';
+      fb.className = 'hidden mt-4 feedback';
+    }
+
+    function renderQuizQuestion() {
+      if (!quizState.current) return;
+      const q = quizState.current;
+      document.getElementById('quiz-count').textContent = quizState.questionNumber;
+      document.getElementById('quiz-question').textContent = `${q.a}/${q.den} ${q.op} ${q.b}/${q.den} = ?`;
+      document.getElementById('quiz-type').textContent = textFor(
+        q.op === '+' ? 'OPERASI TAMBAH' : 'OPERASI TOLAK',
+        q.op === '+' ? 'ADDITION' : 'SUBTRACTION'
+      );
+    }
+
+    function updateQuizScore() {
+      document.getElementById('quiz-correct').textContent = quizState.correct;
+      const pct = quizState.answered === 0 ? 0 : Math.round((quizState.correct / quizState.answered) * 100);
+      document.getElementById('quiz-score').textContent = pct + '%';
+    }
+
+    function showQuizFeedback(ms, en, type) {
+      const fb = document.getElementById('quiz-feedback');
+      quizState.feedback = { ms, en, type };
+      fb.textContent = textFor(ms, en);
+      fb.className = 'mt-4 feedback ' + type;
+    }
+
+    document.getElementById('quiz-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (quizState.answeredCurrent) return;
+
+      const num = Number(document.getElementById('quiz-answer-n').value);
+      const den = Number(document.getElementById('quiz-answer-d').value);
+      if (isNaN(num) || isNaN(den) || den <= 0) return;
+
+      const expected = simplifyFraction(quizState.current.ansN, quizState.current.ansD);
+      const user = simplifyFraction(num, den);
+      const isCorrect = user.n === expected.n && user.d === expected.d;
+
+      quizState.answeredCurrent = true;
+      quizState.answered++;
+
+      if (isCorrect) {
+        quizState.correct++;
+        showQuizFeedback(
+          `🎉 Syabas! Jawapan betul: ${expected.n}/${expected.d}.`,
+          `🎉 Great job! Correct answer: ${expected.n}/${expected.d}.`,
+          'success'
+        );
+      } else {
+        showQuizFeedback(
+          `Kurang tepat. Jawapan yang betul ialah ${expected.n}/${expected.d}.`,
+          `Not quite. The correct answer is ${expected.n}/${expected.d}.`,
+          'error'
+        );
+      }
+      updateQuizScore();
+    });
+
+    document.getElementById('hint-quiz-btn').addEventListener('click', function() {
+      if (!quizState.current) return;
+      const q = quizState.current;
+      showQuizFeedback(
+        `Petunjuk: Kekalkan penyebut ${q.den}, lakukan operasi pada pengangka (${q.a} ${q.op} ${q.b}).`,
+        `Hint: Keep denominator ${q.den}, calculate the numerators (${q.a} ${q.op} ${q.b}).`,
+        'info'
+      );
+    });
+
+    document.getElementById('next-quiz-btn').addEventListener('click', function() {
+      quizState.questionNumber++;
+      generateQuestion();
+    });
+
+    document.getElementById('reset-quiz-btn').addEventListener('click', function() {
+      quizState.questionNumber = 1;
+      quizState.correct = 0;
+      quizState.answered = 0;
+      generateQuestion();
+    });
+
+    const pad = document.getElementById('scratchpad');
+    const saveTxt = document.getElementById('save-status');
+
+    function loadPad() {
+      pad.value = localStorage.getItem('mathbuddy_fraction_notes_v1') || '';
+    }
+
+    pad.addEventListener('input', function() {
+      localStorage.setItem('mathbuddy_fraction_notes_v1', pad.value);
+      saveTxt.textContent = textFor('✓ Disimpan', '✓ Saved');
+      setTimeout(() => {
+        saveTxt.textContent = textFor('✓ Simpanan automatik', '✓ Auto-save');
+      }, 1500);
+    });
+
+    document.getElementById('clear-notes-btn').addEventListener('click', function() {
+      if (!pad.value.trim()) return;
+      if (confirm(textFor('Padam semua catatan?', 'Clear all notes?'))) {
+        pad.value = '';
+        localStorage.removeItem('mathbuddy_fraction_notes_v1');
+      }
+    });
+
+    localStorage.setItem("MATH_READ_NOTES", "true");
+    if (window.Gamification) Gamification.reportQuestProgress("read_note", 1);
+    loadPad();
+    generateQuestion();
+    applyFractionLanguage();
+  </script>
+</body>
+</html>

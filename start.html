@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4338ca" />
+  <title>MathBuddy | Selamat Datang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <link rel="stylesheet" href="style.css" />
+  <script src="theme.js"></script>
+  <script src="sound.js"></script>
+  <script src="lang.js"></script>
+  <script src="avatar.js"></script>
+  <script src="settings-modal.js"></script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    @keyframes floatMascot {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(3deg); }
+    }
+    .float-mascot { animation: floatMascot 3.5s ease-in-out infinite; }
+  </style>
+</head>
+<body class="adventure-body min-h-screen flex flex-col justify-between p-4 sm:p-6 select-none">
+
+  <!-- Top Capsule Bar -->
+  <nav class="w-full pt-2 flex justify-center z-40">
+    <div class="inline-flex items-center justify-between gap-4 sm:gap-8 px-5 py-2.5 rounded-full bg-indigo-700 text-white shadow-lg border border-white/20">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-lg">🦊</span>
+        <span class="text-xs sm:text-sm font-black tracking-wide">MathBuddy · Portal Mula</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="team.html" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-bold transition">
+          👥 <span class="hidden sm:inline">Pasukan</span>
+        </a>
+        <button type="button" onclick="openSettingsModal()" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-bold transition flex items-center gap-1.5">
+          ⚙️ <span class="hidden sm:inline">Tetapan</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Center Portal Card -->
+  <main class="w-full max-w-lg mx-auto my-auto relative pt-12 pb-8 flex flex-col items-center">
+    <div class="absolute top-3 left-3 text-4xl float-mascot z-30 pointer-events-none">🍕</div>
+    <div class="absolute top-5 right-3 text-4xl float-mascot z-30 pointer-events-none" style="animation-delay: 1.5s;">💰</div>
+    <div class="absolute -bottom-2 left-6 text-3xl float-mascot z-30 pointer-events-none" style="animation-delay: 1s;">🛶</div>
+    <div class="absolute -bottom-2 right-6 text-3xl float-mascot z-30 pointer-events-none" style="animation-delay: 0.6s;">📚</div>
+
+    <div class="w-full bg-white dark:bg-slate-800 p-8 sm:p-10 rounded-[36px] text-center relative z-20 border border-slate-200 dark:border-slate-700 shadow-2xl">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider mb-3 bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+        <span>✨</span>
+        <span data-i18n="hero_eyebrow">PORTAL PENGEMBARAAN MATEMATIK</span>
+        <span>✨</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white leading-tight tracking-tight" data-i18n="home_welcome">
+        Selamat Datang ke MathBuddy!
+      </h1>
+
+      <p class="text-xs sm:text-sm font-extrabold text-indigo-600 dark:text-indigo-400 mt-2">
+        Mata Wang Malaysia & Pecahan Pizza · Matematik Tahun 4 KSSR
+      </p>
+
+      <p class="text-xs max-w-xs mx-auto mt-3 leading-relaxed font-medium text-slate-500 dark:text-slate-400" data-i18n="home_desc">
+        Masuk ke dunia pembelajaran interaktif berpandukan tutor pintar AI dan selesaikan cabaran harian!
+      </p>
+
+      <!-- Student Mini Profile Preview -->
+      <div class="mt-5 inline-flex items-center gap-3 bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 px-4 py-2.5 rounded-2xl">
+        <span class="student-avatar-display text-2xl">🧑‍🚀</span>
+        <div class="text-left">
+          <span class="text-[9px] uppercase font-bold text-slate-400 block" data-i18n="player_title">Profil Pelajar</span>
+          <span class="text-xs font-black text-slate-800 dark:text-white">Sedia Bertualang</span>
+        </div>
+      </div>
+
+      <!-- Main Enter Button -->
+      <div class="mt-6">
+        <a
+          href="index.html"
+          class="inline-flex items-center justify-center gap-2.5 text-sm sm:text-base font-black px-8 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-[0_5px_0_#3730a3] active:translate-y-0.5 transition w-full sm:w-auto"
+        >
+          <span>🚀</span>
+          <span data-i18n="btn_explore">MASUK KE HAB PENGEMBARAAN</span>
+          <span>→</span>
+        </a>
+      </div>
+
+      <p class="text-[10px] text-slate-400 mt-3 font-semibold">
+        Tekan butang atau tekan [Enter] untuk mula
+      </p>
+    </div>
+  </main>
+
+  <footer class="text-center py-2 text-xs text-slate-500 dark:text-slate-400 font-semibold" data-i18n="footer_text">
+    MathBuddy: Media Pembelajaran Interaktif STEM (Matematik Tahun 4 KSSR)
+  </footer>
+
+  <script>
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

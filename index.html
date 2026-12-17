@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4f46e5">
+  <title>MathBuddy Adventure | Matematik Tahun 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+  <script src="sound.js"></script>
+  <script src="settings-modal.js"></script>
+  <script src="lang.js"></script>
+  <script src="ux-effects.js"></script>
+  <script src="nav-dropdown.js"></script>
+  <script src="gamification.js"></script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+    .elevated-canvas {
+      background-color: #f8fafc;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.10) 0px, transparent 50%),
+        radial-gradient(at 100% 10%, rgba(16, 185, 129, 0.08) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(245, 158, 11, 0.07) 0px, transparent 50%);
+    }
+    .dark .elevated-canvas {
+      background-color: #0b1120;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.18) 0px, transparent 50%),
+        radial-gradient(at 100% 10%, rgba(16, 185, 129, 0.12) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(245, 158, 11, 0.08) 0px, transparent 50%);
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .dark .glass-nav {
+      background: rgba(15, 23, 42, 0.86);
+    }
+    .btn-tactile {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.15s ease;
+    }
+    .btn-tactile:hover { transform: translateY(-2px); }
+    .btn-tactile:active { transform: translateY(2px); box-shadow: none !important; }
+    .elevated-card {
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.2s ease;
+    }
+    .elevated-card:hover { transform: translateY(-6px); }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-9px) rotate(2deg); }
+    }
+    .mascot-float { animation: floatSoft 4s ease-in-out infinite; }
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .badge-float { animation: floatBadge 3.2s ease-in-out infinite; }
+    .art-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.5px, transparent 1.5px);
+      background-size: 16px 16px;
+    }
+    @keyframes xpSheen {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(220%); }
+    }
+    .xp-bar-fill { position: relative; overflow: hidden; }
+    .xp-bar-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      animation: xpSheen 2.8s ease-in-out infinite;
+    }
+    .cabinet-shelf-ledge {
+      height: 10px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
+      box-shadow: 0 5px 10px -2px rgba(15, 23, 42, 0.14);
+    }
+    .dark .cabinet-shelf-ledge {
+      background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+      box-shadow: 0 6px 12px -2px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body class="elevated-canvas min-h-screen flex flex-col text-slate-800 dark:text-slate-100 antialiased">
+
+  <!-- STICKY GLASS HEADER -->
+  <header class="glass-nav sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80" style="background: rgba(255,255,255,0.86); color: inherit;">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-500/25 flex items-center justify-center text-xl transform group-hover:rotate-6 transition">
+          🦊
+        </span>
+        <span class="leading-tight">
+          <span class="block text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white" data-i18n="nav_title">
+            MathBuddy Adventure
+          </span>
+          <span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400" data-i18n="nav_subtitle">
+            Dunia Matematik Tahun 4
+          </span>
+        </span>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <a
+          href="team.html"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-1.5"
+        >
+          <span>👥</span>
+          <span class="hidden sm:inline">Pasukan</span>
+        </a>
+
+		<div class="flex items-center gap-2">
+		  <button
+			type="button"
+			onclick="openSettingsModal()"
+			class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-bold transition flex items-center gap-1.5"
+		  >
+			⚙️ <span data-ms="Tetapan" data-en="Settings" class="hidden sm:inline">Tetapan</span>
+		  </button>
+
+		  <!-- Hamburger Page Dropdown Mount -->
+		  <div id="nav-dropdown-mount"></div>
+		</div>
+
+        <a
+          href="start.html"
+          class="px-3.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold transition border border-indigo-200/60 dark:border-indigo-800"
+        >
+          ← Menu
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 flex-1">
+
+    <!-- 1. ELEVATED HERO PANEL -->
+    <section class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-700 text-white p-6 sm:p-9 shadow-xl shadow-indigo-600/20 dark:shadow-none border border-white/15">
+      <div class="pointer-events-none absolute -top-20 -right-16 w-72 h-72 rounded-full bg-fuchsia-400/25 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-12 w-64 h-64 rounded-full bg-cyan-400/20 blur-3xl"></div>
+
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+        <div class="lg:col-span-7 space-y-3.5 text-center lg:text-left">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-[11px] font-extrabold tracking-wide uppercase text-amber-200" data-i18n="hero_eyebrow">
+            ✨ MISI PEMBELAJARAN BERMULA!
+          </span>
+          <h1 class="text-3xl sm:text-4xl lg:text-[2.5rem] font-extrabold tracking-tight leading-[1.12]" data-i18n="home_welcome">
+            Selamat Datang ke MathBuddy!
+          </h1>
+          <p class="text-sm sm:text-base text-indigo-100/95 max-w-xl mx-auto lg:mx-0 leading-relaxed font-medium" data-i18n="home_desc">
+            Terokai dunia matematik, selesaikan cabaran dan kumpulkan ganjaran sambil belajar!
+          </p>
+
+          <div class="pt-1.5 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+            <a
+              href="peta.html"
+              class="btn-tactile inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm shadow-[0_5px_0_#b45309]"
+            >
+              <span data-i18n="btn_explore">🚀 Teroka Peta Misi</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="#missions"
+              class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white font-bold text-sm transition"
+            >
+              <span>🎯 Pilih Topik</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex justify-center" aria-label="Maskot permainan dan buku matematik" role="img">
+          <div class="relative w-52 h-48 sm:w-60 sm:h-52 rounded-[2rem] bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-inner">
+            <span class="absolute top-4 left-5 text-amber-300 text-lg animate-pulse">✦</span>
+            <span class="absolute bottom-6 left-6 text-yellow-200 text-xl animate-pulse" style="animation-delay: 0.7s;">⭐</span>
+            <span
+              class="badge-float absolute -top-3.5 -right-3 px-4 py-1.5 rounded-2xl rounded-bl-sm bg-white text-indigo-950 text-xs font-extrabold shadow-lg"
+              data-i18n="hero_speech"
+            >
+              Jom belajar!
+            </span>
+            <div class="mascot-float relative flex items-center justify-center">
+              <span class="text-[5.2rem] sm:text-[6rem] leading-none drop-shadow-xl select-none">🦊</span>
+              <span class="absolute -bottom-2 -right-5 text-4xl drop-shadow-md select-none">📚</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PLAYER PROFILE + COMPACT CABINET BAR -->
+    <section class="bg-white dark:bg-slate-800/95 rounded-3xl p-5 sm:p-6 border border-slate-200/90 dark:border-slate-700/80 shadow-sm space-y-5" aria-label="Kemajuan pembelajaran">
+      
+      <!-- Top Row: Avatar, XP Bar & Total XP -->
+      <div class="flex flex-col md:flex-row items-center gap-5">
+        <button
+          id="avatar-btn"
+          onclick="openAvatarModal()"
+          title="Tukar Avatar Pelajar"
+          class="relative shrink-0 w-20 h-20 rounded-3xl bg-gradient-to-br from-indigo-50 to-violet-100 dark:from-indigo-950 dark:to-slate-800 ring-4 ring-indigo-500/15 hover:ring-indigo-500/40 flex items-center justify-center text-4xl hover:scale-105 active:scale-95 transition cursor-pointer shadow-sm"
+        >
+          <span id="current-avatar-icon">🧑‍🚀</span>
+          <span class="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-full bg-indigo-600 text-white text-xs flex items-center justify-center border-2 border-white dark:border-slate-800 shadow">
+            ✏️
+          </span>
+        </button>
+
+        <div class="flex-1 w-full text-center md:text-left">
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
+            <h2 id="player-title" class="text-lg font-extrabold text-slate-900 dark:text-white" data-i18n="player_title">
+              Penjelajah Matematik
+            </h2>
+            <span id="player-level" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-600 text-white shadow-sm">
+              Tahap 1
+            </span>
+            <button onclick="openAvatarModal()" class="text-xs text-indigo-600 dark:text-indigo-400 font-bold hover:underline">
+              <span data-i18n="btn_change_avatar">Tukar Ikon</span>
+            </button>
+          </div>
+
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="player_desc">
+            Teruskan latihan untuk mengumpul XP dan membuka tahap baharu.
+          </p>
+
+          <div
+            class="w-full h-3.5 bg-slate-100 dark:bg-slate-700/80 rounded-full mt-3 overflow-hidden border border-slate-200/70 dark:border-slate-600/50"
+            role="progressbar"
+            aria-label="Kemajuan XP"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            id="xp-progressbar"
+          >
+            <div
+              class="xp-bar-fill h-full rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 transition-all duration-500"
+              id="xp-progress"
+              style="width: 0%;"
+            ></div>
+          </div>
+          <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mt-1.5" id="xp-caption">
+            0 / 100 XP ke tahap seterusnya (0%)
+          </p>
+        </div>
+
+        <div class="shrink-0 w-full md:w-auto min-w-[145px] px-5 py-3.5 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-950/40 dark:to-orange-950/30 border border-amber-200/80 dark:border-amber-800/60 flex md:flex-col items-center justify-between md:justify-center gap-2 text-center">
+          <div class="flex items-center gap-2 md:flex-col md:gap-0.5">
+            <span class="text-2xl">🏆</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300" data-i18n="total_xp">
+              Jumlah XP
+            </span>
+          </div>
+          <strong id="total-xp" class="text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400 leading-none">0</strong>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Compact Triggers for Daily Quests & Trophy Cabinet -->
+      <div class="pt-4 border-t border-slate-100 dark:border-slate-700/80 grid grid-cols-1 sm:grid-cols-2 gap-3">
+        
+        <!-- Trigger 1: Misi Harian -->
+        <button
+          type="button"
+          onclick="openCabinet('quests')"
+          class="group text-left p-3.5 rounded-2xl bg-slate-50/90 hover:bg-indigo-50/80 dark:bg-slate-900/50 dark:hover:bg-indigo-950/40 border border-slate-200/80 hover:border-indigo-300 dark:border-slate-700/80 dark:hover:border-indigo-700 flex items-center justify-between gap-3 transition"
+        >
+          <div class="flex items-center gap-3 flex-1 min-w-0">
+            <span class="w-11 h-11 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center text-xl shadow-xs shrink-0 group-hover:scale-105 transition">
+              📋
+            </span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white truncate">Misi Harian</span>
+                <span id="quests-status-badge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 shrink-0">
+                  0 / 3
+                </span>
+              </div>
+              <div class="w-full max-w-[180px] h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full mt-2 overflow-hidden">
+                <div id="mini-quest-bar" class="h-full bg-indigo-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+          <span class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400 shrink-0 group-hover:translate-x-0.5 transition">
+            Buka →
+          </span>
+        </button>
+
+        <!-- Trigger 2: Kabinet Trofi -->
+        <button
+          type="button"
+          onclick="openCabinet('trophies')"
+          class="group text-left p-3.5 rounded-2xl bg-slate-50/90 hover:bg-amber-50/80 dark:bg-slate-900/50 dark:hover:bg-amber-950/30 border border-slate-200/80 hover:border-amber-300 dark:border-slate-700/80 dark:hover:border-amber-700 flex items-center justify-between gap-3 transition"
+        >
+          <div class="flex items-center gap-3 flex-1 min-w-0">
+            <span class="w-11 h-11 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center text-xl shadow-xs shrink-0 group-hover:scale-105 transition">
+              🏆
+            </span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white truncate">Kabinet Trofi</span>
+                <span id="trophy-count-badge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 shrink-0">
+                  0 / 5
+                </span>
+              </div>
+              <div id="mini-trophy-preview" class="flex items-center gap-1.5 mt-1 text-sm leading-none"></div>
+            </div>
+          </div>
+          <span class="text-xs font-extrabold text-amber-700 dark:text-amber-400 shrink-0 group-hover:translate-x-0.5 transition">
+            Lihat →
+          </span>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- 3. MISSIONS MAP (Symmetric 2x2 Grid) -->
+    <section id="missions" class="pt-1 space-y-5">
+      <div>
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400" data-i18n="missions_eyebrow">
+          PILIH PENGEMBARAAN ANDA
+        </span>
+        <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-0.5" data-i18n="missions_title">
+          🌈 Peta Misi
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="missions_desc">
+          Pilih aktiviti dan cuba cabaran matematik.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- MISI 01: MATA WANG -->
+        <a href="peta.html?topic=money" class="elevated-card group bg-white dark:bg-slate-800/95 rounded-3xl overflow-hidden border border-slate-200/90 dark:border-slate-700/80 shadow-sm hover:shadow-xl hover:border-emerald-300 dark:hover:border-emerald-700 flex flex-col">
+          <div class="relative h-36 bg-gradient-to-br from-emerald-500 to-teal-600 art-pattern p-5 flex items-center justify-center overflow-hidden">
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/20 backdrop-blur-sm text-white text-[10px] font-extrabold tracking-wider uppercase">
+              MISI 01
+            </span>
+            <span class="text-6xl drop-shadow-lg transform group-hover:scale-110 group-hover:-rotate-3 transition duration-300" aria-hidden="true">💰</span>
+            <span class="absolute bottom-3 right-5 text-3xl opacity-85 transform group-hover:-translate-y-1 transition">🪙</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
+                🏝️ Pulau Harta Karun
+              </span>
+              <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-2" data-i18n="card_money_title">
+                Mata Wang Malaysia
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 leading-relaxed" data-i18n="card_money_desc">
+                Kira nilai wang kertas dan duit syiling untuk menyelesaikan cabaran membeli-belah.
+              </p>
+            </div>
+            <div class="mt-5 pt-3.5 border-t border-slate-100 dark:border-slate-700/80 flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-600 dark:text-amber-400" data-i18n="reward_practice">⭐ Ganjaran latihan</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-emerald-50 group-hover:bg-emerald-600 dark:bg-emerald-950/60 dark:group-hover:bg-emerald-500 text-emerald-700 group-hover:text-white dark:text-emerald-300 dark:group-hover:text-slate-950 text-xs font-extrabold transition" data-i18n="btn_start_mission">
+                Mula Misi →
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- MISI 02: PECAHAN PIZZA -->
+        <a href="peta.html?topic=fraction" class="elevated-card group bg-white dark:bg-slate-800/95 rounded-3xl overflow-hidden border border-slate-200/90 dark:border-slate-700/80 shadow-sm hover:shadow-xl hover:border-orange-300 dark:hover:border-orange-700 flex flex-col">
+          <div class="relative h-36 bg-gradient-to-br from-orange-500 to-rose-500 art-pattern p-5 flex items-center justify-center overflow-hidden">
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/20 backdrop-blur-sm text-white text-[10px] font-extrabold tracking-wider uppercase">
+              MISI 02
+            </span>
+            <span class="text-6xl drop-shadow-lg transform group-hover:scale-110 group-hover:rotate-6 transition duration-300" aria-hidden="true">🍕</span>
+            <span class="absolute top-4 right-5 text-2xl opacity-85 transform group-hover:scale-125 transition">✨</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-orange-50 dark:bg-orange-950/60 text-orange-700 dark:text-orange-300">
+                🏰 Istana Pecahan
+              </span>
+              <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-2" data-i18n="card_frac_title">
+                Pecahan Pizza
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 leading-relaxed" data-i18n="card_frac_desc">
+                Kenali pengangka dan penyebut dengan menyusun kepingan pizza untuk melengkapkan pesanan.
+              </p>
+            </div>
+            <div class="mt-5 pt-3.5 border-t border-slate-100 dark:border-slate-700/80 flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-600 dark:text-amber-400" data-i18n="reward_practice">⭐ Ganjaran latihan</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-orange-50 group-hover:bg-orange-500 dark:bg-orange-950/60 dark:group-hover:bg-orange-500 text-orange-700 group-hover:text-white dark:text-orange-300 dark:group-hover:text-white text-xs font-extrabold transition" data-i18n="btn_start_mission">
+                Mula Misi →
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- MISI 03: LUMBA KAYAK GARIS NOMBOR -->
+        <a href="kayak.html" class="elevated-card group bg-white dark:bg-slate-800/95 rounded-3xl overflow-hidden border border-slate-200/90 dark:border-slate-700/80 shadow-sm hover:shadow-xl hover:border-sky-300 dark:hover:border-sky-700 flex flex-col">
+          <div class="relative h-36 bg-gradient-to-br from-sky-500 to-blue-600 art-pattern p-5 flex items-center justify-center overflow-hidden">
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/20 backdrop-blur-sm text-white text-[10px] font-extrabold tracking-wider uppercase">
+              MISI 03 • BARU
+            </span>
+            <span class="text-6xl drop-shadow-lg transform group-hover:scale-110 group-hover:-rotate-3 transition duration-300" aria-hidden="true">🛶</span>
+            <span class="absolute bottom-3 right-5 text-3xl opacity-85 transform group-hover:translate-x-1 transition">🌊</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300">
+                🏞️ Sungai Garis Nombor
+              </span>
+              <h3 data-i18n="card_kayak_title" class="text-lg font-extrabold text-slate-900 dark:text-white mt-2">
+				Lumba Kayak Pantas
+			  </h3>
+			  <p data-i18n="card_kayak_desc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+				Kira persamaan tambah, tolak, dan pecahan pada garis nombor untuk melepasi halangan batu!
+			  </p>
+            </div>
+            <div class="mt-5 pt-3.5 border-t border-slate-100 dark:border-slate-700/80 flex items-center justify-between">
+              <span class="text-xs font-bold text-sky-600 dark:text-sky-400">⚡ Ketangkasan & +40 XP</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-sky-50 group-hover:bg-sky-600 dark:bg-sky-950/60 dark:group-hover:bg-sky-500 text-sky-700 group-hover:text-white dark:text-sky-300 dark:group-hover:text-slate-950 text-xs font-extrabold transition">
+                Mula Lumba →
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- PUSAT ILMU: NOTA POKET -->
+        <a href="nota.html" class="elevated-card group bg-white dark:bg-slate-800/95 rounded-3xl overflow-hidden border border-slate-200/90 dark:border-slate-700/80 shadow-sm hover:shadow-xl hover:border-amber-300 dark:hover:border-amber-700 flex flex-col">
+          <div class="relative h-36 bg-gradient-to-br from-amber-400 to-orange-500 art-pattern p-5 flex items-center justify-center overflow-hidden">
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/20 backdrop-blur-sm text-white text-[10px] font-extrabold tracking-wider uppercase">
+              PUSAT ILMU
+            </span>
+            <span class="text-6xl drop-shadow-lg transform group-hover:scale-110 group-hover:rotate-3 transition duration-300" aria-hidden="true">📚</span>
+            <span class="absolute top-4 right-5 text-3xl opacity-85 transform group-hover:-translate-y-1 transition">💡</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300">
+                🧙 Perpustakaan Bijak
+              </span>
+              <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-2" data-i18n="card_notes_title">
+                Nota Poket & Rumus
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 leading-relaxed" data-i18n="card_notes_desc">
+                Baca nota ringkas, fahami rumus dan ulang kaji sebelum mencuba misi.
+              </p>
+            </div>
+            <div class="mt-5 pt-3.5 border-t border-slate-100 dark:border-slate-700/80 flex items-center justify-between">
+              <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400" data-i18n="reward_learn_first">📖 Belajar dahulu</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-amber-50 group-hover:bg-amber-500 dark:bg-amber-950/60 dark:group-hover:bg-amber-400 text-amber-800 group-hover:text-white dark:text-amber-300 dark:group-hover:text-slate-950 text-xs font-extrabold transition" data-i18n="btn_open_notes">
+                Buka Nota →
+              </span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. ENCOURAGEMENT PANEL -->
+    <section class="rounded-3xl bg-gradient-to-r from-indigo-50 via-white to-amber-50 dark:from-slate-800 dark:via-slate-800/90 dark:to-indigo-950/40 p-5 sm:p-6 border border-indigo-100 dark:border-slate-700/80 shadow-sm flex items-center gap-4">
+      <div class="shrink-0 w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-900/40 flex items-center justify-center text-2xl shadow-inner">
+        🌟
+      </div>
+      <div>
+        <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white" data-i18n="quote_title">
+          Setiap soalan ialah satu peluang untuk belajar!
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5 leading-relaxed" data-i18n="quote_desc">
+          Tidak mengapa jika jawapan salah. Cuba lagi, gunakan petunjuk dan raikan kemajuan anda.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- UNIFIED CABINET MODAL (DAILY QUESTS + DISPLAY-SHELF TROPHY CABINET) -->
+  <div id="cabinet-modal" onclick="if(event.target===this) closeCabinet()" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-xl rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl border-t-4 sm:border border-indigo-400 sm:border-slate-200 dark:border-slate-700 max-h-[88vh] overflow-y-auto space-y-5">
+      
+      <div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div class="inline-flex p-1 rounded-2xl bg-slate-100 dark:bg-slate-800 gap-1">
+          <button id="cabinet-tab-quests" type="button" onclick="switchCabinetTab('quests')" class="px-4 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5">
+            <span>📋</span><span>Misi Harian</span>
+          </button>
+          <button id="cabinet-tab-trophies" type="button" onclick="switchCabinetTab('trophies')" class="px-4 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5">
+            <span>🏆</span><span>Kabinet Trofi</span>
+          </button>
+        </div>
+        <button type="button" onclick="closeCabinet()" aria-label="Tutup Kabinet" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-rose-100 dark:bg-slate-800 dark:hover:bg-rose-950 text-slate-600 dark:text-slate-300 hover:text-rose-600 font-extrabold text-sm transition">
+          ✕
+        </button>
+      </div>
+
+      <!-- TAB 1: DAILY QUESTS -->
+      <div id="cabinet-panel-quests" class="space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Tugasan Harian (Daily Quests)</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Selesaikan tugasan harian untuk tuntut bonus XP!</p>
+          </div>
+          <span id="modal-quest-pill" class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">
+            0 / 3 Selesai
+          </span>
+        </div>
+        <div id="daily-quests-container" class="space-y-2.5"></div>
+      </div>
+
+      <!-- TAB 2: SHELVED TROPHY CABINET -->
+      <div id="cabinet-panel-trophies" class="hidden space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Kabinet Trofi & Pencapaian</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Kumpulkan kesemua 5 lencana kecemerlangan STEM!</p>
+          </div>
+          <span id="modal-trophy-pill" class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800">
+            0 / 5 Dibuka
+          </span>
+        </div>
+
+        <div class="rounded-3xl bg-slate-50/90 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 space-y-5 shadow-inner">
+          <div>
+            <div id="trophy-shelf-top" class="grid grid-cols-3 gap-3 px-1"></div>
+            <div class="cabinet-shelf-ledge mt-2.5"></div>
+          </div>
+          <div>
+            <div id="trophy-shelf-bottom" class="grid grid-cols-2 gap-3 max-w-[68%] mx-auto px-1"></div>
+            <div class="cabinet-shelf-ledge mt-2.5"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- AVATAR MODAL -->
+  <div id="avatar-modal" onclick="if(event.target===this) closeAvatarModal()" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 max-w-sm w-full shadow-2xl border border-slate-200 dark:border-slate-700 text-center">
+      <h3 class="text-lg font-extrabold text-slate-900 dark:text-white" data-i18n="avatar_modal_title">Pilih Ikon Penjelajah</h3>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-5" data-i18n="avatar_modal_desc">Pilih avatar kesukaan anda untuk MathBuddy!</p>
+      <div class="grid grid-cols-4 gap-3 mb-6">
+        <button onclick="setAvatar('🧑‍🚀')" class="p-3 text-3xl bg-slate-100 dark:bg-slate-700/60 hover:bg-indigo-100 dark:hover:bg-indigo-900 rounded-2xl transition transform hover:scale-110">🧑‍🚀</button>
+        <button onclick="setAvatar('🦊')" class="p-3 text-3xl bg-slate-100 dark:bg-slate-700/60 hover:bg-indigo-100 dark:hover:bg-indigo-900 rounded-2xl transition transform hover:scale-110">🦊</button>
+        <button onclick="setAvatar('🐱')" class="p-3 text-3xl bg-slate-100 dark:bg-slate-700/60 hover:bg-indigo-100 dark:hover:bg-indigo-900 rounded-2xl transition transform hover:scale-110">🐱</button>
+        <button onclick="setAvatar('🐼')" class="p-3 text-3xl bg-slate-100 dark:bg-slate-700/60 hover:bg-indigo-100 dark:hover:bg-indigo-900 rounded-2xl transition transform hover:scale-110">🐼</button>
+        <button onclick="setAvatar('🦁')" class="p-3 text-3xl bg-slate-100 dark:bg-slate-700/60 hover:bg-indigo-100 dark:hover:bg-indigo-900 rounded-2xl transition transform hover:scale-110">🦁</button>
+        <button onclick="setAvatar('🤖')" class="p-3 text-3xl bg-slate-100 dark:bg-slate-700/60 hover:bg-indigo-100 dark:hover:bg-indigo-900 rounded-2xl transition transform hover:scale-110">🤖</button>
+        <button onclick="setAvatar('🦄')" class="p-3 text-3xl bg-slate-100 dark:bg-slate-700/60 hover:bg-indigo-100 dark:hover:bg-indigo-900 rounded-2xl transition transform hover:scale-110">🦄</button>
+        <button onclick="setAvatar('⚡')" class="p-3 text-3xl bg-slate-100 dark:bg-slate-700/60 hover:bg-indigo-100 dark:hover:bg-indigo-900 rounded-2xl transition transform hover:scale-110">⚡</button>
+      </div>
+      <button onclick="closeAvatarModal()" class="btn-tactile w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs shadow-[0_4px_0_#3730a3]" data-i18n="btn_close">
+        Tutup
+      </button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-slate-900/60 backdrop-blur-sm py-5 px-4 text-center text-xs font-semibold text-slate-500 dark:text-slate-400">
+    <span data-i18n="footer_text">MathBuddy: Media Pembelajaran Interaktif STEM (Matematik Tahun 4 KSSR)</span>
+    <span class="mx-2 text-slate-300 dark:text-slate-600">•</span>
+    <a href="team.html" class="text-indigo-600 dark:text-indigo-400 font-bold hover:underline">Pasukan Pembangun</a>
+  </footer>
+
+  <script>
+    function openCabinet(tab = "quests") {
+      if (typeof playClickSound === "function") playClickSound();
+      renderGamificationUI();
+      switchCabinetTab(tab);
+      document.getElementById("cabinet-modal").classList.remove("hidden");
+    }
+
+    function closeCabinet() {
+      document.getElementById("cabinet-modal").classList.add("hidden");
+    }
+
+    function switchCabinetTab(tab) {
+      const qPanel = document.getElementById("cabinet-panel-quests");
+      const tPanel = document.getElementById("cabinet-panel-trophies");
+      const qTab = document.getElementById("cabinet-tab-quests");
+      const tTab = document.getElementById("cabinet-tab-trophies");
+
+      const activeClass = "px-4 py-2 rounded-xl text-xs font-extrabold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm flex items-center gap-1.5 transition";
+      const idleClass   = "px-4 py-2 rounded-xl text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 flex items-center gap-1.5 transition";
+
+      if (tab === "quests") {
+        qPanel.classList.remove("hidden");
+        tPanel.classList.add("hidden");
+        qTab.className = activeClass;
+        tTab.className = idleClass;
+      } else {
+        tPanel.classList.remove("hidden");
+        qPanel.classList.add("hidden");
+        tTab.className = activeClass;
+        qTab.className = idleClass;
+      }
+    }
+
+    const LEVEL_TIERS = [
+      { level: 1, minXP: 0,    maxXP: 100,  title_ms: "Penjelajah Matematik",        title_en: "Math Explorer" },
+      { level: 2, minXP: 100,  maxXP: 300,  title_ms: "Pencari Khazanah Nombor",    title_en: "Number Seeker" },
+      { level: 3, minXP: 300,  maxXP: 500,  title_ms: "Wira Matematik",              title_en: "Math Hero" },
+      { level: 4, minXP: 500,  maxXP: 800,  title_ms: "Pakar Formula",               title_en: "Formula Expert" },
+      { level: 5, minXP: 800,  maxXP: 1200, title_ms: "Pendekar Angka",              title_en: "Number Warrior" },
+      { level: 6, minXP: 1200, maxXP: 1700, title_ms: "Raja Matematik (Math King)", title_en: "Math King" },
+      { level: 7, minXP: 1700, maxXP: 2300, title_ms: "Maharaja Matematik Agung",    title_en: "Grand Math Sovereign" }
+    ];
+
+    function calculatePlayerProgress(totalXP) {
+      let activeTier = LEVEL_TIERS[LEVEL_TIERS.length - 1];
+      for (let i = 0; i < LEVEL_TIERS.length; i++) {
+        if (totalXP < LEVEL_TIERS[i].maxXP) {
+          activeTier = LEVEL_TIERS[i];
+          break;
+        }
+      }
+      const tierRange = activeTier.maxXP - activeTier.minXP;
+      const currentInTier = Math.max(0, totalXP - activeTier.minXP);
+      const percentage = Math.min(100, Math.floor((currentInTier / tierRange) * 100));
+      return { totalXP, level: activeTier.level, title_ms: activeTier.title_ms, title_en: activeTier.title_en, currentInTier, tierRange, percentage };
+    }
+
+    function renderScoreUI() {
+      const storedXP = Math.max(0, Number(localStorage.getItem("mathBuddyXP")) || 0);
+      const stats = calculatePlayerProgress(storedXP);
+      const isEn = (typeof currentLang !== 'undefined' && currentLang === 'en');
+
+      document.getElementById("total-xp").textContent = stats.totalXP;
+      document.getElementById("player-level").textContent = isEn ? `Level ${stats.level}` : `Tahap ${stats.level}`;
+      const titleEl = document.getElementById("player-title");
+      if (titleEl) titleEl.textContent = isEn ? stats.title_en : stats.title_ms;
+
+      const progressBar = document.getElementById("xp-progress");
+      if (progressBar) progressBar.style.width = stats.percentage + "%";
+      const progressTrack = document.getElementById("xp-progressbar");
+      if (progressTrack) progressTrack.setAttribute("aria-valuenow", stats.percentage);
+
+      const captionEl = document.getElementById("xp-caption");
+      if (captionEl) {
+        captionEl.textContent = isEn
+          ? `${stats.currentInTier} / ${stats.tierRange} XP to next level (${stats.percentage}%)`
+          : `${stats.currentInTier} / ${stats.tierRange} XP ke tahap seterusnya (${stats.percentage}%)`;
+      }
+
+      const savedAvatar = localStorage.getItem("mathBuddyAvatar") || "🧑‍🚀";
+      document.getElementById("current-avatar-icon").textContent = savedAvatar;
+    }
+
+    function openAvatarModal() { document.getElementById("avatar-modal").classList.remove("hidden"); }
+    function closeAvatarModal() { document.getElementById("avatar-modal").classList.add("hidden"); }
+    function setAvatar(emoji) {
+      localStorage.setItem("mathBuddyAvatar", emoji);
+      document.getElementById("current-avatar-icon").textContent = emoji;
+      closeAvatarModal();
+      if (typeof playClickSound === 'function') playClickSound();
+    }
+
+    function handleClaimQuest(questId) {
+      if (window.Gamification && typeof Gamification.claimQuestReward === "function") {
+        const xpWon = Gamification.claimQuestReward(questId);
+        if (xpWon > 0 && window.UXEffects) UXEffects.launchConfetti(1400);
+      }
+      renderScoreUI();
+      renderGamificationUI();
+    }
+
+    function renderGamificationUI() {
+      const questsContainer = document.getElementById("daily-quests-container");
+      const topShelf = document.getElementById("trophy-shelf-top");
+      const bottomShelf = document.getElementById("trophy-shelf-bottom");
+      const trophyBadge = document.getElementById("trophy-count-badge");
+      const modalTrophyPill = document.getElementById("modal-trophy-pill");
+      const miniTrophyPreview = document.getElementById("mini-trophy-preview");
+      const questBadge = document.getElementById("quests-status-badge");
+      const modalQuestPill = document.getElementById("modal-quest-pill");
+      const miniQuestBar = document.getElementById("mini-quest-bar");
+
+      if (!questsContainer || !topShelf || !bottomShelf) return;
+
+      const QUEST_ICONS = {
+        money_clear: "💰",
+        frac_clear: "🍕",
+        perfect_star: "⭐",
+        read_note: "📖",
+        ask_ai: "🤖"
+      };
+
+      let quests = [];
+      const isEn = (typeof currentLang !== 'undefined' && currentLang === 'en');
+
+      if (window.Gamification && typeof Gamification.getDailyQuests === "function") {
+        const rawQuests = Gamification.getDailyQuests() || [];
+        quests = rawQuests.map(q => ({
+          id: q.id,
+          title: isEn
+            ? (q.desc_en || q.title_en || q.title || q.desc || "Daily Quest")
+            : (q.desc_ms || q.title_ms || q.title || q.desc || "Misi Harian"),
+          current: q.progress ?? q.current ?? 0,
+          target: q.target ?? 1,
+          xp: q.xp || 20,
+          claimed: !!q.claimed,
+          icon: q.icon || QUEST_ICONS[q.type] || QUEST_ICONS[q.id] || "🎯"
+        }));
+      }
+
+      const doneCount = quests.filter(q => q.current >= q.target).length;
+      const questOverallPct = quests.length ? Math.round((doneCount / quests.length) * 100) : 0;
+
+      if (questBadge) questBadge.textContent = `${doneCount} / ${quests.length} Selesai`;
+      if (modalQuestPill) modalQuestPill.textContent = `${doneCount} / ${quests.length} Selesai`;
+      if (miniQuestBar) miniQuestBar.style.width = `${questOverallPct}%`;
+
+      questsContainer.innerHTML = quests.map(q => {
+        const done = q.current >= q.target;
+        const pct = Math.min(100, Math.round((q.current / q.target) * 100));
+        let actionHtml = `<span class="shrink-0 text-[10px] font-extrabold px-2.5 py-1 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">+${q.xp} XP</span>`;
+        if (done && !q.claimed) {
+          actionHtml = `<button type="button" onclick="handleClaimQuest('${q.id}')" class="shrink-0 text-[10px] font-black px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition animate-pulse">Tuntut +${q.xp} XP</button>`;
+        } else if (q.claimed) {
+          actionHtml = `<span class="shrink-0 text-[10px] font-extrabold px-2.5 py-1 rounded-xl bg-emerald-600 text-white">✓ Dituntut</span>`;
+        }
+
+        return `
+          <div class="p-3.5 rounded-2xl border transition ${done ? 'bg-emerald-50/75 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/70' : 'bg-slate-50/80 dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-700/70'} flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 flex-1 min-w-0">
+              <span class="w-9 h-9 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center text-lg shadow-xs shrink-0">${q.icon}</span>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="text-xs font-extrabold truncate ${q.claimed ? 'text-emerald-900 dark:text-emerald-200 line-through' : 'text-slate-800 dark:text-slate-200'}">${q.title}</p>
+                  <span class="text-[10px] font-bold text-slate-400 shrink-0">${q.current}/${q.target}</span>
+                </div>
+                <div class="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full mt-1.5 overflow-hidden">
+                  <div class="${done ? 'bg-emerald-500' : 'bg-indigo-500'} h-full transition-all duration-300" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            </div>
+            ${actionHtml}
+          </div>
+        `;
+      }).join('');
+
+      // Trophies (2 balanced shelves)
+      const moneyProg = JSON.parse(localStorage.getItem("MATH_SAGA_MONEY_PROGRESS") || '{"stars":{}}');
+      const fracProg  = JSON.parse(localStorage.getItem("MATH_SAGA_FRACTION_PROGRESS") || '{"stars":{}}');
+      const totalXP   = Number(localStorage.getItem("mathBuddyXP")) || 0;
+      const readNotes = localStorage.getItem("MATH_READ_NOTES") === "true";
+
+      const moneyCleared = Object.keys(moneyProg.stars || {}).length;
+      const fracCleared  = Object.keys(fracProg.stars || {}).length;
+      const total3Stars  = [...Object.values(moneyProg.stars || {}), ...Object.values(fracProg.stars || {})].filter(s => s === 3).length;
+
+      const trophies = [
+        { id: "bookworm",  title: "Ulat Buku",       desc: "Baca nota",       icon: "📚", unlocked: readNotes },
+        { id: "cashier",   title: "Juruwang Bijak",  desc: "Lulus misi wang", icon: "💵", unlocked: moneyCleared >= 1 },
+        { id: "chef",      title: "Master Pecahan",  desc: "Lulus pecahan",   icon: "🍕", unlocked: fracCleared >= 1 },
+        { id: "perfection",title: "Bintang 3 Penuh", desc: "3 bintang tepat", icon: "🌟", unlocked: total3Stars >= 1 },
+        { id: "veteran",   title: "Legenda STEM",    desc: "Kumpul 300 XP",   icon: "👑", unlocked: totalXP >= 300 }
+      ];
+
+      const unlockedCount = trophies.filter(t => t.unlocked).length;
+      if (trophyBadge) trophyBadge.textContent = `${unlockedCount} / ${trophies.length}`;
+      if (modalTrophyPill) modalTrophyPill.textContent = `${unlockedCount} / ${trophies.length} Dibuka`;
+
+      if (miniTrophyPreview) {
+        miniTrophyPreview.innerHTML = trophies.map(t => `
+          <span title="${t.title}" class="inline-block transition ${t.unlocked ? 'opacity-100 scale-100' : 'opacity-30 grayscale'}">${t.icon}</span>
+        `).join('');
+      }
+
+      const renderTrophyTile = (t) => `
+        <div class="p-3 rounded-2xl border text-center transition ${
+          t.unlocked
+            ? 'bg-gradient-to-b from-white to-amber-50/90 dark:from-slate-800 dark:to-amber-950/30 border-amber-300/90 dark:border-amber-700/70 shadow-sm hover:-translate-y-1'
+            : 'bg-slate-100/70 dark:bg-slate-900/50 border-slate-200/80 dark:border-slate-800 opacity-50 grayscale'
+        }">
+          <span class="text-3xl block mb-1.5 drop-shadow-sm">${t.icon}</span>
+          <p class="text-[11px] font-extrabold text-slate-900 dark:text-white leading-tight">${t.title}</p>
+          <p class="text-[9px] font-semibold ${t.unlocked ? 'text-amber-700 dark:text-amber-400' : 'text-slate-500 dark:text-slate-400'} mt-0.5">
+            ${t.unlocked ? '✓ Dibuka' : t.desc}
+          </p>
+        </div>
+      `;
+
+      topShelf.innerHTML = trophies.slice(0, 3).map(renderTrophyTile).join('');
+      bottomShelf.innerHTML = trophies.slice(3, 5).map(renderTrophyTile).join('');
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderScoreUI();
+      renderGamificationUI();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { closeCabinet(); closeAvatarModal(); }
+    });
+
+    window.addEventListener("questsUpdated", renderGamificationUI);
+    window.addEventListener("storage", () => {
+      renderScoreUI();
+      renderGamificationUI();
+    });
+  </script>
+</body>
+</html>

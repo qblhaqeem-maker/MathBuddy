@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4338ca" />
+  <title>MathBuddy - Lumba Kayak Garis Nombor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <link rel="stylesheet" href="style.css" />
+  <script src="theme.js"></script>
+  <script src="sound.js"></script>
+  <script src="settings-modal.js"></script>
+  <script src="lang.js"></script>
+  <script src="avatar.js"></script>
+  <script src="nav-dropdown.js"></script>
+  <script src="ux-effects.js"></script>
+  <script src="gamification.js"></script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .module-header, .module-header h1, .module-header span, .module-header a { color: #ffffff !important; }
+
+    @keyframes waterFlow {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 60px; }
+    }
+    .river-water {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.22) 2px, transparent 2px);
+      background-size: 30px 30px;
+      animation: waterFlow 2s linear infinite;
+    }
+    .kayak-sprite { transition: left 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.55s ease-in-out; }
+    @keyframes rockShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px) rotate(-6deg); }
+      75% { transform: translateX(8px) rotate(6deg); }
+    }
+    .hit-rock { animation: rockShake 0.35s ease; }
+  </style>
+</head>
+<body class="module-body bg-slate-100 dark:bg-slate-900 min-h-screen text-slate-800 dark:text-slate-100 pb-12 transition-colors duration-200">
+
+  <!-- UNIFIED INDIGO HEADER -->
+  <header class="module-header sticky top-0 z-40 text-white shadow-lg">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center gap-3">
+      <div class="flex items-center gap-3">
+        <span class="student-avatar-display grid place-items-center w-10 h-10 bg-white/20 rounded-2xl text-2xl shadow-inner">
+          🧑‍🚀
+        </span>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-lg">🛶</span>
+            <h1 class="text-sm sm:text-base font-black tracking-wide leading-tight">Lumba Kayak Garis Nombor</h1>
+          </div>
+          <span class="text-[11px] text-indigo-100 font-semibold block">Latihan Pantas Tambah & Tolak (Math Fluency)</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+		<div class="flex items-center gap-2">
+		  <button
+			type="button"
+			onclick="openSettingsModal()"
+			class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-bold transition flex items-center gap-1.5"
+		  >
+			⚙️ <span data-ms="Tetapan" data-en="Settings" class="hidden sm:inline">Tetapan</span>
+		  </button>
+
+		  <!-- Hamburger Page Dropdown Mount -->
+		  <div id="nav-dropdown-mount"></div>
+		</div>
+        <a href="index.html" class="px-3.5 py-2 rounded-xl bg-indigo-900/60 hover:bg-indigo-900 text-xs font-bold transition">
+          ← Menu Utama
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-5">
+
+    <!-- Status & Mode Selector -->
+    <section class="bg-white dark:bg-slate-800 p-4 sm:p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-wrap justify-between items-center gap-4">
+      <div class="flex items-center gap-3.5">
+        <span class="w-11 h-11 rounded-2xl bg-sky-50 dark:bg-sky-950 border border-sky-200 dark:border-sky-800 flex items-center justify-center text-2xl shrink-0">🏁</span>
+        <div>
+          <span id="stage-badge" class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+            HALANGAN 1 / 5
+          </span>
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white mt-0.5">
+            Cari laluan terbuka pada garis nombor & pilih persamaan yang tepat!
+          </h2>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span class="text-[10px] font-black uppercase text-slate-400">MOD:</span>
+        <select id="mode-select" onchange="initRace()" class="text-xs font-extrabold rounded-xl bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 px-3 py-2 text-slate-800 dark:text-white cursor-pointer">
+          <option value="whole">Nombor Bulat (0 – 10)</option>
+          <option value="fraction">Pecahan Persepuluh (0/10 – 10/10)</option>
+          <option value="money">Wang Ringgit (RM 0 – RM 10)</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- River Race Arena -->
+    <section class="relative rounded-3xl overflow-hidden border-2 border-indigo-200 dark:border-slate-700 shadow-xl bg-gradient-to-b from-sky-500 to-blue-600 river-water select-none">
+      <div class="bg-amber-400 text-slate-950 font-black text-[11px] uppercase tracking-widest text-center py-1.5 border-b-2 border-dashed border-slate-900">
+        🏁 GARISAN PENAMAT (FINISH) 🏁
+      </div>
+
+      <div id="river-grid" class="relative px-3 sm:px-6 py-4 space-y-5 min-h-[340px] flex flex-col justify-between"></div>
+
+      <div class="bg-slate-900/95 text-white px-3 sm:px-6 py-2.5 border-t border-sky-400/40">
+        <div id="number-line-labels" class="grid grid-cols-11 text-center font-black text-xs sm:text-sm text-sky-300"></div>
+      </div>
+
+      <div id="player-kayak" class="kayak-sprite absolute z-20 text-3xl sm:text-4xl drop-shadow-lg pointer-events-none" style="left: 45%; top: 82%;">🛶</div>
+      <div id="rival-kayak" class="kayak-sprite absolute z-10 text-2xl sm:text-3xl opacity-85 drop-shadow pointer-events-none" style="left: 15%; top: 82%;">🚤</div>
+
+      <div id="start-overlay" class="absolute inset-0 z-30 bg-slate-950/75 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center text-white">
+        <div class="text-6xl mb-3 animate-bounce">🛶</div>
+        <h3 class="text-2xl font-black">Sedia untuk Berlumba?</h3>
+        <p class="text-xs sm:text-sm text-indigo-100 max-w-md mt-2 leading-relaxed">
+          Perhatikan kedudukan <strong>ruang kosong (▲) antara batu</strong> mengikut nombor di bawah sungai. Pilih persamaan matematik yang menghasilkan nombor tersebut untuk meluncur laju!
+        </p>
+        <button onclick="startRace()" class="mt-5 px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-sm shadow-[0_4px_0_#3730a3] transition transform active:scale-95">
+          🚀 Mula Perlumbaan!
+        </button>
+      </div>
+    </section>
+
+    <!-- Equation Choice Buttons -->
+    <section class="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
+      <div class="flex justify-between items-center gap-2">
+        <span id="instruction-prompt" class="text-xs sm:text-sm font-extrabold text-slate-700 dark:text-slate-200">
+          🎯 Pilih persamaan yang sepadan dengan laluan terbuka:
+        </span>
+        <span id="feedback-pill" class="text-xs font-black px-3 py-1 rounded-full hidden"></span>
+      </div>
+
+      <div id="equation-options" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+    </section>
+  </main>
+
+  <!-- Win/Lose Modal -->
+  <div id="race-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 max-w-sm w-full text-center border-4 border-amber-400 shadow-2xl">
+      <div id="modal-emoji" class="text-6xl animate-bounce mb-2">🏆</div>
+      <h3 id="modal-title" class="text-xl font-black text-slate-900 dark:text-white">Juara Lumba Kayak!</h3>
+      <p id="modal-desc" class="text-xs text-slate-600 dark:text-slate-300 mt-2">
+        Anda berjaya melepasi semua halangan garis nombor dengan pantas!
+      </p>
+      <div id="modal-xp-box" class="my-4 p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
+        <span class="text-xs font-black text-amber-700 dark:text-amber-300">⚡ +40 XP Ganjaran Ketangkasan!</span>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="initRace()" class="flex-1 py-3 rounded-2xl bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-white font-black text-xs">
+          ↻ Main Lagi
+        </button>
+        <a href="index.html" class="flex-1 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs flex items-center justify-center">
+          Menu Utama →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TOTAL_ROWS = 5;
+    let currentRow = 0;
+    let gaps = [];
+    let isRacing = false;
+    let rivalInterval = null;
+    let rivalProgress = 82;
+
+    function getMode() { return document.getElementById("mode-select").value; }
+
+    function formatLabel(num) {
+      const mode = getMode();
+      if (mode === "fraction") return num === 0 ? "0" : (num === 10 ? "1" : `${num}/10`);
+      if (mode === "money") return `RM${num}`;
+      return `${num}`;
+    }
+
+    function renderNumberLine() {
+      const labelsEl = document.getElementById("number-line-labels");
+      let html = "";
+      for (let i = 0; i <= 10; i++) html += `<span>${formatLabel(i)}</span>`;
+      labelsEl.innerHTML = html;
+    }
+
+    function initRace() {
+      clearInterval(rivalInterval);
+      isRacing = false;
+      currentRow = 0;
+      rivalProgress = 82;
+
+      document.getElementById("race-modal").classList.add("hidden");
+      document.getElementById("start-overlay").classList.remove("hidden");
+      document.getElementById("feedback-pill").classList.add("hidden");
+
+      gaps = [];
+      for (let r = 0; r < TOTAL_ROWS; r++) gaps.push(Math.floor(Math.random() * 9) + 1);
+
+      renderNumberLine();
+      renderRiverGrid();
+      positionKayak("player-kayak", 5, 84);
+      positionKayak("rival-kayak", 2, 84);
+      generateEquationsForRow(0);
+    }
+
+    function startRace() {
+      document.getElementById("start-overlay").classList.add("hidden");
+      isRacing = true;
+      if (typeof playClickSound === "function") playClickSound();
+      positionKayak("player-kayak", gaps[0], 84);
+
+      rivalInterval = setInterval(() => {
+        if (!isRacing) return;
+        rivalProgress -= 0.65;
+        document.getElementById("rival-kayak").style.top = `${rivalProgress}%`;
+        if (rivalProgress <= 8) endRace(false);
+      }, 200);
+    }
+
+    function renderRiverGrid() {
+      const grid = document.getElementById("river-grid");
+      let html = "";
+      for (let r = TOTAL_ROWS - 1; r >= 0; r--) {
+        const openCol = gaps[r];
+        const isCurrent = r === currentRow;
+        html += `<div class="grid grid-cols-11 gap-1 items-center py-1 rounded-xl ${isCurrent ? 'bg-white/15 ring-2 ring-amber-300/80' : ''}">`;
+        for (let c = 0; c <= 10; c++) {
+          html += c === openCol
+            ? `<div class="h-8 rounded-lg border-2 border-dashed border-amber-300 bg-sky-300/20 flex items-center justify-center text-[10px] font-black text-amber-200">▲</div>`
+            : `<div class="h-8 flex items-center justify-center text-xl sm:text-2xl drop-shadow">🪨</div>`;
+        }
+        html += `</div>`;
+      }
+      grid.innerHTML = html;
+      document.getElementById("stage-badge").textContent = `HALANGAN ${Math.min(currentRow + 1, TOTAL_ROWS)} / ${TOTAL_ROWS}`;
+    }
+
+    function positionKayak(elementId, colIndex, topPercent) {
+      const el = document.getElementById(elementId);
+      el.style.left = `${4 + colIndex * 8.8}%`;
+      el.style.top = `${topPercent}%`;
+    }
+
+    function createEquationString(targetNum) {
+      const mode = getMode();
+      const isAdd = Math.random() > 0.5;
+      let a, b;
+      if (isAdd) { a = Math.floor(Math.random() * (targetNum + 1)); b = targetNum - a; }
+      else { b = Math.floor(Math.random() * (10 - targetNum + 1)); a = targetNum + b; }
+      const op = isAdd ? "+" : "−";
+      if (mode === "fraction") return `${a}/10 ${op} ${b}/10`;
+      if (mode === "money") return `RM${a} ${op} RM${b}`;
+      return `${a} ${op} ${b}`;
+    }
+
+    function generateEquationsForRow(rowIdx) {
+      const target = gaps[rowIdx];
+      const optionsContainer = document.getElementById("equation-options");
+      const answers = new Set([target]);
+      while (answers.size < 4) answers.add(Math.floor(Math.random() * 10) + 1);
+      const shuffled = Array.from(answers).sort(() => Math.random() - 0.5);
+
+      optionsContainer.innerHTML = shuffled.map(val => `
+        <button
+          type="button"
+          onclick="submitEquation(${val})"
+          class="py-3.5 px-4 rounded-2xl bg-slate-50 hover:bg-indigo-50 dark:bg-slate-700 dark:hover:bg-indigo-950/60 border-2 border-slate-200 dark:border-slate-600 hover:border-indigo-500 text-base sm:text-lg font-black text-slate-900 dark:text-white shadow-sm transition active:scale-95"
+        >
+          ${createEquationString(val)}
+        </button>
+      `).join('');
+    }
+
+    function submitEquation(chosenVal) {
+      if (!isRacing) return;
+      const target = gaps[currentRow];
+      const feedback = document.getElementById("feedback-pill");
+      const kayak = document.getElementById("player-kayak");
+
+      if (chosenVal === target) {
+        if (typeof playCorrectSound === "function") playCorrectSound();
+        feedback.textContent = "⚡ Laju! Laluan Tepat!";
+        feedback.className = "text-xs font-black px-3 py-1 rounded-full bg-emerald-100 text-emerald-800";
+        currentRow++;
+        if (currentRow >= TOTAL_ROWS) {
+          positionKayak("player-kayak", target, 6);
+          endRace(true);
+        } else {
+          renderRiverGrid();
+          positionKayak("player-kayak", gaps[currentRow], 84 - currentRow * 15);
+          generateEquationsForRow(currentRow);
+        }
+      } else {
+        if (typeof playWrongSound === "function") playWrongSound();
+        kayak.classList.remove("hit-rock");
+        void kayak.offsetWidth;
+        kayak.classList.add("hit-rock");
+        feedback.textContent = "💥 Terlanggar batu! Cuba lagi!";
+        feedback.className = "text-xs font-black px-3 py-1 rounded-full bg-rose-100 text-rose-800";
+        generateEquationsForRow(currentRow);
+      }
+    }
+
+    function endRace(playerWon) {
+      isRacing = false;
+      clearInterval(rivalInterval);
+      const modal = document.getElementById("race-modal");
+      const xpBox = document.getElementById("modal-xp-box");
+      if (playerWon) {
+        if (window.UXEffects) UXEffects.launchConfetti(2500);
+        document.getElementById("modal-emoji").textContent = "🏆";
+        document.getElementById("modal-title").textContent = "Juara Lumba Kayak!";
+        document.getElementById("modal-desc").textContent = "Hebat! Anda berjaya membaca garis nombor dan menyelesaikan persamaan dengan pantas!";
+        xpBox.classList.remove("hidden");
+        const currentXP = Number(localStorage.getItem("mathBuddyXP")) || 0;
+        localStorage.setItem("mathBuddyXP", currentXP + 40);
+      } else {
+        document.getElementById("modal-emoji").textContent = "🚤";
+        document.getElementById("modal-title").textContent = "Bot Lawan Mendahului!";
+        document.getElementById("modal-desc").textContent = "Jangan putus asa! Cuba kira dengan lebih pantas pada pusingan seterusnya.";
+        xpBox.classList.add("hidden");
+      }
+      setTimeout(() => modal.classList.remove("hidden"), 450);
+    }
+
+    document.addEventListener("DOMContentLoaded", initRace);
+  </script>
+</body>
+</html>

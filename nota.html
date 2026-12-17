@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4338ca">
+  <title>MathBuddy Adventure | Pusat Nota</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+  <script src="lang.js"></script>
+  <script src="settings-modal.js"></script>
+  <script src="nav-dropdown.js"></script>
+  <script src="sound.js"></script>
+  <script src="gamification.js"></script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+  </style>
+</head>
+<body class="adventure-body min-h-screen flex flex-col">
+
+  <header class="module-header sticky top-0 z-40 text-white shadow-lg">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-3">
+        <span class="grid place-items-center w-10 h-10 bg-white/20 rounded-2xl text-2xl shadow-inner">🦊</span>
+        <div>
+          <span class="font-black text-sm sm:text-base block leading-tight">MathBuddy Adventure</span>
+          <span class="text-[11px] text-indigo-100 font-semibold block">Pusat Ilmu Matematik</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2">
+		<div class="flex items-center gap-2">
+		  <button
+			type="button"
+			onclick="openSettingsModal()"
+			class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-bold transition flex items-center gap-1.5"
+		  >
+			⚙️ <span data-ms="Tetapan" data-en="Settings" class="hidden sm:inline">Tetapan</span>
+		  </button>
+
+		  <!-- Hamburger Page Dropdown Mount -->
+		  <div id="nav-dropdown-mount"></div>
+		</div>
+        <a id="nav-return-btn" href="index.html" class="px-3.5 py-2 rounded-xl bg-indigo-900/60 hover:bg-indigo-900 text-xs font-bold transition">
+          ← Menu
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container notes-main">
+    <section class="notes-hero">
+      <div class="notes-hero-icon">🧙‍♂️</div>
+      <span class="eyebrow" data-i18n="notes_eyebrow">PUSAT ILMU PENGEMBARA</span>
+      <h1 data-i18n="notes_hero_title">Pilih Nota Pembelajaran</h1>
+      <p class="muted-text" data-i18n="notes_hero_desc">
+        Kuasai konsep asas dahulu. Kemudian, gunakan ilmu anda untuk menyelesaikan misi MathBuddy!
+      </p>
+    </section>
+
+    <section class="notes-grid">
+      <a id="link-nota-wang" href="nota-wang.html" class="note-card note-money">
+        <div class="note-icon">💵</div>
+        <span class="note-category" data-i18n="note_money_badge">TOPIK 01 · WANG</span>
+        <h2 data-i18n="note_money_title">Nota: Mata Wang Malaysia</h2>
+        <p data-i18n="note_money_desc">
+          Ulang kaji nilai ringgit dan sen, penukaran nilai wang, operasi wang dan pengiraan jumlah pembelian.
+        </p>
+        <span class="note-link"><span data-i18n="note_money_btn">Baca Nota Wang</span> <span>→</span></span>
+      </a>
+
+      <a id="link-nota-pecahan" href="nota-pecahan.html" class="note-card note-fraction">
+        <div class="note-icon">🍕</div>
+        <span class="note-category" data-i18n="note_frac_badge">TOPIK 02 · PECAHAN</span>
+        <h2 data-i18n="note_frac_title">Nota: Pecahan Pizza</h2>
+        <p data-i18n="note_frac_desc">
+          Fahami pengangka dan penyebut, pecahan setara, saiz bahagian dan perbandingan pecahan.
+        </p>
+        <span class="note-link"><span data-i18n="note_frac_btn">Baca Nota Pecahan</span> <span>→</span></span>
+      </a>
+    </section>
+
+    <a id="bottom-return-btn" href="index.html" class="secondary-button notes-back" data-i18n="notes_back_map">
+      🗺️ Kembali ke Peta Pengembaraan
+    </a>
+  </main>
+
+  <footer class="adventure-footer" data-i18n="footer_text">
+    MathBuddy: Media Pembelajaran Interaktif STEM (Matematik Tahun 4 KSSR)
+  </footer>
+
+  <script>
+    function setupContextRouting() {
+      const urlParams = new URLSearchParams(window.location.search);
+      let activeTopic = urlParams.get('topic');
+
+      if (!activeTopic && document.referrer) {
+        if (document.referrer.includes('topic=fraction') || document.referrer.includes('pecahan.html')) activeTopic = 'fraction';
+        else if (document.referrer.includes('topic=money') || document.referrer.includes('wang.html')) activeTopic = 'money';
+      }
+
+      const navBtn = document.getElementById('nav-return-btn');
+      const bottomBtn = document.getElementById('bottom-return-btn');
+      const linkWang = document.getElementById('link-nota-wang');
+      const linkPecahan = document.getElementById('link-nota-pecahan');
+
+      if (activeTopic === 'money') {
+        const targetUrl = 'peta.html?topic=money';
+        if (navBtn) { navBtn.href = targetUrl; navBtn.textContent = '← Peta Wang'; }
+        if (bottomBtn) { bottomBtn.href = targetUrl; bottomBtn.textContent = '🗺️ Kembali ke Peta Wang'; }
+        if (linkWang) linkWang.href = 'nota-wang.html?from=peta';
+        document.querySelector('.note-money')?.classList.add('ring-2', 'ring-emerald-400');
+      } else if (activeTopic === 'fraction') {
+        const targetUrl = 'peta.html?topic=fraction';
+        if (navBtn) { navBtn.href = targetUrl; navBtn.textContent = '← Peta Pecahan'; }
+        if (bottomBtn) { bottomBtn.href = targetUrl; bottomBtn.textContent = '🗺️ Kembali ke Peta Pecahan'; }
+        if (linkPecahan) linkPecahan.href = 'nota-pecahan.html?from=peta';
+        document.querySelector('.note-fraction')?.classList.add('ring-2', 'ring-rose-400');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      localStorage.setItem("MATH_READ_NOTES", "true");
+      if (window.Gamification) Gamification.reportQuestProgress("read_note", 1);
+      setupContextRouting();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4338ca" />
+  <title data-ms="MathBuddy | Pasukan Pembangun" data-en="MathBuddy | Development Team">MathBuddy | Pasukan Pembangun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="style.css" />
+  <script src="theme.js"></script>
+  <script src="sound.js"></script>
+  <script src="settings-modal.js"></script>
+  <script src="lang.js"></script>
+  <script src="nav-dropdown.js"></script>
+  <script src="avatar.js"></script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+    .module-header, .module-header h1, .module-header span, .module-header a {
+      color: #ffffff !important;
+    }
+    .elevated-canvas {
+      background-color: #f8fafc;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.10) 0px, transparent 50%),
+        radial-gradient(at 100% 10%, rgba(16, 185, 129, 0.08) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(245, 158, 11, 0.07) 0px, transparent 50%);
+    }
+    .dark .elevated-canvas {
+      background-color: #0b1120;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.18) 0px, transparent 50%),
+        radial-gradient(at 100% 10%, rgba(16, 185, 129, 0.12) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(245, 158, 11, 0.08) 0px, transparent 50%);
+    }
+    .member-card {
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease, border-color 0.2s ease;
+    }
+    .member-card:hover {
+      transform: translateY(-6px);
+    }
+    .capsule-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.5px, transparent 1.5px);
+      background-size: 14px 14px;
+    }
+  </style>
+</head>
+<body class="elevated-canvas min-h-screen flex flex-col text-slate-800 dark:text-slate-100 antialiased">
+
+  <!-- UNIFIED INDIGO HEADER -->
+  <header class="module-header sticky top-0 z-40 text-white shadow-lg">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center gap-3">
+      <a href="index.html" class="flex items-center gap-3">
+        <span class="grid place-items-center w-10 h-10 bg-white/20 rounded-2xl text-2xl shadow-inner">
+          🦊
+        </span>
+        <div>
+          <h1
+            data-ms="Pasukan MathBuddy"
+            data-en="MathBuddy Team"
+            class="text-sm sm:text-base font-black tracking-wide leading-tight"
+          >
+            Pasukan MathBuddy
+          </h1>
+          <span
+            data-ms="Pemilik Projek & Pereka Instruksional"
+            data-en="Project Owner & Instructional Designers"
+            class="text-[11px] text-indigo-100 font-semibold block"
+          >
+            Project Owner & Instructional Designers
+          </span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2">
+<div class="flex items-center gap-2">
+  <button
+    type="button"
+    onclick="openSettingsModal()"
+    class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-bold transition flex items-center gap-1.5"
+  >
+    ⚙️ <span data-ms="Tetapan" data-en="Settings" class="hidden sm:inline">Tetapan</span>
+  </button>
+
+  <!-- Hamburger Page Dropdown Mount -->
+  <div id="nav-dropdown-mount"></div>
+</div>
+        <a
+          href="index.html"
+          data-ms="← Menu Utama"
+          data-en="← Main Menu"
+          class="px-3.5 py-2 rounded-xl bg-indigo-900/60 hover:bg-indigo-900 text-xs font-bold transition"
+        >
+          ← Menu Utama
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 flex-1">
+
+    <!-- 1. COMPACT HERO BANNER -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-700 text-white p-6 sm:p-8 shadow-xl shadow-indigo-600/15 dark:shadow-none border border-white/15">
+      <div class="pointer-events-none absolute -top-16 -right-12 w-56 h-56 rounded-full bg-fuchsia-400/25 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-16 -left-10 w-48 h-48 rounded-full bg-cyan-400/20 blur-3xl"></div>
+
+      <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-[10px] font-extrabold uppercase tracking-wider text-amber-200">
+            👥 PROJECT OWNER / INSTRUCTIONAL DESIGNER
+          </span>
+          <h2
+            data-ms="Kenali Pasukan Pembangun MathBuddy"
+            data-en="Meet the MathBuddy Development Team"
+            class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight"
+          >
+            Kenali Pasukan Pembangun MathBuddy
+          </h2>
+          <p
+            data-ms="Dibangunkan oleh pasukan 4 ahli bagi media pembelajaran interaktif STEM Matematik Tahun 4 KSSR (Topik Wang & Pecahan)."
+            data-en="Developed by a 4-member team for Year 4 KSSR STEM Mathematics interactive learning media (Money & Fractions topics)."
+            class="text-xs sm:text-sm text-indigo-100/95 leading-relaxed font-medium"
+          >
+            Dibangunkan oleh pasukan 4 ahli bagi media pembelajaran interaktif STEM Matematik Tahun 4 KSSR (Topik Wang & Pecahan).
+          </p>
+        </div>
+
+        <a
+          href="peta.html"
+          class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-[0_4px_0_#b45309] active:translate-y-0.5 transition"
+        >
+          <span data-ms="🚀 Teroka Misi" data-en="🚀 Explore Quests">🚀 Teroka Misi</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. 4-MEMBER CAPSULE CARDS -->
+    <section aria-label="Senarai Ahli Pasukan">
+      <div id="team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE SPOTLIGHT PANEL -->
+    <section id="member-spotlight" class="bg-white dark:bg-slate-800/95 rounded-3xl p-5 sm:p-6 border border-slate-200/90 dark:border-slate-700/80 shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-4">
+      <div id="spotlight-badge" class="w-12 h-12 rounded-2xl bg-indigo-600 text-white font-extrabold text-lg flex items-center justify-center shrink-0 shadow-sm">
+        01
+      </div>
+      <div class="flex-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <h3 id="spotlight-name" class="text-base font-extrabold text-slate-900 dark:text-white">
+            Aldina Balqis Binti Azran
+          </h3>
+          <span id="spotlight-role" class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">
+            Project Lead
+          </span>
+        </div>
+        <p id="spotlight-bio" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+          Mengetuai pengurusan keseluruhan projek, penyelarasan jadual kerja kumpulan, dan hala tuju pembangunan modul MathBuddy.
+        </p>
+        <div id="spotlight-tags" class="flex flex-wrap gap-1.5 mt-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- UNIFIED FOOTER -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-slate-900/60 backdrop-blur-sm py-5 px-4 text-center text-xs font-semibold text-slate-500 dark:text-slate-400">
+    <span
+      data-ms="MathBuddy: Media Pembelajaran Interaktif STEM (Matematik Tahun 4 KSSR)"
+      data-en="MathBuddy: Interactive STEM Learning Media (Year 4 KSSR Mathematics)"
+    >
+      MathBuddy: Media Pembelajaran Interaktif STEM (Matematik Tahun 4 KSSR)
+    </span>
+    <span class="mx-2 text-slate-300 dark:text-slate-600">•</span>
+    <a
+      href="index.html"
+      data-ms="Kembali ke Hab Utama"
+      data-en="Back to Main Hub"
+      class="text-indigo-600 dark:text-indigo-400 font-bold hover:underline"
+    >
+      Kembali ke Hab Utama
+    </a>
+  </footer>
+
+  <script>
+    let activeMemberIdx = 0;
+
+    function getActiveLang() {
+      if (typeof currentLang !== "undefined" && (currentLang === "ms" || currentLang === "en")) {
+        return currentLang;
+      }
+      return localStorage.getItem("app_lang") === "en" ? "en" : "ms";
+    }
+
+    const TEAM_MEMBERS = [
+      {
+        name: "Aldina Balqis Binti Azran",
+        role: "Project Lead",
+        bio: {
+          ms: "Mengetuai pengurusan keseluruhan projek, penyelarasan jadual kerja kumpulan, dan hala tuju pembangunan modul MathBuddy.",
+          en: "Leads overall project management, team schedule coordination, and the development direction of MathBuddy modules."
+        },
+        photo: "images/member1.png",
+        tags: {
+          ms: ["Pengurusan Projek", "Penyelarasan Modul", "Perancangan"],
+          en: ["Project Management", "Module Coordination", "Planning"]
+        },
+        capsuleBg: "from-rose-500 to-orange-500",
+        pillClass: "bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border-rose-200/70 dark:border-rose-800",
+        ringClass: "border-rose-400 ring-4 ring-rose-500/15",
+        badgeBg: "bg-rose-600",
+        avatarColors: { hair: "#27272a", skin: "#f7d1ba", shirt: "#fde047", hijab: true }
+      },
+      {
+        name: "Muhammad Iqbal Haqeem Bin Mohd Azam",
+        role: "Backend & AI Lead",
+        bio: {
+          ms: "Membangunkan sistem logik pengiraan, enjin gamifikasi, integrasi AI Tutor interaktif, dan seni bina teknikal aplikasi.",
+          en: "Develops calculation logic systems, the gamification engine, interactive AI Tutor integration, and application technical architecture."
+        },
+        photo: "images/member2.png",
+        tags: {
+          ms: ["JavaScript & UI", "AI Tutor", "Enjin Gamifikasi"],
+          en: ["JavaScript & UI", "AI Tutor", "Gamification Engine"]
+        },
+        capsuleBg: "from-indigo-500 to-violet-600",
+        pillClass: "bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border-indigo-200/70 dark:border-indigo-800",
+        ringClass: "border-indigo-400 ring-4 ring-indigo-500/15",
+        badgeBg: "bg-indigo-600",
+        avatarColors: { hair: "#1e1b4b", skin: "#f5c6a5", shirt: "#38bdf8", glasses: true }
+      },
+      {
+        name: "Imannur Umairah Binti Shariffudin",
+        role: "Instructional Designer",
+        bio: {
+          ms: "Merangka reka bentuk pengajaran berasaskan Cognitive Load Theory, Dual-Coding, serta penjajaran silibus Matematik Tahun 4 KSSR.",
+          en: "Designs instructional flow based on Cognitive Load Theory, Dual-Coding, and Year 4 KSSR Mathematics syllabus alignment."
+        },
+        photo: "images/member3.png",
+        tags: {
+          ms: ["Cognitive Load Theory", "Dual-Coding", "Silibus KSSR"],
+          en: ["Cognitive Load Theory", "Dual-Coding", "KSSR Syllabus"]
+        },
+        capsuleBg: "from-emerald-500 to-teal-600",
+        pillClass: "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200/70 dark:border-emerald-800",
+        ringClass: "border-emerald-400 ring-4 ring-emerald-500/15",
+        badgeBg: "bg-emerald-600",
+        avatarColors: { hair: "#3f2e3e", skin: "#f7d1ba", shirt: "#fbbf24", hijab: true }
+      },
+      {
+        name: "Amira Aimie Binti Latpi",
+        role: "Quality Assurance Lead",
+        bio: {
+          ms: "Menjalankan pengujian kebolehgunaan (usability testing), pengesahan ketepatan soalan KBAT, dan jaminan kualiti antara muka pengguna.",
+          en: "Conducts usability testing, HOTS (KBAT) question accuracy verification, and user interface quality assurance."
+        },
+        photo: "images/member4.png",
+        tags: {
+          ms: ["Usability Testing", "Semakan KBAT", "Kawalan Kualiti"],
+          en: ["Usability Testing", "HOTS Verification", "Quality Control"]
+        },
+        capsuleBg: "from-sky-500 to-blue-600",
+        pillClass: "bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border-sky-200/70 dark:border-sky-800",
+        ringClass: "border-sky-400 ring-4 ring-sky-500/15",
+        badgeBg: "bg-sky-600",
+        avatarColors: { hair: "#1e293b", skin: "#f5c6a5", shirt: "#a7f3d0", hijab: true }
+      }
+    ];
+
+    function buildIllustratedSVG(colors) {
+      const hijabBack = colors.hijab
+        ? `<path d="M42,88 C42,35 158,35 158,88 L168,195 L32,195 Z" fill="${colors.hair}" />`
+        : `<path d="M52,78 C52,38 148,38 148,78 L148,110 L52,110 Z" fill="${colors.hair}" />`;
+      const glasses = colors.glasses
+        ? `<g stroke="#1e293b" stroke-width="3.5" fill="rgba(255,255,255,0.25)">
+             <rect x="68" y="84" width="26" height="18" rx="6" />
+             <rect x="106" y="84" width="26" height="18" rx="6" />
+             <line x1="94" y1="92" x2="106" y2="92" />
+           </g>` : "";
+
+      return `
+        <svg viewBox="0 0 200 210" class="w-full h-[88%] object-contain drop-shadow-md select-none">
+          ${hijabBack}
+          <path d="M32,210 C35,160 65,148 100,148 C135,148 165,160 168,210 Z" fill="${colors.shirt}" />
+          <rect x="86" y="124" width="28" height="30" rx="10" fill="${colors.skin}" />
+          <rect x="62" y="54" width="76" height="84" rx="38" fill="${colors.skin}" />
+          ${!colors.hijab ? `<path d="M62,84 C65,54 135,54 138,84 C122,68 78,68 62,84 Z" fill="${colors.hair}" />` : ""}
+          <circle cx="81" cy="93" r="4.5" fill="#1e293b" />
+          <circle cx="119" cy="93" r="4.5" fill="#1e293b" />
+          <path d="M88,113 Q100,124 112,113" stroke="#9f1239" stroke-width="3.5" stroke-linecap="round" fill="none" />
+          ${glasses}
+        </svg>`;
+    }
+
+    function renderTeam() {
+      const lang = getActiveLang();
+      const grid = document.getElementById("team-grid");
+      const activeLabel = lang === "en" ? "✓ Currently viewing" : "✓ Sedang dipaparkan";
+      const viewLabel = lang === "en" ? "View role →" : "Lihat peranan →";
+
+      grid.innerHTML = TEAM_MEMBERS.map((m, idx) => {
+        const isSelected = idx === activeMemberIdx;
+        return `
+          <button
+            type="button"
+            onclick="selectMember(${idx})"
+            class="member-card text-center bg-white dark:bg-slate-800/95 rounded-3xl p-4 border shadow-sm hover:shadow-xl flex flex-col items-center cursor-pointer ${
+              isSelected
+                ? m.ringClass
+                : 'border-slate-200/90 dark:border-slate-700/80'
+            }"
+          >
+            <!-- Clean Vertical Capsule Portrait Frame -->
+            <div class="relative w-36 h-52 sm:w-40 sm:h-56 rounded-full bg-gradient-to-b ${m.capsuleBg} capsule-pattern overflow-hidden border-4 border-white dark:border-slate-700 shadow-md flex items-end justify-center mt-1">
+              <span class="select-none pointer-events-none absolute top-4 inset-x-0 text-center text-3xl font-black text-white/20 tracking-tighter z-0">
+                0${idx + 1}
+              </span>
+              <img
+                src="${m.photo}"
+                alt="${m.name}"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                class="relative z-10 w-full h-[90%] object-cover object-top"
+              />
+              <div class="hidden relative z-10 w-full h-[90%] items-end justify-center">
+                ${buildIllustratedSVG(m.avatarColors)}
+              </div>
+            </div>
+
+            <!-- Member Info -->
+            <div class="mt-4 w-full flex-1 flex flex-col items-center justify-between">
+              <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${m.pillClass}">
+                ${m.role}
+              </span>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white leading-snug mt-2 px-1">
+                ${m.name}
+              </h3>
+              <span class="mt-3 text-[11px] font-bold text-indigo-600 dark:text-indigo-400">
+                ${isSelected ? activeLabel : viewLabel}
+              </span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      updateSpotlight(TEAM_MEMBERS[activeMemberIdx], activeMemberIdx);
+    }
+
+    function selectMember(idx) {
+      activeMemberIdx = idx;
+      if (typeof playClickSound === "function") playClickSound();
+      renderTeam();
+    }
+
+    function updateSpotlight(member, idx) {
+      const lang = getActiveLang();
+      const badge = document.getElementById("spotlight-badge");
+      badge.textContent = `0${idx + 1}`;
+      badge.className = `w-12 h-12 rounded-2xl ${member.badgeBg} text-white font-extrabold text-lg flex items-center justify-center shrink-0 shadow-sm`;
+
+      document.getElementById("spotlight-name").textContent = member.name;
+      const roleEl = document.getElementById("spotlight-role");
+      roleEl.textContent = member.role;
+      roleEl.className = `text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${member.pillClass}`;
+
+      document.getElementById("spotlight-bio").textContent = member.bio[lang] || member.bio.ms;
+
+      const tags = member.tags[lang] || member.tags.ms;
+      const tagsEl = document.getElementById("spotlight-tags");
+      tagsEl.innerHTML = tags.map(t => `
+        <span class="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700/80 text-slate-600 dark:text-slate-300">
+          ${t}
+        </span>
+      `).join('');
+    }
+
+    window.renderTeam = renderTeam;
+
+    if (typeof window.setLanguage === "function") {
+      const originalSetLanguage = window.setLanguage;
+      window.setLanguage = function (lang) {
+        originalSetLanguage(lang);
+        renderTeam();
+      };
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof applyTranslations === "function") applyTranslations();
+      renderTeam();
+    });
+  </script>
+</body>
+</html>

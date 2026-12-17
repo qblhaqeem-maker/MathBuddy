@@ -1,0 +1,619 @@
+// ==========================================
+// MATHBUDDY - UNIFIED BILINGUAL SYSTEM
+// ==========================================
+
+const translations = {
+  ms: {
+    // Navigasi & Global
+    nav_title: "MathBuddy Adventure",
+    nav_subtitle: "Dunia Matematik Tahun 4",
+    nav_money: "💵 Modul Wang",
+    nav_fraction: "🍕 Modul Pecahan",
+    nav_kayak: "🛶 Cabaran Kayak",
+    nav_notes: "📖 Nota Poket",
+    nav_menu: "← Menu Utama",
+    btn_start: "Mula Latihan →",
+    btn_open_notes: "Buka Nota →",
+    footer_text: "MathBuddy: Media Pembelajaran Interaktif STEM (Matematik Tahun 4 KSSR)",
+    brand_name: "MathBuddy Adventure",
+    brand_sub: "Pusat Ilmu Matematik",
+
+    // index.html
+    hero_eyebrow: "✨ MISI PEMBELAJARAN BERMULA!",
+    home_welcome: "Selamat Datang ke MathBuddy!",
+    home_desc: "Terokai dunia matematik, selesaikan cabaran dan kumpulkan ganjaran sambil belajar!",
+    btn_explore: "🚀 Teroka Misi",
+    hero_speech: "Jom belajar!",
+    player_title: "Penjelajah Matematik",
+    btn_change_avatar: "Tukar Ikon",
+    player_desc: "Teruskan latihan untuk mengumpul XP dan membuka tahap baharu.",
+    total_xp: "Jumlah XP",
+    missions_eyebrow: "PILIH PENGEMBARAAN ANDA",
+    missions_title: "🌈 Peta Misi",
+    missions_desc: "Pilih aktiviti dan cuba cabaran matematik.",
+    card_money_title: "Mata Wang Malaysia",
+    card_money_desc: "Kira nilai wang kertas dan duit syiling untuk menyelesaikan cabaran membeli-belah.",
+    card_frac_title: "Pecahan Pizza",
+    card_frac_desc: "Kenali pengangka dan penyebut dengan menyusun kepingan pizza untuk melengkapkan pesanan.",
+    card_kayak_title: "Lumba Kayak Pantas",
+    card_kayak_desc: "Kira persamaan tambah, tolak, dan pecahan pada garis nombor untuk melepasi halangan batu!",
+    card_notes_title: "Nota Poket & Rumus",
+    card_notes_desc: "Baca nota ringkas, fahami rumus dan ulang kaji sebelum mencuba misi.",
+    reward_practice: "⭐ Ganjaran latihan",
+    reward_game: "🏆 Cabaran pantas",
+    reward_learn_first: "📖 Belajar dahulu",
+    btn_start_mission: "Mula Misi →",
+    daily_missions_title: "📅 Misi Harian",
+    daily_missions_desc: "Selesaikan tugasan harian untuk kumpul XP tambahan!",
+    trophy_cabinet_title: "🏆 Kabinet Trofi",
+    trophy_cabinet_desc: "Koleksi lencana pencapaian anda sepanjang pengembaraan.",
+    quote_title: "Setiap soalan ialah satu peluang untuk belajar!",
+    quote_desc: "Tidak mengapa jika jawapan salah. Cuba lagi, gunakan petunjuk dan raikan kemajuan anda.",
+    avatar_modal_title: "Pilih Ikon Penjelajah",
+    avatar_modal_desc: "Pilih avatar kesukaan anda untuk MathBuddy!",
+    btn_close: "Tutup",
+
+    // nota.html
+    notes_eyebrow: "PUSAT ILMU PENGEMBARA",
+    notes_hero_title: "Pilih Nota Pembelajaran",
+    notes_hero_desc: "Kuasai konsep asas dahulu. Kemudian, gunakan ilmu anda untuk menyelesaikan misi MathBuddy!",
+    note_money_badge: "TOPIK 01 · WANG",
+    note_money_title: "Nota: Mata Wang Malaysia",
+    note_money_desc: "Ulang kaji nilai ringgit dan sen, penukaran nilai wang, operasi wang dan pengiraan jumlah pembelian.",
+    note_money_btn: "Baca Nota Wang",
+    note_frac_badge: "TOPIK 02 · PECAHAN",
+    note_frac_title: "Nota: Pecahan Wajar",
+    note_frac_desc: "Fahami pengangka dan penyebut, pecahan setara, saiz bahagian dan perbandingan pecahan.",
+    note_frac_btn: "Baca Nota Pecahan",
+    notes_back_map: "🗺️ Kembali ke Peta Pengembaraan",
+
+    // wang.html
+    money_page_title: "Modul Mata Wang Malaysia",
+    money_desc_sub: "Pilih wang kertas dan syiling untuk dimasukkan ke dalam bekas bayaran.",
+    money_target_label: "JUMLAH SASARAN",
+    money_bank_title: "Bank Wang (Klik / Drag):",
+    money_tray_title: "📥 Bekas Bayaran (Slot Duit):",
+    btn_clear: "Padam Semua",
+    money_empty_hint: "Klik atau tarik gambar duit ke sini...",
+    money_current_sum: "Jumlah Semasa:",
+    btn_check_answer: "Semak Jawapan",
+    btn_next_level: "Level Seterusnya →",
+    tutor_title: "MathBuddy AI Tutor",
+    tutor_active: "● Bimbingan Aktif",
+    tutor_default_money: "Hai! Klik atau seret gambar wang kertas dan syiling ke dalam bekas untuk mencukupkan nilai sasaran yang diminta.",
+
+    // pecahan.html
+    frac_page_title: "Modul Pecahan Pizza",
+    frac_desc_sub: "Dapur Pecahan Interaktif · Tahun 4",
+    frac_target_label: "SASARAN",
+    frac_kitchen_title: "Dapur (Klik / Drag):",
+    frac_plate_title: "🍽️ Pinggan Hidangan:",
+    plate_empty_hint: "Kosong",
+    frac_current_val: "PECAHAN SEMASA",
+    tutor_frac_mode: "● Mod Pecahan",
+    tutor_default_frac: "Ingat: Nombor atas (pengangka) ialah bilangan kepingan yang perlu diisi ke pinggan!",
+
+    // kayak.html & peta.html
+    kayak_page_title: "Lumba Kayak number line",
+    kayak_desc_sub: "Latihan Pantas Tambah & Tolak (Math Fluency)",
+    map_page_title: "Peta Pengembaraan MathBuddy",
+    map_desc_sub: "Pilih stesen pengembaraan untuk memulakan misi matematik anda!"
+  },
+
+  en: {
+    // Navigasi & Global
+    nav_title: "MathBuddy Adventure",
+    nav_subtitle: "Year 4 Mathematics World",
+    nav_money: "💵 Money Module",
+    nav_fraction: "🍕 Fraction Module",
+    nav_kayak: "🛶 Kayak Challenge",
+    nav_notes: "📖 Quick Notes",
+    nav_menu: "← Main Menu",
+    btn_start: "Start Practice →",
+    btn_open_notes: "Open Notes →",
+    footer_text: "MathBuddy: Interactive STEM Learning Media (Year 4 Primary Mathematics)",
+    brand_name: "MathBuddy Adventure",
+    brand_sub: "Math Learning Center",
+
+    // index.html
+    hero_eyebrow: "✨ LEARNING QUEST BEGINS!",
+    home_welcome: "Welcome to MathBuddy!",
+    home_desc: "Explore mathematics, conquer challenges, and collect rewards while learning!",
+    btn_explore: "🚀 Explore Quests",
+    hero_speech: "Let's learn!",
+    player_title: "Math Explorer",
+    btn_change_avatar: "Change Icon",
+    player_desc: "Keep practicing to gain XP and unlock new adventure levels.",
+    total_xp: "Total XP",
+    missions_eyebrow: "CHOOSE YOUR ADVENTURE",
+    missions_title: "🌈 Quest Map",
+    missions_desc: "Pick an activity and take on fun math challenges.",
+    card_money_title: "Malaysian Currency",
+    card_money_desc: "Count banknotes and coins to solve interactive shopping challenges.",
+    card_frac_title: "Pizza Fractions",
+    card_frac_desc: "Learn numerators and denominators by serving pizza slices to fulfill orders.",
+    card_kayak_title: "Speed Kayak Race",
+    card_kayak_desc: "Solve addition, subtraction, and fraction equations on a number line to dodge rock obstacles!",
+    card_notes_title: "Pocket Notes & Formulas",
+    card_notes_desc: "Read summaries, master formulas, and revise before starting your mission.",
+    reward_practice: "⭐ Practice reward",
+    reward_game: "🏆 Speed challenge",
+    reward_learn_first: "📖 Learn first",
+    btn_start_mission: "Start Quest →",
+    daily_missions_title: "📅 Daily Missions",
+    daily_missions_desc: "Complete daily tasks to earn bonus XP!",
+    trophy_cabinet_title: "🏆 Trophy Cabinet",
+    trophy_cabinet_desc: "Your collection of achievement badges along your adventure.",
+    quote_title: "Every mistake is a chance to learn!",
+    quote_desc: "It is okay to get an answer wrong. Try again, use hints, and celebrate your progress.",
+    avatar_modal_title: "Choose Explorer Icon",
+    avatar_modal_desc: "Select your favorite avatar for your MathBuddy profile!",
+    btn_close: "Close",
+
+    // nota.html
+    notes_eyebrow: "EXPLORER'S KNOWLEDGE CENTER",
+    notes_hero_title: "Select Learning Notes",
+    notes_hero_desc: "Master the fundamentals first. Then, apply your knowledge to solve MathBuddy quests!",
+    note_money_badge: "TOPIC 01 · MONEY",
+    note_money_title: "Notes: Malaysian Currency",
+    note_money_desc: "Review ringgit and cents, currency conversions, money operations, and calculating total purchase.",
+    note_money_btn: "Read Money Notes",
+    note_frac_badge: "TOPIC 02 · FRACTIONS",
+    note_frac_title: "Notes: Proper Fractions",
+    note_frac_desc: "Understand numerator and denominator, equivalent fractions, part sizes, and fraction comparisons.",
+    note_frac_btn: "Read Fraction Notes",
+    notes_back_map: "🗺️ Return to Adventure Map",
+
+    // wang.html
+    money_page_title: "Malaysian Currency Module",
+    money_desc_sub: "Select banknotes and coins to place into the payment tray.",
+    money_target_label: "TARGET AMOUNT",
+    money_bank_title: "Money Vault (Click / Drag):",
+    money_tray_title: "📥 Payment Tray (Money Slot):",
+    btn_clear: "Clear All",
+    money_empty_hint: "Click or drag money images here...",
+    money_current_sum: "Current Total:",
+    btn_check_answer: "Submit Answer",
+    btn_next_level: "Next Level →",
+    tutor_title: "MathBuddy AI Tutor",
+    tutor_active: "● Active Guidance",
+    tutor_default_money: "Hi! Click or drag banknotes and coins into the tray to match the target amount required.",
+
+    // pecahan.html
+    frac_page_title: "Pizza Fraction Module",
+    frac_desc_sub: "Interactive Fraction Kitchen · Year 4",
+    frac_target_label: "TARGET",
+    frac_kitchen_title: "Kitchen (Click / Drag):",
+    frac_plate_title: "🍽️ Serving Plate:",
+    plate_empty_hint: "Empty",
+    frac_current_val: "CURRENT FRACTION",
+    tutor_frac_mode: "● Fraction Mode",
+    tutor_default_frac: "Remember: The top number (numerator) is the number of slices to place on the plate!",
+
+    // kayak.html & peta.html
+    kayak_page_title: "Number Line Kayak Race",
+    kayak_desc_sub: "Fast Addition & Subtraction Practice (Math Fluency)",
+    map_page_title: "MathBuddy Adventure Map",
+    map_desc_sub: "Choose an adventure station to start your math quest!"
+  }
+};
+
+// ==========================================
+// PADANAN FRASA DINAMIK LENGKAP SEMUA MODUL
+// ==========================================
+const DYNAMIC_PHRASES = {
+  // 1. PECAHAN.HTML (termasuk campuran istilah Inggeris dalam teks asal)
+  "Dapur Pecahan Interaktif · Tahun 4": "Interactive Fraction Kitchen · Year 4",
+  "Dapur Pecahan Interaktif • Tahun 4": "Interactive Fraction Kitchen • Year 4",
+  "Dapur Pecahan Interaktif": "Interactive Fraction Kitchen",
+  "← Peta Pecahan": "← Fraction Map",
+  "Peta Pecahan": "Fraction Map",
+  "Beg Alat": "Tool Bag",
+  "SASARAN": "TARGET",
+  "Piring Pizza Interaktif": "Interactive Pizza Plate",
+  "Kosongkan": "Clear",
+  "Kosong": "Empty",
+  "Klik pizza slices untuk membentuk pecahan sasaran yang diminta.": "Click pizza slices to form the requested target fraction.",
+  "Klik kepingan pizza untuk membentuk pecahan sasaran yang diminta.": "Click pizza slices to form the requested target fraction.",
+  "Klik pada mana-mana pizza slices untuk pilih atau batal.": "Click on any pizza slices to select or deselect.",
+  "Klik pada mana-mana kepingan pizza untuk pilih atau batal.": "Click on any pizza slices to select or deselect.",
+  "NILAI PILIHAN ANDA": "YOUR SELECTED VALUE",
+  "PECAHAN SEMASA": "CURRENT FRACTION",
+  "pizza slices dipilih": "pizza slices selected",
+  "pizza slice dipilih": "pizza slice selected",
+  "kepingan pizza dipilih": "pizza slices selected",
+  "keping pizza dipilih": "pizza slices selected",
+  "✨ Semak Jawapan →": "✨ Check Answer →",
+  "Semak Jawapan →": "Check Answer →",
+  "Semak Jawapan": "Check Answer",
+  "Level Seterusnya →": "Next Level →",
+  "· Sedia membimbing anda": "· Ready to guide you",
+  "• Sedia membimbing anda": "• Ready to guide you",
+  "Sedia membimbing anda": "Ready to guide you",
+  "Fakta": "Facts",
+  "Misi Ini": "This Mission",
+  "Petunjuk": "Hint",
+  "denominator ialah nombor bawah. Penuhkan 1 piring pizza dahulu untuk membentuk 1 nombor bulat!": "The denominator is the bottom number. Fill 1 pizza plate first to form 1 whole number!",
+  "Penyebut ialah nombor bawah. Penuhkan 1 piring pizza dahulu untuk membentuk 1 nombor bulat!": "The denominator is the bottom number. Fill 1 pizza plate first to form 1 whole number!",
+  "numerator ialah nombor atas yang menunjukkan bilangan bahagian yang dipilih.": "The numerator is the top number showing how many parts are selected.",
+  "Pengangka ialah nombor atas yang menunjukkan bilangan bahagian yang dipilih.": "The numerator is the top number showing how many parts are selected.",
+  "Sila pilih sekurang-kurangnya satu pizza slice dahulu!": "Please select at least one pizza slice first!",
+  "Sila pilih sekurang-kurangnya satu kepingan pizza dahulu!": "Please select at least one pizza slice first!",
+  "Tahniah! Jawapan anda tepat sekali!": "Congratulations! Your answer is spot on!",
+  "Belum tepat lagi. Cuba kira semula bilangan pizza slices!": "Not quite right yet. Try recounting the pizza slices!",
+  "Belum tepat lagi. Cuba kira semula bilangan kepingan pizza!": "Not quite right yet. Try recounting the pizza slices!",
+  "Tahniah! Semua tahap pecahan telah selesai!": "Congratulations! All fraction levels are completed!",
+
+  // 2. KAYAK.HTML (termasuk 'number line' dalam teks asal)
+  "Lumba Kayak number line": "Number Line Kayak Race",
+  "Lumba Kayak Garis Nombor": "Number Line Kayak Race",
+  "Lumba Kayak Pantas": "Speed Kayak Race",
+  "Latihan Pantas Tambah & Tolak (Math Fluency)": "Fast Addition & Subtraction Practice (Math Fluency)",
+  "← Menu Utama": "← Main Menu",
+  "HALANGAN": "OBSTACLE",
+  "Halangan": "Obstacle",
+  "Cari laluan terbuka pada number line & pilih persamaan yang tepat!": "Find the open lane on the number line & choose the matching equation!",
+  "Cari laluan terbuka pada garis nombor & pilih persamaan yang tepat!": "Find the open lane on the number line & choose the matching equation!",
+  "MOD:": "MODE:",
+  "MOD": "MODE",
+  "Nombor Bulat (0 – 10)": "Whole Numbers (0 – 10)",
+  "Nombor Bulat (0 - 10)": "Whole Numbers (0 – 10)",
+  "Nombor Bulat (0 – 20)": "Whole Numbers (0 – 20)",
+  "Nombor Bulat (0 - 20)": "Whole Numbers (0 – 20)",
+  "Tambah & Tolak (0 – 10)": "Addition & Subtraction (0 – 10)",
+  "Tambah & Tolak (0 – 20)": "Addition & Subtraction (0 – 20)",
+  "Pecahan (0 – 1)": "Fractions (0 – 1)",
+  "Pecahan (0 - 1)": "Fractions (0 – 1)",
+  "Pecahan Wajar": "Proper Fractions",
+  "Campuran": "Mixed",
+  "Sedia untuk Berlumba?": "Ready to Race?",
+  "Perhatikan kedudukan ruang kosong (▲) antara batu mengikut nombor di bawah sungai. Pilih persamaan matematik yang menghasilkan nombor tersebut untuk meluncur laju!": "Observe the position of the open gap (▲) between the rocks according to the numbers below the river. Choose the math equation that equals that number to paddle fast!",
+  "⚡ Mula Perlumbaan!": "⚡ Start Race!",
+  "Mula Perlumbaan!": "Start Race!",
+  "Mula Berdayung": "Start Paddling",
+  "Pilih persamaan yang sepadan dengan laluan terbuka:": "Choose the equation that matches the open lane:",
+  "Tepat! Kayak meluncur laju melepasi batu!": "Spot on! The kayak glides past the rocks!",
+  "Alamak! Terlanggar batu! Cuba lagi pada laluan seterusnya.": "Oops! Hit a rock! Try again on the next lane.",
+  "Perlumbaan Tamat!": "Race Finished!",
+  "Masa Tamat!": "Time's Up!",
+  "Permainan Tamat": "Game Over",
+  "Tahniah! Anda berjaya melepasi semua halangan!": "Congratulations! You cleared all obstacles!",
+  "Main Semula": "Play Again",
+  "Cuba Lagi": "Try Again",
+  "Skor": "Score",
+  "Markah": "Score",
+  "Masa": "Time",
+  "Baki Masa": "Time Left",
+  "Nyawa": "Lives",
+  "Jarak": "Distance",
+  "Kelajuan": "Speed",
+
+  // 3. PETA.HTML (Peta Pengembaraan & Peta Pecahan)
+  "Peta Pengembaraan": "Adventure Map",
+  "Peta Misi": "Quest Map",
+  "Peta Wang": "Money Map",
+  "Pulau Pecahan": "Fraction Island",
+  "Zon Pecahan": "Fraction Zone",
+  "Stesen Pecahan": "Fraction Station",
+  "Kerajaan Pecahan": "Fraction Kingdom",
+  "Lembah Wang": "Money Valley",
+  "Pulau Wang": "Money Island",
+  "Zon Wang": "Money Zone",
+  "Stesen Wang": "Money Station",
+  "Sungai Kayak": "Kayak River",
+  "Zon Kayak": "Kayak Zone",
+  "Stesen Kayak": "Kayak Station",
+  "Perpustakaan Nota": "Notes Library",
+  "Menara Ilmu": "Knowledge Tower",
+  "Pecahan Asas": "Basic Fractions",
+  "Pecahan Setara": "Equivalent Fractions",
+  "Pecahan Tak Wajar": "Improper Fractions",
+  "Nombor Bercampur": "Mixed Numbers",
+  "Banding Pecahan": "Compare Fractions",
+  "Pilih stesen di peta untuk melihat butiran misi": "Select a station on the map to view quest details",
+  "Pilih tahap untuk mula bermain": "Choose a level to start playing",
+  "Kuasai konsep pecahan langkah demi langkah": "Master fraction concepts step by step",
+  "Kuasai konsep pengangka, penyebut dan pecahan setara melalui cabaran pizza interaktif.": "Master numerators, denominators, and equivalent fractions through interactive pizza challenges.",
+  "Selesaikan cabaran pengiraan mata wang Ringgit Malaysia dan sen.": "Solve Malaysian Ringgit and sen currency calculation challenges.",
+  "Uji kepantasan mengira pada garis nombor sambil mendayung kayak.": "Test your calculation speed on a number line while paddling a kayak.",
+  "Ulang kaji rumus dan konsep penting sebelum memulakan cabaran.": "Review key formulas and concepts before starting your challenge.",
+  "Teroka Zon": "Explore Zone",
+  "Masuk Misi": "Enter Quest",
+  "Status Misi": "Quest Status",
+  "Sedia Dimainkan": "Ready to Play",
+  "Mula Tahap": "Start Level",
+  "Selesai": "Completed",
+  "Terkunci": "Locked",
+  "Dibuka": "Unlocked",
+
+  // 4. SETTINGS-MODAL.JS
+  "Tetapan": "Settings",
+  "Tetapan Aplikasi": "App Settings",
+  "Tetapan Permainan": "Game Settings",
+  "Sesuaikan pengalaman pembelajaran anda": "Customize your learning experience",
+  "Sesuaikan pengalaman pembelajaran MathBuddy anda": "Customize your MathBuddy learning experience",
+  "Mod Gelap": "Dark Mode",
+  "Tukar paparan tema cerah atau gelap": "Switch between light or dark display theme",
+  "Tukar tema paparan cerah atau gelap": "Switch between light or dark display theme",
+  "Kesan Bunyi": "Sound Effects",
+  "Bunyi interaksi butang dan ganjaran": "Button interaction and reward sound effects",
+  "Muzik Latar": "Background Music",
+  "Bahasa": "Language",
+  "Bahasa Paparan": "Display Language",
+  "Pilih bahasa pilihan anda": "Choose your preferred language",
+  "Pilih bahasa antara muka aplikasi": "Choose the application interface language",
+  "Bahasa Melayu": "Malay",
+  "Bahasa Inggeris": "English",
+  "Tukar Bahasa": "Switch Language",
+  "Profil Penjelajah": "Explorer Profile",
+  "Nama Penjelajah": "Explorer Name",
+  "Tukar Avatar": "Change Avatar",
+  "Kemajuan Pembelajaran": "Learning Progress",
+  "Set Semula Kemajuan": "Reset Progress",
+  "Padam semua rekod XP dan lencana": "Clear all XP records and badges",
+  "Padam semua rekod XP dan trofi": "Clear all XP records and trophies",
+  "Simpan Tetapan": "Save Settings",
+  "Tutup": "Close",
+
+  // 5. INDEX.HTML (Misi Harian, Kabinet Trofi & Kad Kayak)
+  "Misi Harian": "Daily Missions",
+  "Selesaikan tugasan harian untuk kumpul XP tambahan!": "Complete daily tasks to earn bonus XP!",
+  "Kabinet Trofi": "Trophy Cabinet",
+  "Koleksi lencana pencapaian anda": "Your collection of achievement badges",
+  "Tuntut": "Claim",
+  "Tuntut Ganjaran": "Claim Reward",
+  "Sudah Dituntut": "Claimed",
+  "Belum Dibuka": "Locked",
+  "Selesaikan 1 modul latihan": "Complete 1 practice module",
+  "Jawab 3 soalan dengan betul": "Answer 3 questions correctly",
+  "Jawab 5 soalan dengan betul": "Answer 5 questions correctly",
+  "Cuba Cabaran Kayak": "Try the Kayak Challenge",
+  "Baca 1 nota pembelajaran": "Read 1 learning note",
+  "Pakar Wang": "Money Master",
+  "Raja Pecahan": "Fraction Master",
+  "Juara Kayak": "Kayak Champion",
+  "Pelajar Rajin": "Diligent Learner",
+  "Bintang Permulaan": "Rising Star",
+  "Penjelajah Hebat": "Great Explorer",
+  "Selesaikan semua tahap Wang": "Complete all Money levels",
+  "Selesaikan semua tahap Pecahan": "Complete all Fraction levels",
+  "Menang perlumbaan Kayak": "Win a Kayak race",
+  "Kumpul 100 XP pertama anda": "Collect your first 100 XP",
+  "Kira persamaan tambah, tolak, dan pecahan pada garis nombor untuk melepasi halangan batu!": "Solve addition, subtraction, and fraction equations on a number line to dodge rock obstacles!",
+
+  // 6. WANG.HTML
+  "Klik atau tarik gambar duit ke sini...": "Click or drag money images here...",
+  "Padam Semua": "Clear All",
+  "Tahniah! Jawapan tepat!": "Congratulations! Exact answer!",
+  "Syabas! Jawapan anda betul!": "Well done! Your answer is correct!",
+  "Betul! Teruskan usaha!": "Correct! Keep it up!",
+  "Kurang tepat. Cuba lagi!": "Not quite right. Try again!",
+  "Jumlah melebihi sasaran!": "Total exceeds target amount!",
+  "Jumlah belum mencukupi.": "Total is not enough yet.",
+  "Sila masukkan duit ke dalam bekas dahulu.": "Please place money into the tray first."
+};
+
+// Corak dinamik (mengandungi nombor / tajuk tahap)
+const DYNAMIC_PATTERNS = [
+  // Pecahan: Tajuk level & pembilang
+  [/^Level\s+(\d+):\s*Pecahan Wajar(.*)$/i, "Level $1: Proper Fractions$2"],
+  [/^Level\s+(\d+):\s*Pecahan Setara(.*)$/i, "Level $1: Equivalent Fractions$2"],
+  [/^Level\s+(\d+):\s*Pecahan Tak Wajar(.*)$/i, "Level $1: Improper Fractions$2"],
+  [/^Level\s+(\d+):\s*Nombor Bercampur(.*)$/i, "Level $1: Mixed Numbers$2"],
+  [/^Level\s+(\d+):\s*Banding Pecahan(.*)$/i, "Level $1: Comparing Fractions$2"],
+  [/^(\d+)\s+pizza\s+slices?\s+dipilih$/i, "$1 pizza slices selected"],
+  [/^(\d+)\s+keping(?:an)?\s+pizza\s+dipilih$/i, "$1 pizza slices selected"],
+
+  // Kayak: Pembilang halangan & tahap
+  [/^HALANGAN\s+(\d+)\s*\/\s*(\d+)$/i, "OBSTACLE $1 / $2"],
+  [/^Halangan\s+(\d+)\s*\/\s*(\d+)$/i, "Obstacle $1 / $2"],
+  [/^Tahap\s+(\d+)\s*\/\s*(\d+)$/i, "Level $1 / $2"],
+  [/^Tahap\s+(\d+)$/i, "Level $1"],
+  [/^Soalan\s+(\d+)\s+daripada\s+(\d+)$/i, "Question $1 of $2"],
+  [/^Soalan\s+(\d+)$/i, "Question $1"],
+
+  // Peta, Misi Harian & Trofi: Kemajuan misi
+  [/^(\d+)\s*\/\s*(\d+)\s+Selesai$/i, "$1/$2 Completed"],
+  [/^Selesaikan\s+(\d+)\s+soalan\s+Wang$/i, "Solve $1 Money questions"],
+  [/^Selesaikan\s+(\d+)\s+soalan\s+Pecahan$/i, "Solve $1 Fraction questions"],
+  [/^Jawab\s+(\d+)\s+soalan\s+dengan\s+betul$/i, "Answer $1 questions correctly"],
+  [/^Kumpul\s+(\d+)\s+XP$/i, "Collect $1 XP"],
+  [/^Sediakan\s+jumlah\s+bayaran\s+sebanyak\s+(.+)$/i, "Prepare a total payment of $1"]
+];
+
+// 1. Ambil pilihan bahasa semasa & selaraskan kekunci storan
+let currentLang = localStorage.getItem('app_lang') || localStorage.getItem('mathbuddy_lang') || 'ms';
+localStorage.setItem('app_lang', currentLang);
+
+window.t = function (key, fallback = '') {
+  return (translations[currentLang] && translations[currentLang][key]) || fallback || key;
+};
+
+function translateDynamicString(rawText) {
+  const leadingSpace = rawText.match(/^\s*/)[0];
+  const trailingSpace = rawText.match(/\s*$/)[0];
+  const normalized = rawText.replace(/\s+/g, ' ').trim();
+  if (!normalized) return rawText;
+
+  if (DYNAMIC_PHRASES[normalized]) {
+    return leadingSpace + DYNAMIC_PHRASES[normalized] + trailingSpace;
+  }
+
+  for (const [regex, replacement] of DYNAMIC_PATTERNS) {
+    if (regex.test(normalized)) {
+      return leadingSpace + normalized.replace(regex, replacement).trim() + trailingSpace;
+    }
+  }
+
+  return rawText;
+}
+
+let isTranslatingNodes = false;
+
+function translateDynamicNodes(root = document.body) {
+  if (!root || isTranslatingNodes) return;
+  isTranslatingNodes = true;
+
+  try {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const parent = node.parentElement;
+        if (!parent) return NodeFilter.FILTER_REJECT;
+        const tag = parent.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') {
+          return NodeFilter.FILTER_REJECT;
+        }
+        if (parent.closest('[data-i18n], [data-ms][data-en]')) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        if (!node.nodeValue || !node.nodeValue.trim()) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    const nodes = [];
+    let current;
+    while ((current = walker.nextNode())) nodes.push(current);
+
+    for (const node of nodes) {
+      const val = node.nodeValue;
+
+      if (node._origMs === undefined || (val !== node._lastEn && val !== node._origMs)) {
+        node._origMs = val;
+        node._lastEn = null;
+      }
+
+      if (currentLang === 'en') {
+        const translated = translateDynamicString(node._origMs);
+        if (val !== translated) {
+          node.nodeValue = translated;
+          node._lastEn = translated;
+        }
+      } else if (val !== node._origMs) {
+        node.nodeValue = node._origMs;
+        node._lastEn = null;
+      }
+    }
+  } finally {
+    isTranslatingNodes = false;
+  }
+}
+
+function refreshModuleUIs() {
+  if (typeof window.fractionLang !== 'undefined') {
+    window.fractionLang = currentLang;
+  }
+
+  const refreshFns = [
+    'updateLevelUI',
+    'renderKitchen',
+    'renderTray',
+    'applyFractionLanguage',
+    'updateThemeIcon',
+    'renderDailyMissions',
+    'renderMissions',
+    'renderTrophies',
+    'renderBadges',
+    'renderMap',
+    'renderPeta',
+    'renderStations',
+    'updateKayakUI',
+    'renderKayakQuestion',
+    'updateSettingsModalUI'
+  ];
+
+  refreshFns.forEach(fnName => {
+    if (typeof window[fnName] === 'function') {
+      window[fnName]();
+    }
+  });
+}
+
+// 2. Fungsi Utama Pertukaran Bahasa
+function setLanguage(lang) {
+  if (lang !== 'ms' && lang !== 'en') return;
+  currentLang = lang;
+  localStorage.setItem('app_lang', currentLang);
+  localStorage.setItem('mathbuddy_lang', currentLang);
+  applyTranslations();
+  updateLangButton();
+  refreshModuleUIs();
+  translateDynamicNodes(document.body);
+}
+
+function toggleLanguage() {
+  setLanguage(currentLang === 'ms' ? 'en' : 'ms');
+}
+
+// 3. Masukkan teks ke elemen HTML
+function applyTranslations(scope = document) {
+  document.documentElement.lang = currentLang;
+
+  scope.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (translations[currentLang] && translations[currentLang][key]) {
+      el.textContent = translations[currentLang][key];
+    }
+  });
+
+  scope.querySelectorAll('[data-ms][data-en]').forEach(el => {
+    el.textContent = el.getAttribute('data-' + currentLang);
+  });
+
+  scope.querySelectorAll('[data-i18n-ph]').forEach(input => {
+    const key = input.getAttribute('data-i18n-ph');
+    if (translations[currentLang] && translations[currentLang][key]) {
+      input.setAttribute('placeholder', translations[currentLang][key]);
+    }
+  });
+
+  scope.querySelectorAll('[data-ms-placeholder][data-en-placeholder]').forEach(input => {
+    input.placeholder = input.getAttribute('data-' + currentLang + '-placeholder');
+  });
+
+  if (document.body) {
+    translateDynamicNodes(document.body);
+  }
+}
+
+// 4. Kemas kini rupa butang bahasa
+function updateLangButton() {
+  const btns = document.querySelectorAll('#lang-toggle-btn, #fraction-language-btn, #settings-lang-btn, [data-lang-toggle]');
+  btns.forEach(btn => {
+    btn.innerHTML = currentLang === 'ms'
+      ? '🌐 <span>BM</span>'
+      : '🌐 <span>EN</span>';
+  });
+}
+
+// Pantau perubahan DOM dinamik secara langsung
+const langMutationObserver = new MutationObserver(mutations => {
+  if (isTranslatingNodes || currentLang !== 'en') return;
+
+  for (const m of mutations) {
+    if (m.type === 'characterData' && m.target.parentElement) {
+      translateDynamicNodes(m.target.parentElement);
+    } else if (m.type === 'childList') {
+      for (const node of m.addedNodes) {
+        if (node.nodeType === Node.ELEMENT_NODE) {
+          applyTranslations(node);
+          translateDynamicNodes(node);
+        }
+      }
+    }
+  }
+});
+
+// 5. Jalankan sebaik sahaja dokumen selesai dimuatkan
+document.addEventListener('DOMContentLoaded', () => {
+  applyTranslations();
+  updateLangButton();
+  refreshModuleUIs();
+  langMutationObserver.observe(document.body, {
+    childList: true,
+    subtree: true,
+    characterData: true
+  });
+});
