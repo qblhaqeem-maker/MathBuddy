@@ -101,26 +101,260 @@
       background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
       box-shadow: 0 6px 12px -2px rgba(0, 0, 0, 0.5);
     }
+
+/* =====================================================
+   MATHBUDDY 3D CARTOON DASHBOARD
+   ===================================================== */
+
+:root {
+  --mb-purple: #7565e8;
+  --mb-pink: #ff9fc9;
+  --mb-yellow: #ffd76a;
+  --mb-blue: #80cfff;
+  --mb-green: #8edb9b;
+}
+
+/* GAME WORLD BACKGROUND */
+body.elevated-canvas {
+  background-color: #dff3ff;
+  background-image:
+    radial-gradient(circle at 8% 12%, #ffffff 0 3px, transparent 4px),
+    radial-gradient(circle at 85% 20%, #ffffff 0 4px, transparent 5px),
+    linear-gradient(180deg, #b8e5ff 0%, #e7f6ff 45%, #f1f4ff 100%);
+  background-attachment: fixed;
+}
+
+.dark body.elevated-canvas {
+  background: linear-gradient(180deg, #171b3c, #26244a);
+}
+
+/* GAME HEADER */
+.mb-game-header {
+  background: linear-gradient(135deg, #5141c9, #7565e8 60%, #9b6be8);
+  border-bottom: 4px solid #4132a8;
+  box-shadow: 0 6px 18px rgba(56, 44, 140, .22);
+  color: white;
+}
+
+.mb-brand-mascot {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  font-size: 29px;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #ffffff55, #ffffff18);
+  border: 2px solid #ffffff55;
+  box-shadow: 0 4px 0 #392b9b;
+  animation: mbMascotFloat 3s ease-in-out infinite;
+}
+
+.mb-header-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 15px;
+  background: #ffffff25;
+  border: 1px solid #ffffff45;
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+  transition: .2s ease;
+}
+
+.mb-header-button:hover {
+  background: #ffffff40;
+  transform: translateY(-2px);
+}
+
+.mb-back-button {
+  background: #35268e;
+  box-shadow: 0 4px 0 #241968;
+}
+
+/* HERO ADVENTURE PORTAL */
+main > section:first-child {
+  border: 3px solid #ffffff75;
+  border-radius: 34px !important;
+  box-shadow:
+    0 9px 0 #4936ad,
+    0 18px 35px rgba(64, 45, 155, .23);
+  isolation: isolate;
+}
+
+main > section:first-child::after {
+  content: "⭐";
+  position: absolute;
+  right: 34%;
+  bottom: 20px;
+  font-size: 28px;
+  opacity: .8;
+  animation: mbStarFloat 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+main > section:first-child .mascot-float > span:first-child {
+  filter: drop-shadow(0 10px 5px #17104455);
+}
+
+main > section:first-child .mascot-float > span:last-child {
+  animation: mbBookFloat 3s ease-in-out infinite;
+}
+
+/* PLAYER PROFILE */
+#xp-progressbar {
+  height: 17px !important;
+  border: 2px solid #ffffff;
+  box-shadow: inset 0 2px 4px #00000018;
+}
+
+#xp-progress {
+  background: linear-gradient(90deg, #45d7a0, #a2ed79, #ffd76a) !important;
+  box-shadow: 0 2px 8px #55db9b88;
+}
+
+#avatar-btn {
+  border: 4px solid white;
+  box-shadow:
+    0 6px 0 #a59ae8,
+    0 10px 18px #5141c933;
+}
+
+/* PLAYER PANEL */
+section[aria-label="Kemajuan pembelajaran"] {
+  border: 3px solid white;
+  border-radius: 30px;
+  box-shadow:
+    0 7px 0 #d4d0f5,
+    0 14px 28px #5b50a51a;
+}
+
+/* QUEST AND TROPHY BUTTONS */
+section[aria-label="Kemajuan pembelajaran"] button[onclick*="openCabinet"] {
+  border-radius: 20px;
+  box-shadow: 0 4px 0 #d9d7e9;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+section[aria-label="Kemajuan pembelajaran"] button[onclick*="openCabinet"]:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 7px 0 #d9d7e9;
+}
+
+/* 3D MISSION CARDS */
+#missions .elevated-card {
+  border: 3px solid white;
+  border-radius: 28px;
+  box-shadow:
+    0 7px 0 #d5d2ec,
+    0 13px 25px rgba(65, 55, 130, .12);
+  overflow: hidden;
+}
+
+#missions .elevated-card:hover {
+  transform: translateY(-7px) scale(1.01);
+  box-shadow:
+    0 10px 0 #c5bff0,
+    0 20px 32px rgba(65, 55, 130, .18);
+}
+
+#missions .elevated-card > div:first-child {
+  min-height: 155px;
+  position: relative;
+}
+
+#missions .elevated-card > div:first-child > span:nth-of-type(2) {
+  filter: drop-shadow(0 9px 5px #00000025);
+  transition: transform .3s ease;
+}
+
+#missions .elevated-card:hover > div:first-child > span:nth-of-type(2) {
+  transform: translateY(-8px) scale(1.14) rotate(-5deg);
+}
+
+/* CARD ACTION BUTTONS */
+#missions .elevated-card > div:last-child > div:last-child > span:last-child {
+  border-radius: 14px;
+  box-shadow: 0 4px 0 #00000018;
+}
+
+/* ENCOURAGEMENT */
+section:has([data-i18n="quote_title"]) {
+  border: 3px solid white;
+  border-radius: 25px;
+  box-shadow: 0 6px 0 #d5d2ec, 0 12px 25px #5141c91a;
+}
+
+/* MODALS */
+#cabinet-modal > div,
+#avatar-modal > div {
+  border-radius: 28px;
+  box-shadow: 0 15px 50px #17104440;
+}
+
+/* FLOATING ANIMATIONS */
+@keyframes mbMascotFloat {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-5px) rotate(4deg); }
+}
+
+@keyframes mbStarFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(20deg); }
+}
+
+@keyframes mbBookFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(8deg); }
+}
+
+/* MOBILE */
+@media (max-width: 640px) {
+  .mb-header-button {
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+
+  #missions .elevated-card {
+    border-radius: 22px;
+  }
+
+  main > section:first-child {
+    border-radius: 25px !important;
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  .mb-brand-mascot,
+  main > section:first-child::after,
+  main > section:first-child .mascot-float > span:last-child {
+    animation: none !important;
+  }
+
+  #missions .elevated-card,
+  .mb-header-button {
+    transition: none !important;
+  }
+}
+
   </style>
 </head>
 <body class="elevated-canvas min-h-screen flex flex-col text-slate-800 dark:text-slate-100 antialiased">
 
-  <!-- STICKY GLASS HEADER -->
-  <header class="glass-nav sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80" style="background: rgba(255,255,255,0.86); color: inherit;">
-<header
-  class="module-header sticky top-0 z-40 text-white shadow-lg border-b border-white/10"
-  style="background: linear-gradient(135deg, #4338ca 0%, #4f46e5 55%, #6d28d9 100%);"
->
+
+<!-- 3D CARTOON GAME HEADER -->
+<header class="mb-game-header sticky top-0 z-40">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center gap-3">
-    <a href="index.html" class="flex items-center gap-3">
-      <span class="grid place-items-center w-10 h-10 bg-indigo-500/40 rounded-2xl text-2xl shadow-inner">
-        🦊
-      </span>
+
+    <a href="index.html" class="mb-brand flex items-center gap-3">
+      <span class="mb-brand-mascot">🦊</span>
       <div>
-        <h1 data-i18n="brand_name" class="text-sm sm:text-base font-black tracking-wide leading-tight text-white">
+        <h1 data-i18n="brand_name" class="text-sm sm:text-base font-black leading-tight">
           MathBuddy Adventure
         </h1>
-        <span data-i18n="nav_subtitle" class="text-[11px] text-indigo-100 font-semibold block">
+        <span data-i18n="nav_subtitle" class="text-[11px] font-bold block opacity-80">
           Dunia Matematik Tahun 4
         </span>
       </div>
@@ -130,26 +364,26 @@
       <button
         type="button"
         onclick="openSettingsModal()"
-        class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-bold transition flex items-center gap-1.5"
+        class="mb-header-button"
       >
         ⚙️ <span data-ms="Tetapan" data-en="Settings" class="hidden sm:inline">Tetapan</span>
       </button>
 
-      <!-- Hamburger Page Dropdown Mount -->
       <div id="nav-dropdown-mount"></div>
 
-      <!-- Keep the existing href on this button (e.g. start.html) -->
       <a
         href="start.html"
         data-ms="← Kembali"
         data-en="← Back"
-        class="px-3.5 py-2 rounded-xl bg-indigo-900/60 hover:bg-indigo-900 text-white text-xs font-bold transition"
+        class="mb-header-button mb-back-button"
       >
         ← Menu
       </a>
     </div>
+
   </div>
 </header>
+
   <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 flex-1">
 
     <!-- 1. ELEVATED HERO PANEL -->

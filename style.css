@@ -1316,3 +1316,216 @@ body.adventure-body {
         animation: none !important;
     }
 }
+
+/* ==========================================================
+   MATHBUDDY — 3D CARTOON GAME ENHANCEMENT
+   Shared visual upgrade across all pages
+   ========================================================== */
+
+:root {
+    --mb-sky: #B8E5FF;
+    --mb-grass: #8EDB9B;
+    --mb-purple: #7565E8;
+    --mb-pink: #FF9FCB;
+    --mb-yellow: #FFD76A;
+    --mb-blue: #80CFFF;
+    --mb-shadow: 0 8px 0 rgba(67, 56, 202, .15);
+    --mb-floating-shadow: 0 12px 25px rgba(67, 56, 202, .12);
+}
+
+/* 1. Cartoon adventure background */
+body.adventure-body {
+    background:
+        radial-gradient(circle at 8% 12%, rgba(255, 215, 106, .28), transparent 18%),
+        radial-gradient(circle at 92% 18%, rgba(255, 159, 203, .25), transparent 20%),
+        radial-gradient(circle at 50% 100%, rgba(142, 219, 155, .22), transparent 35%),
+        linear-gradient(180deg, #DFF3FF 0%, #F4F3FF 55%, #FFF1F7 100%);
+    background-attachment: fixed;
+}
+
+/* 2. Raised 3D cards */
+.hero-panel,
+.player-panel,
+.mission-card,
+.note-card,
+.treasure-card,
+.encouragement-panel,
+.elevated-card {
+    border: 2px solid rgba(255,255,255,.9);
+    border-radius: 26px;
+    box-shadow:
+        0 7px 0 rgba(92, 78, 180, .10),
+        0 14px 28px rgba(72, 65, 150, .10);
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.mission-card:hover,
+.note-card:hover,
+.elevated-card:hover {
+    transform: translateY(-7px);
+    box-shadow:
+        0 10px 0 rgba(92, 78, 180, .12),
+        0 20px 32px rgba(72, 65, 150, .15);
+}
+
+/* 3. Chunky game-style buttons */
+.header-button,
+.back-button,
+.adventure-start-button,
+.primary-btn,
+.secondary-btn,
+.btn-tactile {
+    border-radius: 17px;
+    font-weight: 800;
+    transition:
+        transform .15s ease,
+        box-shadow .15s ease,
+        filter .15s ease;
+}
+
+.adventure-start-button,
+.primary-btn,
+.btn-tactile {
+    box-shadow: 0 5px 0 rgba(68, 52, 170, .25);
+}
+
+.adventure-start-button:hover,
+.primary-btn:hover,
+.btn-tactile:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.06);
+}
+
+.adventure-start-button:active,
+.primary-btn:active,
+.btn-tactile:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 rgba(68, 52, 170, .2);
+}
+
+/* 4. Playful navigation */
+.adventure-header,
+.glass-nav,
+.module-header {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.brand-mascot {
+    filter: drop-shadow(0 4px 2px rgba(0,0,0,.12));
+    animation: mb-mascot-bob 3s ease-in-out infinite;
+}
+
+@keyframes mb-mascot-bob {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-5px) rotate(3deg); }
+}
+
+/* 5. Floating game decorations */
+.hero-emoji,
+.hero-art,
+.mission-art {
+    filter: drop-shadow(0 7px 4px rgba(60,50,130,.12));
+}
+
+.hero-emoji {
+    animation: mb-float 4s ease-in-out infinite;
+}
+
+@keyframes mb-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+/* 6. Player profile and rewards */
+.player-avatar,
+.player-panel .player-avatar {
+    border: 4px solid white;
+    box-shadow:
+        0 5px 0 rgba(108,92,231,.2),
+        0 8px 18px rgba(50,40,120,.15);
+}
+
+.progress-track {
+    border: 2px solid rgba(255,255,255,.8);
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    border-radius: 30px;
+    box-shadow: 0 0 12px rgba(255,189,61,.4);
+}
+
+/* 7. Interactive focus and accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 4px solid var(--mb-yellow);
+    outline-offset: 4px;
+}
+
+/* 8. Friendly rounded controls */
+input,
+select,
+textarea {
+    border-radius: 13px;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 9. Dark mode compatibility */
+html.dark body.adventure-body {
+    background:
+        radial-gradient(circle at 10% 10%, rgba(117,101,232,.16), transparent 25%),
+        radial-gradient(circle at 90% 20%, rgba(255,159,203,.10), transparent 25%),
+        linear-gradient(180deg, #17172F, #22213F 65%, #292344);
+}
+
+html.dark .hero-panel,
+html.dark .player-panel,
+html.dark .mission-card,
+html.dark .note-card,
+html.dark .treasure-card,
+html.dark .encouragement-panel,
+html.dark .elevated-card {
+    border-color: rgba(255,255,255,.08);
+    box-shadow:
+        0 7px 0 rgba(0,0,0,.16),
+        0 14px 28px rgba(0,0,0,.20);
+}
+
+/* 10. Mobile responsiveness */
+@media (max-width: 640px) {
+    .hero-panel,
+    .player-panel,
+    .mission-card,
+    .note-card {
+        border-radius: 20px;
+    }
+
+    .mission-card:hover,
+    .note-card:hover {
+        transform: translateY(-3px);
+    }
+}
+
+/* 11. Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .brand-mascot,
+    .hero-emoji {
+        animation: none !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}

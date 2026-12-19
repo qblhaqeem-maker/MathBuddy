@@ -1,113 +1,1077 @@
+
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="ms" class="h-full">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#4338ca" />
-  <title>MathBuddy | Selamat Datang</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'class' };
-  </script>
-  <link rel="stylesheet" href="style.css" />
-  <script src="theme.js"></script>
-  <script src="sound.js"></script>
-  <script src="lang.js"></script>
-  <script src="avatar.js"></script>
-  <script src="settings-modal.js"></script>
-  <style>
-    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
-    @keyframes floatMascot {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-9px) rotate(3deg); }
-    }
-    .float-mascot { animation: floatMascot 3.5s ease-in-out infinite; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MathBuddy | Welcome</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        display: ['Fredoka', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Existing Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* =========================================
+           GLOBAL STYLING
+        ========================================= */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+            transition: background 0.35s ease, color 0.35s ease;
+        }
+
+        /* =========================================
+   PURPLE ADVENTURE BACKGROUND - FIXED
+========================================= */
+
+body.adventure-body {
+    position: relative;
+    min-height: 100vh;
+    color: #39246b !important;
+
+    background:
+        radial-gradient(circle at 12% 18%, rgba(119, 105, 255, 0.45), transparent 30%),
+        radial-gradient(circle at 88% 20%, rgba(170, 75, 255, 0.45), transparent 32%),
+        radial-gradient(circle at 50% 100%, rgba(100, 55, 220, 0.4), transparent 45%),
+        linear-gradient(120deg, #35229f 0%, #5130c9 50%, #762fe5 100%) !important;
+
+    background-attachment: fixed !important;
+}
+
+body.adventure-body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(rgba(255,255,255,0.65) 1.2px, transparent 1.2px);
+
+    background-size: 34px 34px;
+    opacity: 0.3;
+}
+
+/* Keep the same purple identity in dark mode */
+
+html.dark body.adventure-body {
+    color: #39246b !important;
+
+    background:
+        radial-gradient(circle at 12% 18%, rgba(119, 105, 255, 0.45), transparent 30%),
+        radial-gradient(circle at 88% 20%, rgba(170, 75, 255, 0.45), transparent 32%),
+        linear-gradient(120deg, #35229f 0%, #5130c9 50%, #762fe5 100%) !important;
+}
+
+        /* =========================================
+           BACKGROUND SPARKLES
+        ========================================= */
+
+        .sparkle {
+            position: fixed;
+            z-index: 0;
+            color: #ffffff;
+            pointer-events: none;
+            opacity: 0.8;
+            animation: sparkle 3s ease-in-out infinite;
+        }
+
+        .sparkle::before {
+            content: "✦";
+            display: block;
+            text-shadow: 0 0 12px rgba(255,255,255,0.9);
+        }
+
+        .sparkle-1 {
+            top: 20%;
+            left: 8%;
+            font-size: 25px;
+            animation-delay: 0s;
+        }
+
+        .sparkle-2 {
+            top: 35%;
+            right: 9%;
+            font-size: 18px;
+            animation-delay: 0.8s;
+        }
+
+        .sparkle-3 {
+            bottom: 20%;
+            left: 15%;
+            font-size: 22px;
+            animation-delay: 1.4s;
+        }
+
+        .sparkle-4 {
+            bottom: 28%;
+            right: 12%;
+            font-size: 30px;
+            animation-delay: 0.5s;
+        }
+
+        .sparkle-5 {
+            top: 12%;
+            right: 30%;
+            font-size: 15px;
+            animation-delay: 1.8s;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0.35;
+                transform: scale(0.7) rotate(0deg);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.3) rotate(45deg);
+            }
+        }
+
+        /* =========================================
+           NAVIGATION BAR
+        ========================================= */
+
+        .glass-navigation {
+            position: relative;
+            z-index: 10;
+
+            background: rgba(55, 35, 145, 0.48);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+
+            box-shadow: 0 8px 30px rgba(20, 10, 70, 0.12);
+
+            color: #ffffff;
+        }
+
+        .dark .glass-navigation {
+            background: rgba(30, 20, 70, 0.65);
+            border-color: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+        }
+
+        .brand-name {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 12px;
+
+            transition: all 0.25s ease;
+        }
+
+        .nav-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* =========================================
+           MAIN WELCOME CARD
+        ========================================= */
+
+        .welcome-card {
+            position: relative;
+            z-index: 2;
+
+            width: 100%;
+            max-width: 800px;
+
+            padding: 35px 30px;
+            border-radius: 34px;
+
+            background: rgba(255, 255, 255, 0.96);
+            border: 2px solid rgba(255, 255, 255, 0.95);
+
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+
+            box-shadow:
+                0 25px 70px rgba(20, 10, 80, 0.25),
+                0 5px 20px rgba(255, 255, 255, 0.15);
+
+            color: #39246b;
+
+            animation: cardAppear 0.8s ease forwards;
+        }
+
+        .dark .welcome-card {
+            background: rgba(37, 32, 70, 0.94);
+            border-color: rgba(221, 214, 254, 0.2);
+            color: #ffffff;
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(25px) scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* =========================================
+           FOX MASCOT
+        ========================================= */
+
+        .mascot-area {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 8px auto 20px;
+        }
+
+        .mascot-bubble {
+            position: relative;
+            z-index: 2;
+
+            padding: 9px 17px;
+            margin-bottom: 12px;
+
+            border-radius: 50px;
+
+            background: #f0eaff;
+            border: 1px solid #e2d5ff;
+
+            color: #6240a0;
+
+            font-size: 0.82rem;
+            font-weight: 900;
+
+            box-shadow: 0 5px 15px rgba(100, 65, 160, 0.08);
+
+            animation: bubbleFloat 3s ease-in-out infinite;
+        }
+
+        .mascot-bubble::after {
+            content: "";
+            position: absolute;
+            bottom: -7px;
+            left: 50%;
+
+            width: 13px;
+            height: 13px;
+
+            background: #f0eaff;
+            border-right: 1px solid #e2d5ff;
+            border-bottom: 1px solid #e2d5ff;
+
+            transform: translateX(-50%) rotate(45deg);
+        }
+
+        .dark .mascot-bubble {
+            background: rgba(192, 132, 252, 0.2);
+            border-color: rgba(216, 180, 254, 0.2);
+            color: #f3e8ff;
+        }
+
+        .mascot-stage {
+            position: relative;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 116px;
+            height: 116px;
+
+            border-radius: 35px;
+
+            background: linear-gradient(
+                145deg,
+                #ffffff,
+                #eee5ff
+            );
+
+            border: 4px solid #ffffff;
+
+            box-shadow:
+                0 12px 25px rgba(100, 65, 160, 0.16),
+                inset 0 -5px 12px rgba(153, 120, 230, 0.08);
+
+            animation: mascotFloat 3.5s ease-in-out infinite;
+        }
+
+        .dark .mascot-stage {
+            background: linear-gradient(145deg, #49357f, #30245c);
+            border-color: rgba(255,255,255,0.25);
+        }
+
+        .mascot-face {
+            font-size: 76px;
+            line-height: 1;
+            filter: drop-shadow(0 5px 5px rgba(50, 30, 70, 0.15));
+            transform-origin: center bottom;
+            animation: mascotWiggle 5s ease-in-out infinite;
+        }
+
+        .mascot-star {
+            position: absolute;
+            z-index: 3;
+            font-size: 23px;
+            filter: drop-shadow(0 3px 4px rgba(100, 65, 160, 0.2));
+            animation: starBounce 2s ease-in-out infinite;
+        }
+
+        .mascot-star.left {
+            left: -9px;
+            bottom: 5px;
+        }
+
+        .mascot-star.right {
+            right: -10px;
+            top: -12px;
+            font-size: 28px;
+            animation-delay: 0.5s;
+        }
+
+        .mascot-heart {
+            position: absolute;
+            right: -22px;
+            bottom: 20px;
+            font-size: 19px;
+            animation: heartPop 2.5s ease-in-out infinite;
+        }
+
+        @keyframes mascotFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(-2deg);
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(2deg);
+            }
+        }
+
+        @keyframes mascotWiggle {
+            0%, 90%, 100% {
+                transform: rotate(0deg);
+            }
+
+            93% {
+                transform: rotate(-9deg);
+            }
+
+            96% {
+                transform: rotate(9deg);
+            }
+        }
+
+        @keyframes bubbleFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-4px);
+            }
+        }
+
+        @keyframes starBounce {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+
+            50% {
+                transform: translateY(-7px) rotate(15deg) scale(1.15);
+            }
+        }
+
+        @keyframes heartPop {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.3);
+            }
+        }
+
+        /* =========================================
+           FLOATING EDUCATIONAL OBJECTS
+        ========================================= */
+
+        .floating-emoji {
+            position: absolute;
+            z-index: 1;
+
+            font-size: clamp(2rem, 4vw, 3.5rem);
+
+            pointer-events: none;
+
+            filter: drop-shadow(0 8px 8px rgba(20, 10, 70, 0.2));
+
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .emoji-1 {
+            top: 17%;
+            left: 9%;
+            animation-delay: 0s;
+        }
+
+        .emoji-2 {
+            top: 23%;
+            right: 10%;
+            animation-delay: 0.8s;
+        }
+
+        .emoji-3 {
+            bottom: 20%;
+            left: 12%;
+            animation-delay: 1.5s;
+        }
+
+        .emoji-4 {
+            bottom: 17%;
+            right: 11%;
+            animation-delay: 2s;
+        }
+
+        .emoji-5 {
+            top: 48%;
+            left: 5%;
+            font-size: 25px;
+            animation-delay: 0.6s;
+        }
+
+        .emoji-6 {
+            top: 53%;
+            right: 5%;
+            font-size: 25px;
+            animation-delay: 1.7s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(-5deg);
+            }
+
+            50% {
+                transform: translateY(-18px) rotate(5deg);
+            }
+        }
+
+        /* =========================================
+           HERO LABEL
+        ========================================= */
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+
+            padding: 9px 17px;
+
+            border-radius: 50px;
+
+            background: #f1e8ff;
+            border: 1px solid #e3d2ff;
+
+            color: #6738a5;
+
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .dark .hero-eyebrow {
+            background: rgba(192, 132, 252, 0.16);
+            border-color: rgba(216, 180, 254, 0.22);
+            color: #e9d5ff;
+        }
+
+        /* =========================================
+           MAIN HEADING
+        ========================================= */
+
+        .hero-title {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+
+            line-height: 1.12;
+            letter-spacing: -1px;
+
+            background: linear-gradient(
+                100deg,
+                #7045c5 0%,
+                #a34ebc 40%,
+                #e45b94 75%,
+                #ec8b55 100%
+            );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .dark .hero-title {
+            background: linear-gradient(
+                100deg,
+                #c4b5fd 0%,
+                #e9a8ed 45%,
+                #ffb4c9 75%,
+                #ffd18b 100%
+            );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* =========================================
+           SUBTITLE
+        ========================================= */
+
+        .hero-subtitle {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 500;
+
+            color: #7950aa;
+            line-height: 1.6;
+        }
+
+        .dark .hero-subtitle {
+            color: #e2c9ff;
+        }
+
+        /* =========================================
+           DESCRIPTION
+        ========================================= */
+
+        .hero-description {
+            color: #62566f;
+            line-height: 1.9;
+            font-weight: 700;
+        }
+
+        .dark .hero-description {
+            color: #d6d0e8;
+        }
+
+        /* =========================================
+           STUDENT PROFILE
+        ========================================= */
+
+        .student-profile {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+
+            max-width: 290px;
+
+            padding: 14px 18px;
+            margin: 25px auto;
+
+            border-radius: 20px;
+
+            background: linear-gradient(
+                135deg,
+                #f0eaff,
+                #e8f5ff
+            );
+
+            border: 1px solid #ded2ff;
+
+            color: #49317b;
+
+            box-shadow: 0 5px 15px rgba(112, 69, 197, 0.06);
+        }
+
+        .dark .student-profile {
+            background: linear-gradient(
+                135deg,
+                rgba(167, 139, 250, 0.17),
+                rgba(103, 232, 249, 0.1)
+            );
+
+            border-color: rgba(196, 181, 253, 0.2);
+            color: #ffffff;
+        }
+
+        .student-avatar-display {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 50px;
+            height: 50px;
+            flex-shrink: 0;
+
+            border-radius: 50%;
+
+            background: #ffffff;
+            border: 2px solid #e5d9ff;
+
+            font-size: 1.9rem;
+
+            box-shadow: 0 4px 12px rgba(112, 69, 197, 0.12);
+        }
+
+        .dark .student-avatar-display {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        /* =========================================
+           EXPLORE BUTTON
+        ========================================= */
+
+        .adventure-start-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            width: 100%;
+            max-width: 280px;
+
+            padding: 16px 25px;
+
+            border-radius: 18px;
+            border: none;
+
+            background: linear-gradient(
+                110deg,
+                #7850d7,
+                #a14ed0,
+                #e45c9a
+            );
+
+            color: #ffffff;
+
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+
+            text-decoration: none;
+
+            box-shadow:
+                0 10px 25px rgba(131, 78, 204, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.25);
+
+            transition: all 0.3s ease;
+            animation: buttonGlow 3s ease-in-out infinite;
+        }
+
+        .adventure-start-button:hover {
+            transform: translateY(-5px) scale(1.03);
+
+            box-shadow:
+                0 15px 35px rgba(131, 78, 204, 0.45),
+                0 0 20px rgba(168, 85, 247, 0.3);
+        }
+
+        .adventure-start-button:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        @keyframes buttonGlow {
+            0%, 100% {
+                box-shadow: 0 10px 25px rgba(131, 78, 204, 0.3);
+            }
+
+            50% {
+                box-shadow:
+                    0 12px 30px rgba(131, 78, 204, 0.45),
+                    0 0 15px rgba(168, 85, 247, 0.25);
+            }
+        }
+
+        .adventure-start-button:focus-visible,
+        .nav-button:focus-visible {
+            outline: 3px solid #f5b942;
+            outline-offset: 4px;
+        }
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        .welcome-footer {
+            position: relative;
+            z-index: 2;
+
+            color: #ffffff;
+
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+
+            text-shadow: 0 2px 5px rgba(20, 10, 70, 0.3);
+        }
+
+        /* =========================================
+           RESPONSIVE DESIGN
+        ========================================= */
+
+        @media (max-width: 640px) {
+
+            .welcome-card {
+                padding: 28px 20px;
+                border-radius: 26px;
+            }
+
+            .hero-title {
+                letter-spacing: -0.5px;
+            }
+
+            .floating-emoji {
+                font-size: 2rem;
+            }
+
+            .emoji-1 {
+                top: 12%;
+                left: 4%;
+            }
+
+            .emoji-2 {
+                top: 15%;
+                right: 4%;
+            }
+
+            .emoji-3 {
+                bottom: 12%;
+                left: 4%;
+            }
+
+            .emoji-4 {
+                bottom: 10%;
+                right: 4%;
+            }
+
+            .emoji-5,
+            .emoji-6 {
+                display: none;
+            }
+
+            .nav-button {
+                padding: 8px 10px;
+                font-size: 0.75rem;
+            }
+
+            .brand-name {
+                font-size: 1rem;
+            }
+
+            .mascot-stage {
+                width: 100px;
+                height: 100px;
+            }
+
+            .mascot-face {
+                font-size: 65px;
+            }
+        }
+
+        /* =========================================
+           REDUCED MOTION ACCESSIBILITY
+        ========================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+    </style>
 </head>
-<body class="adventure-body min-h-screen flex flex-col justify-between p-4 sm:p-6 select-none">
 
-  <!-- Top Capsule Bar -->
-  <nav class="w-full pt-2 flex justify-center z-40">
-    <div class="inline-flex items-center justify-between gap-4 sm:gap-8 px-5 py-2.5 rounded-full bg-indigo-700 text-white shadow-lg border border-white/20">
-      <div class="flex items-center gap-2.5">
-        <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-lg">🦊</span>
-        <span class="text-xs sm:text-sm font-black tracking-wide">MathBuddy · Portal Mula</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <a href="team.html" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-bold transition">
-          👥 <span class="hidden sm:inline">Pasukan</span>
-        </a>
-        <button type="button" onclick="openSettingsModal()" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-bold transition flex items-center gap-1.5">
-          ⚙️ <span class="hidden sm:inline">Tetapan</span>
-        </button>
-      </div>
-    </div>
-  </nav>
+<body class="adventure-body min-h-screen flex flex-col select-none">
 
-  <!-- Center Portal Card -->
-  <main class="w-full max-w-lg mx-auto my-auto relative pt-12 pb-8 flex flex-col items-center">
-    <div class="absolute top-3 left-3 text-4xl float-mascot z-30 pointer-events-none">🍕</div>
-    <div class="absolute top-5 right-3 text-4xl float-mascot z-30 pointer-events-none" style="animation-delay: 1.5s;">💰</div>
-    <div class="absolute -bottom-2 left-6 text-3xl float-mascot z-30 pointer-events-none" style="animation-delay: 1s;">🛶</div>
-    <div class="absolute -bottom-2 right-6 text-3xl float-mascot z-30 pointer-events-none" style="animation-delay: 0.6s;">📚</div>
+    <!-- BACKGROUND SPARKLES -->
 
-    <div class="w-full bg-white dark:bg-slate-800 p-8 sm:p-10 rounded-[36px] text-center relative z-20 border border-slate-200 dark:border-slate-700 shadow-2xl">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider mb-3 bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
-        <span>✨</span>
-        <span data-i18n="hero_eyebrow">PORTAL PENGEMBARAAN MATEMATIK</span>
-        <span>✨</span>
-      </div>
+    <div class="sparkle sparkle-1"></div>
+    <div class="sparkle sparkle-2"></div>
+    <div class="sparkle sparkle-3"></div>
+    <div class="sparkle sparkle-4"></div>
+    <div class="sparkle sparkle-5"></div>
 
-      <h1 class="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white leading-tight tracking-tight" data-i18n="home_welcome">
-        Selamat Datang ke MathBuddy!
-      </h1>
 
-      <p class="text-xs sm:text-sm font-extrabold text-indigo-600 dark:text-indigo-400 mt-2">
-        Mata Wang Malaysia & Pecahan Pizza · Matematik Tahun 4 KSSR
-      </p>
+    <!-- FLOATING EDUCATIONAL OBJECTS -->
 
-      <p class="text-xs max-w-xs mx-auto mt-3 leading-relaxed font-medium text-slate-500 dark:text-slate-400" data-i18n="home_desc">
-        Masuk ke dunia pembelajaran interaktif berpandukan tutor pintar AI dan selesaikan cabaran harian!
-      </p>
+    <div class="floating-emoji emoji-1">🍕</div>
+    <div class="floating-emoji emoji-2">💰</div>
+    <div class="floating-emoji emoji-3">🛶</div>
+    <div class="floating-emoji emoji-4">📚</div>
+    <div class="floating-emoji emoji-5">⭐</div>
+    <div class="floating-emoji emoji-6">🪐</div>
 
-      <!-- Student Mini Profile Preview -->
-      <div class="mt-5 inline-flex items-center gap-3 bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 px-4 py-2.5 rounded-2xl">
-        <span class="student-avatar-display text-2xl">🧑‍🚀</span>
-        <div class="text-left">
-          <span class="text-[9px] uppercase font-bold text-slate-400 block" data-i18n="player_title">Profil Pelajar</span>
-          <span class="text-xs font-black text-slate-800 dark:text-white">Sedia Bertualang</span>
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="glass-navigation flex items-center justify-between mx-4 mt-4 px-5 py-3 rounded-2xl">
+
+        <div class="flex items-center gap-2">
+            <span class="text-2xl">🧮</span>
+
+            <div>
+                <span class="brand-name text-xl block">
+                    MathBuddy
+                </span>
+
+                <span class="text-xs font-extrabold tracking-wider opacity-80">
+                    LEARNING ADVENTURE
+                </span>
+            </div>
         </div>
-      </div>
 
-      <!-- Main Enter Button -->
-      <div class="mt-6">
-        <a
-          href="index.html"
-          class="inline-flex items-center justify-center gap-2.5 text-sm sm:text-base font-black px-8 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-[0_5px_0_#3730a3] active:translate-y-0.5 transition w-full sm:w-auto"
-        >
-          <span>🚀</span>
-          <span data-i18n="btn_explore">MASUK KE HAB PENGEMBARAAN</span>
-          <span>→</span>
-        </a>
-      </div>
+        <div class="flex items-center gap-2">
 
-      <p class="text-[10px] text-slate-400 mt-3 font-semibold">
-        Tekan butang atau tekan [Enter] untuk mula
-      </p>
-    </div>
-  </main>
+            <a href="team.html"
+               class="nav-button px-4 py-2 text-sm font-extrabold no-underline">
+                👥 Pasukan
+            </a>
 
-  <footer class="text-center py-2 text-xs text-slate-500 dark:text-slate-400 font-semibold" data-i18n="footer_text">
-    MathBuddy: Media Pembelajaran Interaktif STEM (Matematik Tahun 4 KSSR)
-  </footer>
+            <button onclick="openSettingsModal()"
+                    class="nav-button px-4 py-2 text-sm font-extrabold">
+                ⚙️ Tetapan
+            </button>
 
-  <script>
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') window.location.href = 'index.html';
-    });
-  </script>
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN WELCOME SECTION -->
+
+    <main class="flex-1 flex items-center justify-center px-5 py-12">
+
+        <section class="welcome-card text-center">
+
+            <!-- CUTE MASCOT -->
+
+            <div class="mascot-area">
+
+                <div class="mascot-bubble">
+                    ✨ Hey, little explorer! Ready to learn? 👋
+                </div>
+
+                <div class="mascot-stage">
+
+                    <span class="mascot-face">🦊</span>
+
+                    <span class="mascot-star left">✨</span>
+                    <span class="mascot-star right">⭐</span>
+                    <span class="mascot-heart">💜</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- EYEBROW -->
+
+            <div class="hero-eyebrow mb-5"
+                 data-i18n="hero_eyebrow">
+
+                ✨ YOUR MATH ADVENTURE STARTS HERE ✨
+
+            </div>
+
+
+            <!-- MAIN HEADING -->
+
+            <h1 class="hero-title text-4xl sm:text-5xl mb-4"
+                data-i18n="home_welcome">
+
+                Welcome to MathBuddy!
+
+            </h1>
+
+
+            <!-- SUBTITLE -->
+
+            <p class="hero-subtitle text-sm sm:text-base mb-4">
+
+                Mata Wang Malaysia &amp; Pecahan Pizza · Matematik Tahun 4 KSSR
+
+            </p>
+
+
+            <!-- DESCRIPTION -->
+
+            <p class="hero-description text-sm sm:text-base max-w-sm mx-auto"
+               data-i18n="home_desc">
+
+                Let's make learning mathematics fun and exciting!
+
+            </p>
+
+
+            <!-- STUDENT PROFILE -->
+
+            <div class="student-profile">
+
+                <div class="student-avatar-display">
+                    🧑‍🚀
+                </div>
+
+                <div class="text-left">
+
+                    <p class="text-xs font-extrabold opacity-70">
+                        <span data-i18n="player_title">
+                            STUDENT PROFILE
+                        </span>
+                    </p>
+
+                    <p class="font-black text-base">
+                        Math Explorer
+                    </p>
+
+                </div>
+
+                <span class="text-xl">🏆</span>
+
+            </div>
+
+
+            <!-- EXPLORE BUTTON -->
+
+            <a href="index.html"
+               id="explore-button"
+               class="adventure-start-button mx-auto"
+               data-i18n="btn_explore">
+
+                Let's Explore!
+                <span class="text-xl">🚀</span>
+
+            </a>
+
+            <!-- KEYBOARD HINT -->
+
+            <p class="mt-4 text-xs font-bold text-gray-400">
+                💡 Tekan butang atau tekan [Enter] untuk mula
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="welcome-footer text-center px-4 pb-6">
+
+        <p data-i18n="footer_text">
+            © 2026 MathBuddy. Making Mathematics Fun!
+        </p>
+
+    </footer>
+
+
+    <!-- EXISTING JAVASCRIPT FILES -->
+
+    <script src="theme.js"></script>
+    <script src="sound.js"></script>
+    <script src="lang.js"></script>
+    <script src="avatar.js"></script>
+    <script src="settings-modal.js"></script>
+
+
+    <!-- STUDENT AVATAR -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            if (typeof getStudentAvatar === 'function') {
+
+                const avatarDisplay = document.querySelector(
+                    '.student-avatar-display'
+                );
+
+                if (avatarDisplay) {
+                    avatarDisplay.textContent = getStudentAvatar();
+                }
+
+            }
+
+        });
+    </script>
+
+
+    <!-- KEYBOARD SHORTCUT -->
+
+    <script>
+        document.addEventListener('keydown', function (event) {
+
+            const activeElement = document.activeElement;
+
+            const isInteractive =
+                activeElement &&
+                (
+                    ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON', 'A'].includes(
+                        activeElement.tagName
+                    ) ||
+                    activeElement.isContentEditable
+                );
+
+            if (
+                (event.key === 'Enter' || event.key === ' ') &&
+                !isInteractive
+            ) {
+                event.preventDefault();
+                window.location.href = 'index.html';
+            }
+
+        });
+    </script>
+
 </body>
 </html>
