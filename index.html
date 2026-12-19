@@ -4,20 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#4f46e5">
-  <meta name="theme-color" content="#4f46e5">
-<script>
-  // Redirect new browser sessions to the Welcome Page
-  if (sessionStorage.getItem("mathbuddy_welcome_shown") !== "true") {
-    sessionStorage.setItem("mathbuddy_welcome_shown", "true");
-    window.location.replace("start.html");
-  }
-</script>
-<title>MathBuddy Adventure | Matematik Tahun 4</title>
   <title>MathBuddy Adventure | Matematik Tahun 4</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <script src="notes-lock.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -349,6 +339,170 @@ section:has([data-i18n="quote_title"]) {
   }
 }
 
+/* ==========================================
+   MATHBUDDY - ENHANCED ADVENTURE EFFECTS
+   ========================================== */
+
+/* Magical floating background particles */
+#mb-particles {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.mb-particle {
+  position: absolute;
+  bottom: -40px;
+  opacity: 0;
+  animation: mbParticleRise linear infinite;
+  filter: drop-shadow(0 3px 5px #7565e855);
+}
+
+@keyframes mbParticleRise {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(.6);
+    opacity: 0;
+  }
+  15% { opacity: .75; }
+  85% { opacity: .65; }
+  100% {
+    transform: translateY(-110vh) rotate(360deg) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* Glowing hero panel */
+main > section:first-child {
+  position: relative;
+  isolation: isolate;
+}
+
+main > section:first-child::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(
+    120deg,
+    transparent 10%,
+    #ffffff55 45%,
+    transparent 75%
+  );
+  background-size: 200% 100%;
+  animation: mbHeroShine 7s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes mbHeroShine {
+  0%, 100% { background-position: 150% 0; }
+  50% { background-position: -50% 0; }
+}
+
+/* Enhanced 3D mission cards */
+#missions .elevated-card {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    border-color .25s ease;
+}
+
+#missions .elevated-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255,255,255,.48),
+    transparent 48%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+
+#missions .elevated-card:hover::after {
+  opacity: 1;
+}
+
+#missions .elevated-card:hover {
+  transform:
+    perspective(900px)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg))
+    translateY(-8px)
+    scale(1.015);
+  box-shadow:
+    0 12px 0 #c5bff0,
+    0 24px 40px rgba(65, 55, 130, .2);
+}
+
+/* Mission icon floating animation */
+#missions .elevated-card > div:first-child > span:nth-of-type(2) {
+  animation: mbIconBounce 3s ease-in-out infinite;
+}
+
+@keyframes mbIconBounce {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-9px) rotate(3deg); }
+}
+
+/* Glowing explore buttons */
+.btn-tactile:hover,
+.mb-header-button:hover {
+  box-shadow: 0 0 18px rgba(255,255,255,.3);
+}
+
+/* XP bar animated glow */
+#xp-progress {
+  position: relative;
+  box-shadow: 0 0 12px rgba(69,215,160,.55);
+}
+
+/* Avatar breathing effect */
+#avatar-btn {
+  animation: mbAvatarPulse 3s ease-in-out infinite;
+}
+
+@keyframes mbAvatarPulse {
+  0%, 100% { box-shadow: 0 6px 0 #a59ae8, 0 10px 18px #5141c933; }
+  50% { box-shadow: 0 6px 0 #a59ae8, 0 10px 25px #8b5cf688; }
+}
+
+/* Smooth section entrance */
+.mb-reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.mb-reveal.mb-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+  .mb-particle,
+  main > section:first-child::before,
+  #missions .elevated-card > div:first-child > span:nth-of-type(2),
+  #avatar-btn {
+    animation: none !important;
+  }
+
+  .mb-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
   </style>
 </head>
 <body class="elevated-canvas min-h-screen flex flex-col text-slate-800 dark:text-slate-100 antialiased">
@@ -587,35 +741,6 @@ section:has([data-i18n="quote_title"]) {
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-<!-- PUSAT ILMU: NOTA POKET -->
-        <a href="nota.html" class="elevated-card group bg-white dark:bg-slate-800/95 rounded-3xl overflow-hidden border border-slate-200/90 dark:border-slate-700/80 shadow-sm hover:shadow-xl hover:border-amber-300 dark:hover:border-amber-700 flex flex-col">
-          <div class="relative h-36 bg-gradient-to-br from-amber-400 to-orange-500 art-pattern p-5 flex items-center justify-center overflow-hidden">
-            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/20 backdrop-blur-sm text-white text-[10px] font-extrabold tracking-wider uppercase">
-              PUSAT ILMU
-            </span>
-            <span class="text-6xl drop-shadow-lg transform group-hover:scale-110 group-hover:rotate-3 transition duration-300" aria-hidden="true">📚</span>
-            <span class="absolute top-4 right-5 text-3xl opacity-85 transform group-hover:-translate-y-1 transition">💡</span>
-          </div>
-          <div class="p-5 flex-1 flex flex-col justify-between">
-            <div>
-              <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300">
-                🧙 Perpustakaan Bijak
-              </span>
-              <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-2" data-i18n="card_notes_title">
-                Nota Poket & Rumus
-              </h3>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 leading-relaxed" data-i18n="card_notes_desc">
-                Baca nota ringkas, fahami rumus dan ulang kaji sebelum mencuba misi.
-              </p>
-            </div>
-            <div class="mt-5 pt-3.5 border-t border-slate-100 dark:border-slate-700/80 flex items-center justify-between">
-              <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400" data-i18n="reward_learn_first">📖 Belajar dahulu</span>
-              <span class="px-3.5 py-1.5 rounded-xl bg-amber-50 group-hover:bg-amber-500 dark:bg-amber-950/60 dark:group-hover:bg-amber-400 text-amber-800 group-hover:text-white dark:text-amber-300 dark:group-hover:text-slate-950 text-xs font-extrabold transition" data-i18n="btn_open_notes">
-                Buka Nota →
-              </span>
-            </div>
-          </div>
-        </a>
         <!-- MISI 01: MATA WANG -->
         <a href="peta.html?topic=money" class="elevated-card group bg-white dark:bg-slate-800/95 rounded-3xl overflow-hidden border border-slate-200/90 dark:border-slate-700/80 shadow-sm hover:shadow-xl hover:border-emerald-300 dark:hover:border-emerald-700 flex flex-col">
           <div class="relative h-36 bg-gradient-to-br from-emerald-500 to-teal-600 art-pattern p-5 flex items-center justify-center overflow-hidden">
@@ -701,6 +826,36 @@ section:has([data-i18n="quote_title"]) {
               <span class="text-xs font-bold text-sky-600 dark:text-sky-400">⚡ Ketangkasan & +40 XP</span>
               <span class="px-3.5 py-1.5 rounded-xl bg-sky-50 group-hover:bg-sky-600 dark:bg-sky-950/60 dark:group-hover:bg-sky-500 text-sky-700 group-hover:text-white dark:text-sky-300 dark:group-hover:text-slate-950 text-xs font-extrabold transition">
                 Mula Lumba →
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- PUSAT ILMU: NOTA POKET -->
+        <a href="nota.html" class="elevated-card group bg-white dark:bg-slate-800/95 rounded-3xl overflow-hidden border border-slate-200/90 dark:border-slate-700/80 shadow-sm hover:shadow-xl hover:border-amber-300 dark:hover:border-amber-700 flex flex-col">
+          <div class="relative h-36 bg-gradient-to-br from-amber-400 to-orange-500 art-pattern p-5 flex items-center justify-center overflow-hidden">
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/20 backdrop-blur-sm text-white text-[10px] font-extrabold tracking-wider uppercase">
+              PUSAT ILMU
+            </span>
+            <span class="text-6xl drop-shadow-lg transform group-hover:scale-110 group-hover:rotate-3 transition duration-300" aria-hidden="true">📚</span>
+            <span class="absolute top-4 right-5 text-3xl opacity-85 transform group-hover:-translate-y-1 transition">💡</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300">
+                🧙 Perpustakaan Bijak
+              </span>
+              <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-2" data-i18n="card_notes_title">
+                Nota Poket & Rumus
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 leading-relaxed" data-i18n="card_notes_desc">
+                Baca nota ringkas, fahami rumus dan ulang kaji sebelum mencuba misi.
+              </p>
+            </div>
+            <div class="mt-5 pt-3.5 border-t border-slate-100 dark:border-slate-700/80 flex items-center justify-between">
+              <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400" data-i18n="reward_learn_first">📖 Belajar dahulu</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-amber-50 group-hover:bg-amber-500 dark:bg-amber-950/60 dark:group-hover:bg-amber-400 text-amber-800 group-hover:text-white dark:text-amber-300 dark:group-hover:text-slate-950 text-xs font-extrabold transition" data-i18n="btn_open_notes">
+                Buka Nota →
               </span>
             </div>
           </div>
@@ -1049,6 +1204,88 @@ section:has([data-i18n="quote_title"]) {
       renderScoreUI();
       renderGamificationUI();
     });
+
+
+/* ==========================================
+   MATHBUDDY - INTERACTIVE VISUAL EFFECTS
+   ========================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  // 1. Floating magical particles
+  const particleLayer = document.createElement("div");
+  particleLayer.id = "mb-particles";
+  particleLayer.setAttribute("aria-hidden", "true");
+  document.body.prepend(particleLayer);
+
+  const symbols = ["✦", "⭐", "✨", "💫", "●"];
+
+  for (let i = 0; i < 22; i++) {
+    const particle = document.createElement("span");
+    particle.className = "mb-particle";
+    particle.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.fontSize = (10 + Math.random() * 15) + "px";
+    particle.style.animationDuration = (10 + Math.random() * 12) + "s";
+    particle.style.animationDelay = (Math.random() * 12) + "s";
+
+    particleLayer.appendChild(particle);
+  }
+
+  // 2. Scroll reveal animation
+  const revealTargets = document.querySelectorAll(
+    "main > section, #missions .elevated-card"
+  );
+
+  revealTargets.forEach((element, index) => {
+    element.classList.add("mb-reveal");
+    element.style.transitionDelay = (index % 4) * 90 + "ms";
+  });
+
+  if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("mb-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealTargets.forEach(element => revealObserver.observe(element));
+  } else {
+    revealTargets.forEach(element => element.classList.add("mb-visible"));
+  }
+
+  // 3. Mouse-responsive 3D mission cards
+  const cards = document.querySelectorAll("#missions .elevated-card");
+
+  cards.forEach(card => {
+    card.addEventListener("mousemove", event => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width;
+      const y = (event.clientY - rect.top) / rect.height;
+
+      card.style.setProperty("--tilt-x", `${(0.5 - y) * 7}deg`);
+      card.style.setProperty("--tilt-y", `${(x - 0.5) * 7}deg`);
+      card.style.setProperty("--mouse-x", `${x * 100}%`);
+      card.style.setProperty("--mouse-y", `${y * 100}%`);
+    });
+
+    card.addEventListener("mouseleave", () => {
+      card.style.setProperty("--tilt-x", "0deg");
+      card.style.setProperty("--tilt-y", "0deg");
+      card.style.setProperty("--mouse-x", "50%");
+      card.style.setProperty("--mouse-y", "50%");
+    });
+  });
+
+});
+
   </script>
 </body>
 </html>
