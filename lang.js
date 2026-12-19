@@ -460,12 +460,149 @@ const DYNAMIC_PHRASES = {
   "Sila masukkan duit ke dalam bekas dahulu.": "Please place money into the tray first."
 };
 
+Object.assign(DYNAMIC_PHRASES, {
+
+    // WELCOME PAGE
+    "MathBuddy · Portal Mula": "MathBuddy · Start Portal",
+    "MathBuddy - Portal Mula": "MathBuddy - Start Portal",
+    "Mata Wang Malaysia & Pecahan Pizza · Matematik Tahun 4 KSSR":
+        "Malaysian Currency & Pizza Fractions · Year 4 KSSR Mathematics",
+    "Sedia Bertualang": "Ready for Adventure",
+    "Tekan butang atau tekan [Enter] untuk mula":
+        "Click the button or press [Enter] to start",
+
+    // MONEY MAP
+    "Level 5: Cabaran UASA": "Level 5: UASA Challenge",
+
+    // TROPHY CABINET & DAILY QUESTS
+    "Dituntut": "Claimed",
+    "Tuntut": "Claim",
+    "Dibuka": "Unlocked",
+
+    // MALAYSIAN CURRENCY MODULE
+    "Modul Mata Wang Malaysia": "Malaysian Currency Module",
+    "Misi Pasar Raya MathBuddy · Tahun 4":
+        "MathBuddy Supermarket Mission · Year 4",
+
+    "Pilih wang kertas dan syiling untuk dimasukkan ke dalam bekas bayaran.":
+        "Select banknotes and coins to place in the payment tray.",
+
+    "SITUASI SOALAN (KBAT)": "QUESTION SCENARIO (HOTS)",
+    "Bank Wang Malaysia": "Malaysian Money Bank",
+    "DUIT SYILING:": "COINS:",
+    "BEKAS BAYARAN": "PAYMENT TRAY",
+    "JUMLAH SEMASA:": "CURRENT TOTAL:",
+    "Sahkan Bayaran Wang →": "Confirm Payment →",
+
+    "Klik wang kertas atau syiling di sebelah kiri untuk meletakkannya di sini...":
+        "Click the banknotes or coins on the left to place them here...",
+
+    "Gunakan strategi nilai besar dahulu (RM100, RM50) sebelum menambah duit syiling sen.":
+        "Start with larger denominations (RM100, RM50) before adding coins.",
+
+    // KAYAK RACE
+    "Perhatikan kedudukan":
+        "Look at the position of the",
+
+    "ruang kosong (▲) antara batu":
+        "open space (▲) between the rocks",
+
+    "mengikut nombor di bawah sungai. Pilih persamaan matematik yang menghasilkan nombor tersebut untuk meluncur laju!":
+        "using the numbers below the river. Choose the equation that gives that number to move quickly!",
+
+    "Laju! Laluan Tepat!": "Fast! Correct Route!",
+    "Terlanggar batu! Cuba lagi!": "You hit a rock! Try again!",
+    "Juara Lumba Kayak!": "Kayak Race Champion!",
+    "Bot Lawan Mendahului!": "The Rival Boat Won!",
+
+    // TOOL BAG
+    "Beg Alat": "Tool Bag",
+    "Beg Alat Booster": "Booster Tool Bag",
+    "Mentol Petunjuk": "Hint Bulb",
+    "Bimbingan AI serta-merta": "Instant AI Guidance",
+    "Magnet Pintar": "Smart Magnet",
+    "Tambah 1 kepingan tepat": "Add 1 correct slice",
+    "Tongkat Ajaib": "Magic Wand",
+    "Lengkapkan pecahan automatik": "Automatically complete the fraction",
+    "Semak baki kurang/lebih": "Check the amount missing or overpaid",
+    "Tarik 1 kepingan wang tepat": "Add 1 suitable note or coin",
+    "Isi baki wang automatik": "Automatically fill the remaining amount",
+
+    // FRACTION MODULE
+    "Modul Pecahan Pizza": "Pizza Fractions Module",
+    "Dapur Pecahan Interaktif · Tahun 4":
+        "Interactive Fraction Kitchen · Year 4",
+
+    "Klik kepingan pizza untuk membentuk pecahan sasaran yang diminta.":
+        "Click the pizza slices to make the requested target fraction.",
+
+    "Piring Pizza Interaktif": "Interactive Pizza Plates",
+    "NILAI PILIHAN ANDA": "YOUR SELECTED VALUE",
+    "Pecahan Semasa": "Current Fraction",
+    "kepingan pizza dipilih": "pizza slices selected"
+
+});
+
+Object.assign(DYNAMIC_PHRASES, {
+
+    // LEVEL 1
+    "Level 1: Tambang Bas Ekspres":
+        "Level 1: Express Bus Fare",
+
+    "Aiman menaiki bas dari Shah Alam ke Klang berharga RM 15.50. Bantu Aiman memilih wang pas yang mencukupi untuk pemandu bas.":
+        "Aiman takes a bus from Shah Alam to Klang costing RM 15.50. Help Aiman choose the exact fare for the bus driver.",
+
+    // LEVEL 2
+    "Level 2: Membeli Alat Tulis & Buku":
+        "Level 2: Buying Stationery & Books",
+
+    "Di kedai buku, Siti membeli sebuah kamus (RM 50) dan set alat tulis (RM 28.40). Sediakan bayaran tunai tepat di kaunter.":
+        "At the bookshop, Siti buys a dictionary (RM 50) and a stationery set (RM 28.40). Prepare the exact cash payment at the counter.",
+
+    // LEVEL 3
+    "Level 3: Misi Baki Wang Pasar Raya":
+        "Level 3: Supermarket Change Mission",
+
+    "Ibu membayar barang dapur bernilai RM 75.20 dengan wang kertas RM 200. Berapakah baki wang yang perlu dipulangkan oleh juruwang?":
+        "Mother pays RM 200 for groceries costing RM 75.20. How much change should the cashier return?",
+
+    // LEVEL 4
+    "Level 4: Jimat & Derma Komuniti":
+        "Level 4: Save & Donate to the Community",
+
+    "Kelab STEM mengumpul sumbangan RM 135.60 pada hari Sabtu dan RM 100.00 pada hari Ahad. Sediakan jumlah kutipan ini ke dalam beg simpanan.":
+        "The STEM club collects RM 135.60 on Saturday and RM 100.00 on Sunday. Prepare the total collection in the savings bag.",
+
+    // LEVEL 5
+    "Level 5: Cabaran UASA (Yuran & Pendaftaran)":
+        "Level 5: UASA Challenge (Fees & Registration)",
+
+    "Farhan mendaftar 3 orang peserta untuk bengkel robotik. Yuran penuh berjumlah RM 552.30. Susun gabungan wang kertas dan syiling terbesar.":
+        "Farhan registers three participants for a robotics workshop. The total fee is RM 552.30. Arrange a combination of the largest banknote and coin denominations."
+
+});
+
 const DYNAMIC_PHRASES_LOWER = Object.fromEntries(
   Object.entries(DYNAMIC_PHRASES).map(([k, v]) => [k.toLowerCase(), v])
 );
 
 // Corak dinamik (mengandungi nombor / tajuk tahap / ayat AI Buddy)
 const DYNAMIC_PATTERNS = [
+  [/^Tuntut\s*\+\s*(\d+)\s*XP$/i,
+      "Claim +$1 XP"],
+
+  [/^(\d+)\s*\/\s*(\d+)\s+Dibuka$/i,
+      "$1 / $2 Unlocked"],
+
+  [/^(\d+)\s*\/\s*(\d+)\s+Selesai$/i,
+      "$1 / $2 Completed"],
+
+  [/^(\d+)\s+Bintang(.*)$/i,
+      "$1 Stars$2"],
+  [
+    /^(?:RM\s*|[\d,.=\s×÷+\-]|sen)+$/i,
+      (text) => text.replace(/\bsen\b/gi, "cents")
+  ],
   // Pecahan: Tajuk level & pembilang
   [/^Level\s+(\d+):\s*Pecahan Wajar(.*)$/i, "Level $1: Proper Fractions$2"],
   [/^Level\s+(\d+):\s*Pecahan Setara(.*)$/i, "Level $1: Equivalent Fractions$2"],
@@ -716,6 +853,37 @@ function applyTranslations(scope = document) {
 
   scope.querySelectorAll('[data-ms-placeholder][data-en-placeholder]').forEach(input => {
     input.placeholder = input.getAttribute('data-' + currentLang + '-placeholder');
+  });
+
+  const placeholderTranslations = {
+      "Contoh: Pengangka = atas, Penyebut = bawah. 1/2 = 2/4 = 4/8":
+          "Example: Numerator = top, Denominator = bottom. 1/2 = 2/4 = 4/8",
+
+      "Contoh: RM5.00 + RM2.50 = RM7.50":
+          "Example: RM5.00 + RM2.50 = RM7.50",
+
+      "Contoh: 2.50":
+          "Example: 2.50",
+
+      "Contoh: 375":
+          "Example: 375"
+  };
+
+  document.querySelectorAll('[placeholder]').forEach(input => {
+
+      if (!input.dataset.originalPlaceholder) {
+          input.dataset.originalPlaceholder =
+              input.getAttribute('placeholder');
+      }
+
+      const original = input.dataset.originalPlaceholder;
+
+      if (placeholderTranslations[original]) {
+          input.placeholder = currentLang === 'en'
+              ? placeholderTranslations[original]
+              : original;
+      }
+
   });
 
   if (document.body) {
