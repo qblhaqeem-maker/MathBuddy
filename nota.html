@@ -98,6 +98,8 @@
 
   <script>
     function setupContextRouting() {
+      if (localStorage.getItem("MATH_READ_NOTES") !== "true") return;
+
       const urlParams = new URLSearchParams(window.location.search);
       let activeTopic = urlParams.get('topic');
 
@@ -127,9 +129,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      localStorage.setItem("MATH_READ_NOTES", "true");
-      if (window.Gamification) Gamification.reportQuestProgress("read_note", 1);
-      setupContextRouting();
+        setupContextRouting();
     });
   </script>
 </body>

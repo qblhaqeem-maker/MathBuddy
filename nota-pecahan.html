@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#4338ca" />
   <title>MathBuddy - Nota Pecahan</title>
 
+  <script src="notes-lock.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { darkMode: 'class' };
@@ -1080,7 +1081,9 @@
       }
     });
 
+    localStorage.setItem("MATH_NOTES_FRACTION_OPENED", "true");
     localStorage.setItem("MATH_READ_NOTES", "true");
+
     if (window.Gamification) Gamification.reportQuestProgress("read_note", 1);
     loadPad();
     generateQuestion();
