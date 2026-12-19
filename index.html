@@ -4,6 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#4f46e5">
+  <meta name="theme-color" content="#4f46e5">
+<script>
+  // Redirect new browser sessions to the Welcome Page
+  if (sessionStorage.getItem("mathbuddy_welcome_shown") !== "true") {
+    sessionStorage.setItem("mathbuddy_welcome_shown", "true");
+    window.location.replace("start.html");
+  }
+</script>
+<title>MathBuddy Adventure | Matematik Tahun 4</title>
   <title>MathBuddy Adventure | Matematik Tahun 4</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -343,6 +352,35 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<!-- PUSAT ILMU: NOTA POKET -->
+        <a href="nota.html" class="elevated-card group bg-white dark:bg-slate-800/95 rounded-3xl overflow-hidden border border-slate-200/90 dark:border-slate-700/80 shadow-sm hover:shadow-xl hover:border-amber-300 dark:hover:border-amber-700 flex flex-col">
+          <div class="relative h-36 bg-gradient-to-br from-amber-400 to-orange-500 art-pattern p-5 flex items-center justify-center overflow-hidden">
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/20 backdrop-blur-sm text-white text-[10px] font-extrabold tracking-wider uppercase">
+              PUSAT ILMU
+            </span>
+            <span class="text-6xl drop-shadow-lg transform group-hover:scale-110 group-hover:rotate-3 transition duration-300" aria-hidden="true">📚</span>
+            <span class="absolute top-4 right-5 text-3xl opacity-85 transform group-hover:-translate-y-1 transition">💡</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300">
+                🧙 Perpustakaan Bijak
+              </span>
+              <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-2" data-i18n="card_notes_title">
+                Nota Poket & Rumus
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 leading-relaxed" data-i18n="card_notes_desc">
+                Baca nota ringkas, fahami rumus dan ulang kaji sebelum mencuba misi.
+              </p>
+            </div>
+            <div class="mt-5 pt-3.5 border-t border-slate-100 dark:border-slate-700/80 flex items-center justify-between">
+              <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400" data-i18n="reward_learn_first">📖 Belajar dahulu</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-amber-50 group-hover:bg-amber-500 dark:bg-amber-950/60 dark:group-hover:bg-amber-400 text-amber-800 group-hover:text-white dark:text-amber-300 dark:group-hover:text-slate-950 text-xs font-extrabold transition" data-i18n="btn_open_notes">
+                Buka Nota →
+              </span>
+            </div>
+          </div>
+        </a>
         <!-- MISI 01: MATA WANG -->
         <a href="peta.html?topic=money" class="elevated-card group bg-white dark:bg-slate-800/95 rounded-3xl overflow-hidden border border-slate-200/90 dark:border-slate-700/80 shadow-sm hover:shadow-xl hover:border-emerald-300 dark:hover:border-emerald-700 flex flex-col">
           <div class="relative h-36 bg-gradient-to-br from-emerald-500 to-teal-600 art-pattern p-5 flex items-center justify-center overflow-hidden">
@@ -428,36 +466,6 @@
               <span class="text-xs font-bold text-sky-600 dark:text-sky-400">⚡ Ketangkasan & +40 XP</span>
               <span class="px-3.5 py-1.5 rounded-xl bg-sky-50 group-hover:bg-sky-600 dark:bg-sky-950/60 dark:group-hover:bg-sky-500 text-sky-700 group-hover:text-white dark:text-sky-300 dark:group-hover:text-slate-950 text-xs font-extrabold transition">
                 Mula Lumba →
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <!-- PUSAT ILMU: NOTA POKET -->
-        <a href="nota.html" class="elevated-card group bg-white dark:bg-slate-800/95 rounded-3xl overflow-hidden border border-slate-200/90 dark:border-slate-700/80 shadow-sm hover:shadow-xl hover:border-amber-300 dark:hover:border-amber-700 flex flex-col">
-          <div class="relative h-36 bg-gradient-to-br from-amber-400 to-orange-500 art-pattern p-5 flex items-center justify-center overflow-hidden">
-            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/20 backdrop-blur-sm text-white text-[10px] font-extrabold tracking-wider uppercase">
-              PUSAT ILMU
-            </span>
-            <span class="text-6xl drop-shadow-lg transform group-hover:scale-110 group-hover:rotate-3 transition duration-300" aria-hidden="true">📚</span>
-            <span class="absolute top-4 right-5 text-3xl opacity-85 transform group-hover:-translate-y-1 transition">💡</span>
-          </div>
-          <div class="p-5 flex-1 flex flex-col justify-between">
-            <div>
-              <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300">
-                🧙 Perpustakaan Bijak
-              </span>
-              <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-2" data-i18n="card_notes_title">
-                Nota Poket & Rumus
-              </h3>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 leading-relaxed" data-i18n="card_notes_desc">
-                Baca nota ringkas, fahami rumus dan ulang kaji sebelum mencuba misi.
-              </p>
-            </div>
-            <div class="mt-5 pt-3.5 border-t border-slate-100 dark:border-slate-700/80 flex items-center justify-between">
-              <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400" data-i18n="reward_learn_first">📖 Belajar dahulu</span>
-              <span class="px-3.5 py-1.5 rounded-xl bg-amber-50 group-hover:bg-amber-500 dark:bg-amber-950/60 dark:group-hover:bg-amber-400 text-amber-800 group-hover:text-white dark:text-amber-300 dark:group-hover:text-slate-950 text-xs font-extrabold transition" data-i18n="btn_open_notes">
-                Buka Nota →
               </span>
             </div>
           </div>

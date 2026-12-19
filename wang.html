@@ -332,13 +332,50 @@
   </div>
 
   <script>
-    const levels = [
-      { level: 1, target: 15.50, title: "Level 1: Tambang Bas Ekspres", story: "Aiman menaiki bas dari Shah Alam ke Klang berharga RM 15.50. Bantu Aiman memilih wang pas yang mencukupi untuk pemandu bas." },
-      { level: 2, target: 78.40, title: "Level 2: Membeli Alat Tulis & Buku", story: "Di kedai buku, Siti membeli sebuah kamus (RM 50) dan set alat tulis (RM 28.40). Sediakan bayaran tunai tepat di kaunter." },
-      { level: 3, target: 124.80, title: "Level 3: Misi Baki Wang Pasar Raya", story: "Ibu membayar barang dapur bernilai RM 75.20 dengan wang kertas RM 200. Berapakah baki wang yang perlu dipulangkan oleh juruwang?" },
-      { level: 4, target: 235.60, title: "Level 4: Jimat & Derma Komuniti", story: "Kelab STEM mengumpul sumbangan RM 135.60 pada hari Sabtu dan RM 100.00 pada hari Ahad. Sediakan jumlah kutipan ini ke dalam beg simpanan." },
-      { level: 5, target: 552.30, title: "Level 5: Cabaran UASA (Yuran & Pendaftaran)", story: "Farhan mendaftar 3 orang peserta untuk bengkel robotik. Yuran penuh berjumlah RM 552.30. Susun gabungan wang kertas dan syiling terbesar." }
-    ];
+    
+const levels = [
+  {
+    level: 1,
+    target: 15.50,
+    title: "Level 1: Tambang Bas Ekspres",
+    titleEn: "Level 1: Express Bus Fare",
+    story: "Aiman menaiki bas dari Shah Alam ke Klang berharga RM 15.50. Bantu Aiman memilih wang pas yang mencukupi untuk pemandu bas.",
+    storyEn: "Aiman is taking a bus from Shah Alam to Klang, and the fare is RM 15.50. Help Aiman choose the correct amount of money to pay the bus driver."
+  },
+  {
+    level: 2,
+    target: 78.40,
+    title: "Level 2: Membeli Alat Tulis & Buku",
+    titleEn: "Level 2: Buying Stationery & Books",
+    story: "Di kedai buku, Siti membeli sebuah kamus (RM 50) dan set alat tulis (RM 28.40). Sediakan bayaran tunai tepat di kaunter.",
+    storyEn: "At the bookstore, Siti buys a dictionary (RM 50) and a stationery set (RM 28.40). Prepare the exact cash payment at the counter."
+  },
+  {
+    level: 3,
+    target: 124.80,
+    title: "Level 3: Misi Baki Wang Pasar Raya",
+    titleEn: "Level 3: Supermarket Change Mission",
+    story: "Ibu membayar barang dapur bernilai RM 75.20 dengan wang kertas RM 200. Berapakah baki wang yang perlu dipulangkan oleh juruwang?",
+    storyEn: "Mother pays for groceries worth RM 75.20 using a RM 200 banknote. How much change should the cashier return?"
+  },
+  {
+    level: 4,
+    target: 235.60,
+    title: "Level 4: Jimat & Derma Komuniti",
+    titleEn: "Level 4: Community Savings & Donation",
+    story: "Kelab STEM mengumpul sumbangan RM 135.60 pada hari Sabtu dan RM 100.00 pada hari Ahad. Sediakan jumlah kutipan ini ke dalam beg simpanan.",
+    storyEn: "The STEM Club collects RM 135.60 in donations on Saturday and RM 100.00 on Sunday. Prepare the total amount collected and place it into the savings bag."
+  },
+  {
+    level: 5,
+    target: 552.30,
+    title: "Level 5: Cabaran UASA (Yuran & Pendaftaran)",
+    titleEn: "Level 5: UASA Challenge (Fees & Registration)",
+    story: "Farhan mendaftar 3 orang peserta untuk bengkel robotik. Yuran penuh berjumlah RM 552.30. Susun gabungan wang kertas dan syiling terbesar.",
+    storyEn: "Farhan registers 3 participants for a robotics workshop. The total registration fee is RM 552.30. Arrange the largest possible combination of banknotes and coins."
+  }
+];
+
 
     const urlParams = new URLSearchParams(window.location.search);
     let requestedLevel = parseInt(urlParams.get('level')) || 1;
@@ -568,10 +605,17 @@
       usedOtherBoosters = false;
 
       const cur = levels[currentIdx];
-      document.getElementById("level-badge").textContent = `LEVEL ${currentIdx + 1} / ${levels.length}`;
-      document.getElementById("task-title").textContent = cur.title;
-      document.getElementById("target-display").textContent = `RM ${cur.target.toFixed(2)}`;
-      document.getElementById("task-story").textContent = cur.story;
+document.getElementById("level-badge").textContent = `LEVEL ${currentIdx + 1} / ${levels.length}`;
+
+const isEnglish = currentLang === 'en';
+
+document.getElementById("task-title").textContent =
+    isEnglish ? cur.titleEn : cur.title;
+
+document.getElementById("target-display").textContent = `RM ${cur.target.toFixed(2)}`;
+
+document.getElementById("task-story").textContent =
+    isEnglish ? cur.storyEn : cur.story;
 
       renderBasket();
       syncBagBadge();

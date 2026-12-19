@@ -240,6 +240,7 @@
         mascot: "💰",
         moduleUrl: "wang.html",
         storageKey: "MATH_SAGA_MONEY_PROGRESS",
+        notesKey: "MATH_NOTES_MONEY_OPENED",
         nodes: [
           { level: 1, x: 200, y: 740, icon: '💵', title: 'Level 1: Tambang Bas' },
           { level: 2, x: 100, y: 550, icon: '📚', title: 'Level 2: Buku Latihan' },
@@ -253,6 +254,7 @@
         mascot: "🍕",
         moduleUrl: "pecahan.html",
         storageKey: "MATH_SAGA_FRACTION_PROGRESS",
+        notesKey: "MATH_NOTES_FRACTION_OPENED",
         nodes: [
           { level: 1, x: 200, y: 740, icon: '🍕', title: 'Level 1: Pecahan Wajar' },
           { level: 2, x: 100, y: 550, icon: '🍕', title: 'Level 2: Pecahan Setara' },
@@ -278,7 +280,8 @@
     }
 
     function renderSagaMap() {
-      const progress = getProgress();
+    const progress = getProgress();
+    const notesOpened = localStorage.getItem(config.notesKey) === "true";
 
       document.getElementById("topic-title-text").textContent = config.title;
       document.getElementById("topic-mascot-icon").textContent = config.mascot;
@@ -297,7 +300,7 @@
       container.innerHTML = "";
 
       config.nodes.forEach((node) => {
-        const isUnlocked = node.level <= progress.unlockedLevel;
+        const isUnlocked = notesOpened && node.level <= progress.unlockedLevel;
         const isCurrentActive = node.level === progress.unlockedLevel;
         const isCleared = !!progress.stars[node.level];
 
@@ -328,13 +331,27 @@
         wrapper.appendChild(tag);
 
         wrapper.addEventListener("click", () => {
-          if (!isUnlocked) {
-            if (typeof playWrongSound === 'function') playWrongSound();
-            return;
-          }
-          if (typeof playClickSound === 'function') playClickSound();
-          window.location.href = `${config.moduleUrl}?level=${node.level}`;
-        });
+
+    if (!notesOpened) {
+        if (typeof playWrongSound === 'function') playWrongSound();
+
+        alert(
+            activeTopic === "money"
+                ? "Sila buka Nota Wang terlebih dahulu sebelum memulakan misi."
+                : "Sila buka Nota Pecahan terlebih dahulu sebelum memulakan misi."
+        );
+
+        return;
+    }
+
+    if (!isUnlocked) {
+        if (typeof playWrongSound === 'function') playWrongSound();
+        return;
+    }
+
+    if (typeof playClickSound === 'function') playClickSound();
+    window.location.href = `${config.moduleUrl}?level=${node.level}`;
+});
 
         container.appendChild(wrapper);
       });
