@@ -5,90 +5,66 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#4338ca" />
   <title>MathBuddy - Nota Mata Wang</title>
-  
+
   <script src="notes-lock.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { darkMode: 'class' };
   </script>
 
-  <!-- External Stylesheets & Modular JS -->
+  <!-- External Stylesheets -->
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="nota.css" />
   <script src="theme.js"></script>
   <script src="settings-modal.js"></script>
   <script src="sound.js"></script>
-  <script src="lang.js"></script>
   <script src="nav-dropdown.js"></script>
+  <script src="lang.js"></script>
   <script src="avatar.js"></script>
   <script src="gamification.js"></script>
-
-  <style>
-    /* Paksa Kontras Teks Header Sentiasa Tajam & Putih Bersih */
-    .top-notes-header, 
-    .top-notes-header a, 
-    .top-notes-header span,
-    .top-notes-header h1 {
-      color: #ffffff !important;
-      opacity: 1 !important;
-    }
-
-    /* Pastikan Kad Fleksibel Mengikut Mod */
-    html:not(.dark) .glass-card {
-      background: #ffffff !important;
-      border: 1px solid #e2e8f0 !important;
-      color: #0f172a !important;
-    }
-    html.dark .glass-card {
-      background: #1e293b !important;
-      border: 1px solid #334155 !important;
-      color: #f8fafc !important;
-    }
-
-    .interactive-card {
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
-    }
-    .interactive-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.08);
-    }
-  </style>
 </head>
 
-<body class="min-h-screen bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 transition-colors duration-200">
-  
-  <!-- HEADER (Tajam, Terang, dan Tidak Pudar) -->
+<body class="min-h-screen text-slate-800 dark:text-slate-100 transition-colors duration-200">
+  <!-- HEADER -->
   <header class="top-notes-header sticky top-0 z-50 bg-indigo-700 text-white shadow-lg">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <a href="index.html" class="flex items-center gap-3">
-        <span class="student-avatar-display grid place-items-center w-11 h-11 bg-white/20 rounded-2xl text-2xl shadow-inner text-white">
+        <span class="student-avatar-display grid place-items-center w-11 h-11 bg-white/15 rounded-2xl text-2xl">
           💵
         </span>
-        <div>
-          <span class="font-black text-base text-white block leading-tight">MathBuddy</span>
-          <span class="text-[11px] font-bold text-indigo-100 block" data-ms="Nota Mata Wang Malaysia" data-en="Malaysian Currency Notes">
+        <span>
+          <span class="font-black text-base block">MathBuddy</span>
+          <span class="text-[11px] text-indigo-200 block" data-ms="Nota Mata Wang Malaysia" data-en="Malaysian Currency Notes">
             Nota Mata Wang Malaysia
           </span>
-        </div>
+        </span>
       </a>
+
       <div class="flex items-center gap-2 flex-wrap">
-		<div class="flex items-center gap-2">
-		  <button
-			type="button"
-			onclick="openSettingsModal()"
-			class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-bold transition flex items-center gap-1.5"
-		  >
-			⚙️ <span data-ms="Tetapan" data-en="Settings" class="hidden sm:inline">Tetapan</span>
-		  </button>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="openSettingsModal()"
+            class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-bold transition flex items-center gap-1.5"
+          >
+            ⚙️ <span data-ms="Tetapan" data-en="Settings" class="hidden sm:inline">Tetapan</span>
+          </button>
 
-		  <!-- Hamburger Page Dropdown Mount -->
-		  <div id="nav-dropdown-mount"></div>
-		</div>
+          <!-- Hamburger Page Dropdown Mount -->
+          <div id="nav-dropdown-mount"></div>
+        </div>
 
-        <a href="nota.html" class="rounded-xl bg-indigo-900/50 hover:bg-indigo-900 px-3 py-2 text-xs font-bold transition text-white" data-ms="← Pusat Nota" data-en="← Notes Centre">
+        <a href="nota.html"
+           class="rounded-xl bg-indigo-900/50 hover:bg-indigo-900 px-3 py-2 text-xs font-bold transition"
+           data-ms="← Pusat Nota"
+           data-en="← Notes Centre">
           ← Pusat Nota
         </a>
-        <a href="index.html" class="rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 px-3 py-2 text-xs font-extrabold shadow transition" data-ms="Menu Utama" data-en="Home">
+
+        <a href="index.html"
+           class="rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 px-3 py-2 text-xs font-extrabold shadow transition"
+           data-ms="Menu Utama"
+           data-en="Home">
           Menu Utama
         </a>
       </div>
@@ -96,62 +72,97 @@
   </header>
 
   <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-    <!-- HERO (Teks Putih Terang Jelas) -->
-    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-blue-700 text-white p-6 sm:p-9 shadow-xl">
-      <div class="absolute -right-5 -top-8 text-[150px] opacity-15 select-none pointer-events-none" aria-hidden="true">🪙</div>
-      <div class="relative max-w-3xl z-10">
-        <span class="inline-flex rounded-full bg-white/20 border border-white/30 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-white backdrop-blur-sm" data-ms="Tahun 4 · Nombor dan Operasi" data-en="Year 4 · Numbers & Operations">
-          Tahun 4 · Nombor dan Operasi
+
+    <!-- HERO BANNER -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-violet-600 to-blue-600 text-white p-6 sm:p-9 shadow-xl">
+      <div class="absolute -right-3 -top-6 text-[145px] opacity-10 select-none" aria-hidden="true">🪙</div>
+
+      <div class="relative max-w-3xl">
+        <span class="inline-flex rounded-full bg-white/15 border border-white/20 px-3 py-1 text-[10px] font-black uppercase tracking-widest"
+              data-ms="TAHUN 4 · NOMBOR DAN OPERASI"
+              data-en="YEAR 4 · NUMBERS & OPERATIONS">
+          TAHUN 4 · NOMBOR DAN OPERASI
         </span>
-        <h1 class="mt-4 text-3xl sm:text-4xl font-black leading-tight tracking-tight text-white drop-shadow-sm" data-ms="Jom Jadi Bijak Wang! 💰" data-en="Let's Be Money Smart! 💰">
+
+        <h1 class="mt-4 text-3xl sm:text-4xl font-black leading-tight tracking-tight"
+            data-ms="Jom Jadi Bijak Wang! 💰"
+            data-en="Let's Be Money Smart! 💰">
           Jom Jadi Bijak Wang! 💰
         </h1>
-        <p class="mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-indigo-50 font-semibold drop-shadow" data-ms="Kenali wang Ringgit Malaysia, tukarkan ringgit kepada sen, pelajari operasi wang dan cuba kuiz interaktif bersama MathBuddy." data-en="Learn about Malaysian currency, convert ringgit to cents, master money operations, and try interactive quizzes with MathBuddy.">
+
+        <p class="mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-indigo-100"
+           data-ms="Kenali wang Ringgit Malaysia, tukarkan ringgit kepada sen, pelajari operasi wang dan cuba kuiz interaktif bersama MathBuddy."
+           data-en="Learn about Malaysian currency, convert ringgit to cents, master money operations, and try interactive quizzes with MathBuddy.">
           Kenali wang Ringgit Malaysia, tukarkan ringgit kepada sen, pelajari operasi wang dan cuba kuiz interaktif bersama MathBuddy.
         </p>
+
         <div class="no-print mt-6 flex flex-wrap gap-3">
-          <a href="#fakta" class="rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 px-5 py-3 text-sm font-extrabold shadow transition active:scale-95" data-ms="📖 Mula Belajar" data-en="📖 Start Learning">
+          <a href="#fakta"
+             class="rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 px-5 py-3 text-sm font-extrabold shadow"
+             data-ms="📖 Mula Belajar"
+             data-en="📖 Start Learning">
             📖 Mula Belajar
           </a>
-          <a href="#kuiz" class="rounded-xl border border-white/40 bg-white/15 hover:bg-white/25 px-5 py-3 text-sm font-extrabold transition text-white active:scale-95" data-ms="🎯 Cuba Kuiz" data-en="🎯 Try Quiz">
+
+          <a href="#kuiz"
+             class="rounded-xl border border-white/30 bg-white/10 hover:bg-white/20 px-5 py-3 text-sm font-extrabold"
+             data-ms="🎯 Cuba Kuiz"
+             data-en="🎯 Try Quiz">
             🎯 Cuba Kuiz
           </a>
+
+          <button onclick="window.print()"
+                  class="rounded-xl border border-white/30 bg-white/10 hover:bg-white/20 px-5 py-3 text-sm font-extrabold"
+                  data-ms="🖨️ Cetak Nota"
+                  data-en="🖨️ Print Notes">
+            🖨️ Cetak Nota
+          </button>
         </div>
       </div>
     </section>
 
     <!-- QUICK NAVIGATION -->
     <section class="no-print grid grid-cols-2 sm:grid-cols-4 gap-3">
-      <a href="#fakta" class="interactive-card glass-card p-4 flex items-center gap-3 rounded-2xl shadow-sm">
+      <a href="#fakta" class="interactive-card glass-card p-4 flex items-center gap-3">
         <span class="text-2xl">📚</span>
         <span class="text-sm font-extrabold" data-ms="Fakta Wang" data-en="Money Facts">Fakta Wang</span>
       </a>
-      <a href="#penukaran" class="interactive-card glass-card p-4 flex items-center gap-3 rounded-2xl shadow-sm">
+
+      <a href="#penukaran" class="interactive-card glass-card p-4 flex items-center gap-3">
         <span class="text-2xl">🔄</span>
         <span class="text-sm font-extrabold" data-ms="Penukaran" data-en="Conversion">Penukaran</span>
       </a>
-      <a href="#operasi" class="interactive-card glass-card p-4 flex items-center gap-3 rounded-2xl shadow-sm">
+
+      <a href="#operasi" class="interactive-card glass-card p-4 flex items-center gap-3">
         <span class="text-2xl">🧮</span>
         <span class="text-sm font-extrabold" data-ms="Operasi Wang" data-en="Operations">Operasi Wang</span>
       </a>
-      <a href="#kuiz" class="interactive-card glass-card p-4 flex items-center gap-3 rounded-2xl shadow-sm">
+
+      <a href="#kuiz" class="interactive-card glass-card p-4 flex items-center gap-3">
         <span class="text-2xl">🎯</span>
         <span class="text-sm font-extrabold" data-ms="Kuiz Wang" data-en="Money Quiz">Kuiz Wang</span>
       </a>
     </section>
 
     <!-- VIDEO -->
-    <section class="video-section glass-card p-5 sm:p-7 space-y-4 rounded-3xl shadow-sm">
+    <section class="video-section glass-card p-5 sm:p-7 space-y-4">
       <div class="flex items-start gap-3 border-b border-slate-100 dark:border-slate-700 pb-4">
-        <span class="grid place-items-center w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-950/40 text-2xl">📺</span>
+        <span class="grid place-items-center w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-950/40 text-2xl">
+          📺
+        </span>
         <div>
-          <h2 class="section-title text-base sm:text-lg font-black text-slate-900 dark:text-white" data-ms="Video Pembelajaran Mata Wang" data-en="Currency Learning Video">Video Pembelajaran Mata Wang</h2>
-          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1" data-ms="Tonton video dan perhatikan cara mengira wang dengan betul." data-en="Watch the video to learn proper money calculation methods.">
+          <h2 class="section-title" data-ms="Video Pembelajaran Mata Wang" data-en="Currency Learning Video">
+            Video Pembelajaran Mata Wang
+          </h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1"
+             data-ms="Tonton video dan perhatikan cara mengira wang dengan betul."
+             data-en="Watch the video to learn proper money calculation methods.">
             Tonton video dan perhatikan cara mengira wang dengan betul.
           </p>
         </div>
       </div>
-      <div class="video-frame rounded-2xl overflow-hidden shadow-inner">
+
+      <div class="video-frame">
         <iframe
           src="https://www.youtube-nocookie.com/embed/bfxpqjKZC_k"
           title="Video pembelajaran Matematik mata wang"
@@ -161,20 +172,27 @@
           allowfullscreen>
         </iframe>
       </div>
-      <p class="text-xs text-slate-500 dark:text-slate-400 font-medium" data-ms="💡 Tip: Selepas menonton, cuba jawab soalan penukaran ringgit dan sen di bawah." data-en="💡 Tip: After watching, test your skills with the converter and quiz below.">
+
+      <p class="text-xs text-slate-500 dark:text-slate-400"
+         data-ms="💡 Tip: Selepas menonton, cuba jawab soalan penukaran ringgit dan sen di bawah."
+         data-en="💡 Tip: After watching, test your skills with the converter and quiz below.">
         💡 Tip: Selepas menonton, cuba jawab soalan penukaran ringgit dan sen di bawah.
       </p>
     </section>
 
     <!-- FACTS -->
-    <section id="fakta" class="glass-card p-5 sm:p-7 space-y-5 rounded-3xl shadow-sm">
+    <section id="fakta" class="glass-card p-5 sm:p-7 space-y-5">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <p class="text-xs font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400" data-ms="Modul 01" data-en="Module 01">
-            Modul 01
+          <p class="text-xs font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-300" data-ms="MODUL 01" data-en="MODULE 01">
+            MODUL 01
           </p>
-          <h2 class="section-title text-xl font-black text-slate-900 dark:text-white mt-1" data-ms="Kenali Mata Wang Malaysia" data-en="Explore Malaysian Currency">Kenali Mata Wang Malaysia</h2>
-          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1" data-ms="Fahami nilai setiap wang sebelum membuat pengiraan." data-en="Understand the value of each note and coin before calculating.">
+          <h2 class="section-title mt-1" data-ms="Kenali Mata Wang Malaysia" data-en="Explore Malaysian Currency">
+            Kenali Mata Wang Malaysia
+          </h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-2"
+             data-ms="Fahami nilai setiap wang sebelum membuat pengiraan."
+             data-en="Understand the value of each note and coin before calculating.">
             Fahami nilai setiap wang sebelum membuat pengiraan.
           </p>
         </div>
@@ -183,64 +201,76 @@
 
       <!-- BANKNOTES -->
       <div>
-        <h3 class="font-extrabold text-sm mb-3 text-slate-800 dark:text-slate-200" data-ms="💵 Wang Kertas" data-en="💵 Banknotes">💵 Wang Kertas</h3>
+        <h3 class="font-extrabold text-sm mb-3" data-ms="💵 Wang Kertas" data-en="💵 Banknotes">💵 Wang Kertas</h3>
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-          <details class="interactive-card rounded-2xl border border-slate-200 dark:border-slate-700 p-3 bg-slate-50/50 dark:bg-slate-800/50">
+          <details class="interactive-card rounded-2xl border border-slate-200 dark:border-slate-700 p-3">
             <summary class="cursor-pointer list-none">
               <div class="money-note note-purple font-black">RM100</div>
-              <p class="text-center text-xs font-bold mt-3 text-slate-800 dark:text-slate-200" data-ms="Seratus ringgit" data-en="One hundred ringgit">Seratus ringgit</p>
+              <p class="text-center text-xs font-bold mt-3" data-ms="Seratus ringgit" data-en="One hundred ringgit">Seratus ringgit</p>
             </summary>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 leading-relaxed" data-ms="Nilai wang kertas yang tinggi. Gunakan dengan teliti semasa mengira jumlah besar." data-en="High value note. Handle carefully when calculating large sums.">
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-3 leading-relaxed"
+               data-ms="Nilai wang kertas yang tinggi. Gunakan dengan teliti semasa mengira jumlah besar."
+               data-en="High value note. Handle carefully when calculating large sums.">
               Nilai wang kertas yang tinggi. Gunakan dengan teliti semasa mengira jumlah besar.
             </p>
           </details>
 
-          <details class="interactive-card rounded-2xl border border-slate-200 dark:border-slate-700 p-3 bg-slate-50/50 dark:bg-slate-800/50">
+          <details class="interactive-card rounded-2xl border border-slate-200 dark:border-slate-700 p-3">
             <summary class="cursor-pointer list-none">
               <div class="money-note note-teal font-black">RM50</div>
-              <p class="text-center text-xs font-bold mt-3 text-slate-800 dark:text-slate-200" data-ms="Lima puluh ringgit" data-en="Fifty ringgit">Lima puluh ringgit</p>
+              <p class="text-center text-xs font-bold mt-3" data-ms="Lima puluh ringgit" data-en="Fifty ringgit">Lima puluh ringgit</p>
             </summary>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 leading-relaxed" data-ms="Boleh digunakan untuk membayar barangan bernilai puluhan ringgit." data-en="Often used for daily expenses and medium-priced goods.">
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-3 leading-relaxed"
+               data-ms="Boleh digunakan untuk membayar barangan bernilai puluhan ringgit."
+               data-en="Often used for daily expenses and medium-priced goods.">
               Boleh digunakan untuk membayar barangan bernilai puluhan ringgit.
             </p>
           </details>
 
-          <details class="interactive-card rounded-2xl border border-slate-200 dark:border-slate-700 p-3 bg-slate-50/50 dark:bg-slate-800/50">
+          <details class="interactive-card rounded-2xl border border-slate-200 dark:border-slate-700 p-3">
             <summary class="cursor-pointer list-none">
               <div class="money-note note-orange font-black">RM20</div>
-              <p class="text-center text-xs font-bold mt-3 text-slate-800 dark:text-slate-200" data-ms="Dua puluh ringgit" data-en="Twenty ringgit">Dua puluh ringgit</p>
+              <p class="text-center text-xs font-bold mt-3" data-ms="Dua puluh ringgit" data-en="Twenty ringgit">Dua puluh ringgit</p>
             </summary>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 leading-relaxed" data-ms="Dua keping RM20 bernilai RM40." data-en="Two RM20 notes equal RM40.">
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-3 leading-relaxed"
+               data-ms="Dua keping RM20 bernilai RM40."
+               data-en="Two RM20 notes equal RM40.">
               Dua keping RM20 bernilai RM40.
             </p>
           </details>
 
-          <details class="interactive-card rounded-2xl border border-slate-200 dark:border-slate-700 p-3 bg-slate-50/50 dark:bg-slate-800/50">
+          <details class="interactive-card rounded-2xl border border-slate-200 dark:border-slate-700 p-3">
             <summary class="cursor-pointer list-none">
               <div class="money-note note-red font-black">RM10</div>
-              <p class="text-center text-xs font-bold mt-3 text-slate-800 dark:text-slate-200" data-ms="Sepuluh ringgit" data-en="Ten ringgit">Sepuluh ringgit</p>
+              <p class="text-center text-xs font-bold mt-3" data-ms="Sepuluh ringgit" data-en="Ten ringgit">Sepuluh ringgit</p>
             </summary>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 leading-relaxed" data-ms="Lima keping RM10 bernilai RM50." data-en="Five RM10 notes equal RM50.">
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-3 leading-relaxed"
+               data-ms="Lima keping RM10 bernilai RM50."
+               data-en="Five RM10 notes equal RM50.">
               Lima keping RM10 bernilai RM50.
             </p>
           </details>
 
-          <details class="interactive-card rounded-2xl border border-slate-200 dark:border-slate-700 p-3 bg-slate-50/50 dark:bg-slate-800/50">
+          <details class="interactive-card rounded-2xl border border-slate-200 dark:border-slate-700 p-3">
             <summary class="cursor-pointer list-none">
               <div class="money-note note-green font-black">RM5</div>
-              <p class="text-center text-xs font-bold mt-3 text-slate-800 dark:text-slate-200" data-ms="Lima ringgit" data-en="Five ringgit">Lima ringgit</p>
+              <p class="text-center text-xs font-bold mt-3" data-ms="Lima ringgit" data-en="Five ringgit">Lima ringgit</p>
             </summary>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 leading-relaxed" data-ms="Dua keping RM5 bernilai RM10." data-en="Two RM5 notes equal RM10.">
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-3 leading-relaxed"
+               data-ms="Dua keping RM5 bernilai RM10."
+               data-en="Two RM5 notes equal RM10.">
               Dua keping RM5 bernilai RM10.
             </p>
           </details>
 
-          <details class="interactive-card rounded-2xl border border-slate-200 dark:border-slate-700 p-3 bg-slate-50/50 dark:bg-slate-800/50">
+          <details class="interactive-card rounded-2xl border border-slate-200 dark:border-slate-700 p-3">
             <summary class="cursor-pointer list-none">
               <div class="money-note note-blue font-black">RM1</div>
-              <p class="text-center text-xs font-bold mt-3 text-slate-800 dark:text-slate-200" data-ms="Satu ringgit" data-en="One ringgit">Satu ringgit</p>
+              <p class="text-center text-xs font-bold mt-3" data-ms="Satu ringgit" data-en="One ringgit">Satu ringgit</p>
             </summary>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 leading-relaxed" data-ms="Sepuluh keping wang RM1 bernilai RM10." data-en="Ten RM1 notes equal RM10.">
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-3 leading-relaxed"
+               data-ms="Sepuluh keping wang RM1 bernilai RM10."
+               data-en="Ten RM1 notes equal RM10.">
               Sepuluh keping wang RM1 bernilai RM10.
             </p>
           </details>
@@ -249,29 +279,29 @@
 
       <!-- COINS -->
       <div class="border-t border-slate-100 dark:border-slate-700 pt-5">
-        <h3 class="font-extrabold text-sm mb-4 text-slate-800 dark:text-slate-200" data-ms="🪙 Syiling Malaysia" data-en="🪙 Malaysian Coins">🪙 Syiling Malaysia</h3>
+        <h3 class="font-extrabold text-sm mb-4" data-ms="🪙 Syiling Malaysia" data-en="🪙 Malaysian Coins">🪙 Syiling Malaysia</h3>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <div class="interactive-card rounded-2xl border border-slate-200 dark:border-slate-700 p-4 text-center bg-slate-50/50 dark:bg-slate-800/50">
+          <div class="interactive-card rounded-2xl border border-slate-200 dark:border-slate-700 p-4 text-center">
             <div class="coin">50 SEN</div>
-            <h4 class="font-extrabold text-sm mt-3 text-slate-800 dark:text-slate-200" data-ms="50 sen" data-en="50 cents">50 sen</h4>
+            <h4 class="font-extrabold text-sm mt-3" data-ms="50 sen" data-en="50 cents">50 sen</h4>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-ms="Separuh ringgit" data-en="Half a ringgit">Separuh ringgit</p>
           </div>
 
-          <div class="interactive-card rounded-2xl border border-slate-200 dark:border-slate-700 p-4 text-center bg-slate-50/50 dark:bg-slate-800/50">
+          <div class="interactive-card rounded-2xl border border-slate-200 dark:border-slate-700 p-4 text-center">
             <div class="coin">20 SEN</div>
-            <h4 class="font-extrabold text-sm mt-3 text-slate-800 dark:text-slate-200" data-ms="20 sen" data-en="20 cents">20 sen</h4>
+            <h4 class="font-extrabold text-sm mt-3" data-ms="20 sen" data-en="20 cents">20 sen</h4>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-ms="Lima keping = RM1" data-en="Five coins = RM1">Lima keping = RM1</p>
           </div>
 
-          <div class="interactive-card rounded-2xl border border-slate-200 dark:border-slate-700 p-4 text-center bg-slate-50/50 dark:bg-slate-800/50">
+          <div class="interactive-card rounded-2xl border border-slate-200 dark:border-slate-700 p-4 text-center">
             <div class="coin small">10 SEN</div>
-            <h4 class="font-extrabold text-sm mt-3 text-slate-800 dark:text-slate-200" data-ms="10 sen" data-en="10 cents">10 sen</h4>
+            <h4 class="font-extrabold text-sm mt-3" data-ms="10 sen" data-en="10 cents">10 sen</h4>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-ms="Sepuluh keping = RM1" data-en="Ten coins = RM1">Sepuluh keping = RM1</p>
           </div>
 
-          <div class="interactive-card rounded-2xl border border-slate-200 dark:border-slate-700 p-4 text-center bg-slate-50/50 dark:bg-slate-800/50">
+          <div class="interactive-card rounded-2xl border border-slate-200 dark:border-slate-700 p-4 text-center">
             <div class="coin small">5 SEN</div>
-            <h4 class="font-extrabold text-sm mt-3 text-slate-800 dark:text-slate-200" data-ms="5 sen" data-en="5 cents">5 sen</h4>
+            <h4 class="font-extrabold text-sm mt-3" data-ms="5 sen" data-en="5 cents">5 sen</h4>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-ms="Dua puluh keping = RM1" data-en="Twenty coins = RM1">Dua puluh keping = RM1</p>
           </div>
         </div>
@@ -279,61 +309,69 @@
 
       <!-- IMPORTANT FACTS -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60 p-5">
-          <div class="text-2xl mb-2">🔄</div>
-          <h3 class="font-extrabold text-sm text-indigo-950 dark:text-indigo-200" data-ms="Penukaran Ringgit dan Sen" data-en="Ringgit & Cents Conversion">
-            Penukaran Ringgit dan Sen
-          </h3>
-          <div class="mt-3 space-y-2 text-sm text-slate-800 dark:text-slate-300">
+        <article class="rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900 p-5">
+          <div class="flex items-center gap-3">
+            <span class="grid place-items-center w-11 h-11 rounded-xl bg-white dark:bg-slate-800 text-xl">🔄</span>
+            <h3 class="font-extrabold text-indigo-900 dark:text-indigo-200" data-ms="Penukaran Ringgit dan Sen" data-en="Ringgit & Cents Conversion">
+              Penukaran Ringgit dan Sen
+            </h3>
+          </div>
+          <div class="mt-4 space-y-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
             <p>✅ <strong>RM1.00 = 100 sen</strong></p>
             <p>✅ RM5.00 = 500 sen</p>
             <p>✅ RM10.00 = 1,000 sen</p>
             <p>✅ 250 sen = RM2.50</p>
           </div>
-        </div>
+        </article>
 
-        <div class="rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 p-5">
-          <div class="text-2xl mb-2">🧠</div>
-          <h3 class="font-extrabold text-sm text-emerald-950 dark:text-emerald-200" data-ms="Ingat Peraturan Ini!" data-en="Remember These Rules!">
-            Ingat Peraturan Ini!
-          </h3>
-          <div class="mt-3 space-y-2 text-sm text-slate-800 dark:text-slate-300">
+        <article class="rounded-2xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/30 p-5">
+          <div class="flex items-center gap-3">
+            <span class="grid place-items-center w-11 h-11 rounded-xl bg-white dark:bg-slate-800 text-xl">🧠</span>
+            <h3 class="font-extrabold text-emerald-900 dark:text-emerald-200" data-ms="Ingat Peraturan Ini!" data-en="Remember These Rules!">
+              Ingat Peraturan Ini!
+            </h3>
+          </div>
+          <div class="mt-4 space-y-2 text-sm text-emerald-900 dark:text-emerald-100 leading-relaxed">
             <p data-ms="✅ 30 sen = 20 sen + 10 sen." data-en="✅ 30 cents = 20 cents + 10 cents.">✅ 30 sen = 20 sen + 10 sen.</p>
             <p data-ms="✅ 70 sen = 50 sen + 20 sen." data-en="✅ 70 cents = 50 cents + 20 cents.">✅ 70 sen = 50 sen + 20 sen.</p>
             <p data-ms="✅ RM3.45 = 3 ringgit 45 sen." data-en="✅ RM3.45 = 3 ringgit 45 cents.">✅ RM3.45 = 3 ringgit 45 sen.</p>
             <p data-ms="✅ Dua tempat perpuluhan mewakili sen." data-en="✅ Two decimal places represent cents.">✅ Dua tempat perpuluhan mewakili sen.</p>
           </div>
-        </div>
+        </article>
       </div>
     </section>
 
     <!-- CONVERTER -->
-    <section id="penukaran" class="glass-card p-5 sm:p-7 space-y-5 rounded-3xl shadow-sm">
+    <section id="penukaran" class="glass-card p-5 sm:p-7 space-y-5">
       <div>
-        <p class="text-xs font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400" data-ms="Modul 02" data-en="Module 02">
-          Modul 02
+        <p class="text-xs font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-300" data-ms="MODUL 02" data-en="MODULE 02">
+          MODUL 02
         </p>
-        <h2 class="section-title text-xl font-black text-slate-900 dark:text-white mt-1" data-ms="Penukar Ringgit dan Sen" data-en="Ringgit & Cents Converter">Penukar Ringgit dan Sen</h2>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1" data-ms="Masukkan nilai untuk melihat penukarannya secara automatik." data-en="Enter values to see automatic real-time conversion.">
+        <h2 class="section-title mt-1" data-ms="Penukar Ringgit dan Sen" data-en="Ringgit & Cents Converter">
+          Penukar Ringgit dan Sen
+        </h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-2"
+           data-ms="Masukkan nilai untuk melihat penukarannya secara automatik."
+           data-en="Enter values to see automatic real-time conversion.">
           Masukkan nilai untuk melihat penukarannya secara automatik.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-700 p-5 bg-white dark:bg-slate-800/80">
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-700 p-5">
           <div class="flex items-center gap-3 mb-4">
-            <span class="grid place-items-center w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-xl">💵</span>
+            <span class="grid place-items-center w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-xl">💵</span>
             <div>
-              <h3 class="font-extrabold text-slate-900 dark:text-white" data-ms="Ringgit → Sen" data-en="Ringgit → Cents">Ringgit → Sen</h3>
+              <h3 class="font-extrabold" data-ms="Ringgit → Sen" data-en="Ringgit → Cents">Ringgit → Sen</h3>
               <p class="text-xs text-slate-500 dark:text-slate-400" data-ms="Darab dengan 100" data-en="Multiply by 100">Darab dengan 100</p>
             </div>
           </div>
-          <label for="ringgit-input" class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2" data-ms="Masukkan nilai ringgit (RM)" data-en="Enter ringgit value (RM)">
+          <label for="ringgit-input" class="block text-sm font-bold mb-2" data-ms="Masukkan nilai ringgit (RM)" data-en="Enter ringgit value (RM)">
             Masukkan nilai ringgit (RM)
           </label>
           <input
             id="ringgit-input"
-            class="field w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 font-bold"
+            class="field"
             type="number"
             min="0"
             max="100000000"
@@ -341,31 +379,31 @@
             value="2.50"
             placeholder="Contoh: 2.50"
           />
-          <div class="mt-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 p-4 border border-indigo-100 dark:border-indigo-900">
+          <div class="mt-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 p-4">
             <p class="text-xs font-bold text-indigo-700 dark:text-indigo-300" data-ms="Hasil penukaran" data-en="Converted result">Hasil penukaran</p>
             <p id="sen-result" aria-live="polite" class="text-2xl font-black text-indigo-700 dark:text-indigo-200 mt-1">
               250 sen
             </p>
-            <p id="sen-formula" class="text-xs text-slate-500 dark:text-slate-400 mt-2 font-medium">
+            <p id="sen-formula" class="text-xs text-slate-600 dark:text-slate-300 mt-2">
               RM2.50 × 100 = 250 sen
             </p>
           </div>
         </div>
 
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-700 p-5 bg-white dark:bg-slate-800/80">
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-700 p-5">
           <div class="flex items-center gap-3 mb-4">
-            <span class="grid place-items-center w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950 text-xl">🪙</span>
+            <span class="grid place-items-center w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/30 text-xl">🪙</span>
             <div>
-              <h3 class="font-extrabold text-slate-900 dark:text-white" data-ms="Sen → Ringgit" data-en="Cents → Ringgit">Sen → Ringgit</h3>
+              <h3 class="font-extrabold" data-ms="Sen → Ringgit" data-en="Cents → Ringgit">Sen → Ringgit</h3>
               <p class="text-xs text-slate-500 dark:text-slate-400" data-ms="Bahagi dengan 100" data-en="Divide by 100">Bahagi dengan 100</p>
             </div>
           </div>
-          <label for="sen-input" class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2" data-ms="Masukkan nilai sen" data-en="Enter cents value">
+          <label for="sen-input" class="block text-sm font-bold mb-2" data-ms="Masukkan nilai sen" data-en="Enter cents value">
             Masukkan nilai sen
           </label>
           <input
             id="sen-input"
-            class="field w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 font-bold"
+            class="field"
             type="number"
             min="0"
             max="10000000000"
@@ -373,12 +411,12 @@
             value="375"
             placeholder="Contoh: 375"
           />
-          <div class="mt-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 p-4 border border-amber-100 dark:border-amber-900">
-            <p class="text-xs font-bold text-amber-700 dark:text-amber-300" data-ms="Hasil penukaran" data-en="Converted result">Hasil penukaran</p>
-            <p id="ringgit-result" aria-live="polite" class="text-2xl font-black text-amber-800 dark:text-amber-200 mt-1">
+          <div class="mt-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 p-4">
+            <p class="text-xs font-bold text-amber-900 dark:text-amber-200" data-ms="Hasil penukaran" data-en="Converted result">Hasil penukaran</p>
+            <p id="ringgit-result" aria-live="polite" class="text-2xl font-black text-amber-900 dark:text-amber-100 mt-1">
               RM3.75
             </p>
-            <p id="ringgit-formula" class="text-xs text-slate-500 dark:text-slate-400 mt-2 font-medium">
+            <p id="ringgit-formula" class="text-xs text-slate-600 dark:text-slate-300 mt-2">
               375 sen ÷ 100 = RM3.75
             </p>
           </div>
@@ -387,30 +425,38 @@
     </section>
 
     <!-- OPERATIONS -->
-    <section id="operasi" class="glass-card p-5 sm:p-7 space-y-5 rounded-3xl shadow-sm">
+    <section id="operasi" class="glass-card p-5 sm:p-7 space-y-5">
       <div>
-        <p class="text-xs font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400" data-ms="Modul 03" data-en="Module 03">
-          Modul 03
+        <p class="text-xs font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-300" data-ms="MODUL 03" data-en="MODULE 03">
+          MODUL 03
         </p>
-        <h2 class="section-title text-xl font-black text-slate-900 dark:text-white mt-1" data-ms="Cara Mengira Wang" data-en="How to Calculate Money">Cara Mengira Wang</h2>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1" data-ms="Ikuti langkah ini sebelum menyelesaikan soalan tambah atau tolak wang." data-en="Follow these steps before solving money addition or subtraction.">
+        <h2 class="section-title mt-1" data-ms="Cara Mengira Wang" data-en="How to Calculate Money">
+          Cara Mengira Wang
+        </h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-2"
+           data-ms="Ikuti langkah ini sebelum menyelesaikan soalan tambah atau tolak wang."
+           data-en="Follow these steps before solving money addition or subtraction.">
           Ikuti langkah ini sebelum menyelesaikan soalan tambah atau tolak wang.
         </p>
       </div>
 
-      <div class="space-y-4">
+      <div class="space-y-5">
         <div class="flex gap-4 items-start">
-          <div class="step-number bg-indigo-600 text-white rounded-xl w-8 h-8 grid place-items-center font-black text-sm">1</div>
+          <div class="step-number">1</div>
           <div class="flex-1">
-            <h3 class="font-extrabold text-sm text-slate-900 dark:text-white" data-ms="Susun titik perpuluhan" data-en="Align decimal points">Susun titik perpuluhan</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1" data-ms="Pastikan titik perpuluhan dalam semua nilai wang berada pada kedudukan yang sama." data-en="Ensure decimal points are lined up in straight columns.">
+            <h3 class="font-extrabold text-sm" data-ms="Susun titik perpuluhan" data-en="Align decimal points">
+              Susun titik perpuluhan
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1"
+               data-ms="Pastikan titik perpuluhan dalam semua nilai wang berada pada kedudukan yang sama."
+               data-en="Ensure decimal points are lined up in straight columns.">
               Pastikan titik perpuluhan dalam semua nilai wang berada pada kedudukan yang sama.
             </p>
-            <div class="mt-3 rounded-2xl bg-slate-50 dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800">
-              <p class="font-mono text-sm sm:text-base leading-relaxed">
-                <span class="block text-slate-800 dark:text-slate-200">RM 12.50</span>
-                <span class="block text-slate-800 dark:text-slate-200">RM  3.25</span>
-                <span class="block border-t-2 border-slate-300 dark:border-slate-600 pt-2 mt-2 font-black text-indigo-600 dark:text-indigo-400">
+            <div class="mt-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 p-4">
+              <p class="font-mono text-lg sm:text-xl leading-relaxed">
+                <span class="block">RM 12.50</span>
+                <span class="block">RM  3.25</span>
+                <span class="block border-t-2 border-slate-300 dark:border-slate-600 pt-2 mt-2 font-bold text-indigo-700 dark:text-indigo-300">
                   RM 15.75
                 </span>
               </p>
@@ -419,27 +465,39 @@
         </div>
 
         <div class="flex gap-4 items-start">
-          <div class="step-number bg-indigo-600 text-white rounded-xl w-8 h-8 grid place-items-center font-black text-sm">2</div>
+          <div class="step-number">2</div>
           <div class="flex-1">
-            <h3 class="font-extrabold text-sm text-slate-900 dark:text-white" data-ms="Operasi tambah wang" data-en="Money addition">Operasi tambah wang</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1" data-ms="Tambahkan nilai ringgit dan sen mengikut lajur yang betul." data-en="Add ringgit and cents numbers in their correct columns.">
+            <h3 class="font-extrabold text-sm" data-ms="Operasi tambah wang" data-en="Money addition">
+              Operasi tambah wang
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1"
+               data-ms="Tambahkan nilai ringgit dan sen mengikut lajur yang betul."
+               data-en="Add ringgit and cents numbers in their correct columns.">
               Tambahkan nilai ringgit dan sen mengikut lajur yang betul.
             </p>
-            <div class="mt-3 rounded-2xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/30 p-4 font-mono text-sm text-emerald-900 dark:text-emerald-200">
-              RM 8.40 + RM 2.30 = <strong>RM 10.70</strong>
+            <div class="mt-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 p-4">
+              <p class="font-mono text-lg sm:text-xl font-bold text-emerald-800 dark:text-emerald-200">
+                RM 8.40 + RM 2.30 = RM 10.70
+              </p>
             </div>
           </div>
         </div>
 
         <div class="flex gap-4 items-start">
-          <div class="step-number bg-indigo-600 text-white rounded-xl w-8 h-8 grid place-items-center font-black text-sm">3</div>
+          <div class="step-number">3</div>
           <div class="flex-1">
-            <h3 class="font-extrabold text-sm text-slate-900 dark:text-white" data-ms="Operasi tolak wang dan baki" data-en="Money subtraction and change">Operasi tolak wang dan baki</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1" data-ms="Tolakkan harga barang daripada jumlah wang yang dibayar untuk mendapatkan baki." data-en="Subtract item price from paid amount to calculate change.">
+            <h3 class="font-extrabold text-sm" data-ms="Operasi tolak wang dan baki" data-en="Money subtraction and change">
+              Operasi tolak wang dan baki
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1"
+               data-ms="Tolakkan harga barang daripada jumlah wang yang dibayar untuk mendapatkan baki."
+               data-en="Subtract item price from paid amount to calculate change.">
               Tolakkan harga barang daripada jumlah wang yang dibayar untuk mendapatkan baki.
             </p>
-            <div class="mt-3 rounded-2xl border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/30 p-4 font-mono text-sm text-amber-900 dark:text-amber-200">
-              RM 20.00 − RM 7.50 = <strong>RM 12.50</strong>
+            <div class="mt-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 p-4">
+              <p class="font-mono text-lg sm:text-xl font-bold text-amber-800 dark:text-amber-200">
+                RM 20.00 − RM 7.50 = RM 12.50
+              </p>
             </div>
           </div>
         </div>
@@ -447,14 +505,18 @@
     </section>
 
     <!-- INTERACTIVE QUIZ -->
-    <section id="kuiz" class="glass-card p-5 sm:p-7 space-y-5 rounded-3xl shadow-sm">
+    <section id="kuiz" class="glass-card p-5 sm:p-7 space-y-5">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <p class="text-xs font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400" data-ms="Modul 04" data-en="Module 04">
-            Modul 04
+          <p class="text-xs font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-300" data-ms="MODUL 04" data-en="MODULE 04">
+            MODUL 04
           </p>
-          <h2 class="section-title text-xl font-black text-slate-900 dark:text-white mt-1" data-ms="Cabaran Mini MathBuddy 🎯" data-en="MathBuddy Mini Challenge 🎯">Cabaran Mini MathBuddy 🎯</h2>
-          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1" data-ms="Jawab soalan wang untuk menguji kefahaman anda." data-en="Answer currency questions to test your skills.">
+          <h2 class="section-title mt-1" data-ms="🎯 Cabaran Mini MathBuddy" data-en="🎯 MathBuddy Mini Challenge">
+            🎯 Cabaran Mini MathBuddy
+          </h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-2"
+             data-ms="Jawab soalan wang untuk menguji kefahaman anda."
+             data-en="Answer currency questions to test your skills.">
             Jawab soalan wang untuk menguji kefahaman anda.
           </p>
         </div>
@@ -462,36 +524,40 @@
       </div>
 
       <div class="grid grid-cols-3 gap-3">
-        <div class="rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 p-3 text-center border border-indigo-100 dark:border-indigo-900">
+        <div class="rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 p-3 text-center">
           <p class="text-xs font-bold text-indigo-600 dark:text-indigo-300" data-ms="Soalan" data-en="Question">Soalan</p>
-          <p id="quiz-count" class="text-xl font-black text-indigo-950 dark:text-indigo-200 mt-1">1</p>
+          <p id="quiz-count" class="text-xl font-black mt-1">1</p>
         </div>
-        <div class="rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 p-3 text-center border border-emerald-100 dark:border-emerald-900">
+        <div class="rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 p-3 text-center">
           <p class="text-xs font-bold text-emerald-700 dark:text-emerald-300" data-ms="Betul" data-en="Correct">Betul</p>
-          <p id="quiz-correct" class="text-xl font-black text-emerald-950 dark:text-emerald-200 mt-1">0</p>
+          <p id="quiz-correct" class="text-xl font-black mt-1">0</p>
         </div>
-        <div class="rounded-2xl bg-amber-50 dark:bg-amber-950/40 p-3 text-center border border-amber-100 dark:border-amber-900">
+        <div class="rounded-2xl bg-amber-50 dark:bg-amber-950/40 p-3 text-center">
           <p class="text-xs font-bold text-amber-700 dark:text-amber-300" data-ms="Markah" data-en="Score">Markah</p>
-          <p id="quiz-score" class="text-xl font-black text-amber-950 dark:text-amber-200 mt-1">0%</p>
+          <p id="quiz-score" class="text-xl font-black mt-1">0%</p>
         </div>
       </div>
 
-      <div class="rounded-3xl border border-indigo-100 dark:border-indigo-900 bg-gradient-to-br from-indigo-50 to-violet-50 dark:from-indigo-950/50 dark:to-violet-950/30 p-5 sm:p-6 shadow-sm">
+      <div class="rounded-2xl border border-indigo-100 dark:border-indigo-900 bg-gradient-to-br from-indigo-50 to-violet-50 dark:from-indigo-950/50 dark:to-violet-950/30 p-5 sm:p-6">
         <div class="flex items-center justify-between gap-3">
-          <span id="quiz-type" class="text-[10px] font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
+          <span id="quiz-type" class="text-[10px] font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-300">
             OPERASI TAMBAH
           </span>
           <span class="text-xl">🧠</span>
         </div>
+
         <p id="quiz-question" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-4">
           RM 2.50 + RM 1.20 = ?
         </p>
-        <p id="quiz-instruction" class="text-sm text-slate-500 dark:text-slate-400 mt-3" data-ms="Masukkan jawapan dalam ringgit, contohnya 3.70." data-en="Enter answer in ringgit format, e.g., 3.70.">
+
+        <p id="quiz-instruction" class="text-sm text-slate-500 dark:text-slate-400 mt-3"
+           data-ms="Masukkan jawapan dalam ringgit, contohnya 3.70."
+           data-en="Enter answer in ringgit format, e.g., 3.70.">
           Masukkan jawapan dalam ringgit, contohnya 3.70.
         </p>
 
         <form id="quiz-form" class="mt-5 space-y-3">
-          <label for="quiz-answer" class="block text-sm font-bold text-slate-700 dark:text-slate-300" data-ms="Jawapan anda (RM)" data-en="Your answer (RM)">
+          <label for="quiz-answer" class="block text-sm font-bold mb-2" data-ms="Jawapan anda (RM)" data-en="Your answer (RM)">
             Jawapan anda (RM)
           </label>
           <div class="flex flex-col sm:flex-row gap-3">
@@ -504,27 +570,28 @@
                 min="0"
                 max="100000000"
                 required
-                class="field w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold"
+                class="field"
+                style="padding-left: 3rem;"
                 placeholder="3.70"
                 autocomplete="off"
               />
             </div>
-            <button type="submit" id="check-quiz-btn" class="primary-btn bg-indigo-600 hover:bg-indigo-700 text-white font-black px-6 py-3 rounded-xl shadow transition" data-ms="Semak Jawapan ✓" data-en="Check Answer ✓">
+            <button type="submit" id="check-quiz-btn" class="primary-btn w-full sm:w-auto" data-ms="Semak Jawapan ✓" data-en="Check Answer ✓">
               Semak Jawapan ✓
             </button>
           </div>
         </form>
 
-        <div id="quiz-feedback" class="hidden mt-4 feedback p-3 rounded-xl text-sm font-bold" role="status" aria-live="polite"></div>
+        <div id="quiz-feedback" class="hidden mt-4 feedback" role="status" aria-live="polite"></div>
 
         <div class="no-print mt-4 flex flex-wrap gap-3">
-          <button id="hint-quiz-btn" type="button" class="secondary-btn bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 px-4 py-2.5 rounded-xl text-xs font-bold transition" data-ms="💡 Petunjuk" data-en="💡 Hint">
+          <button id="hint-quiz-btn" type="button" class="secondary-btn" data-ms="💡 Petunjuk" data-en="💡 Hint">
             💡 Petunjuk
           </button>
-          <button id="next-quiz-btn" type="button" class="primary-btn bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition shadow" data-ms="Soalan Seterusnya →" data-en="Next Question →">
+          <button id="next-quiz-btn" type="button" class="primary-btn" data-ms="Soalan Seterusnya →" data-en="Next Question →">
             Soalan Seterusnya →
           </button>
-          <button id="reset-quiz-btn" type="button" class="rounded-xl border border-slate-300 dark:border-slate-600 px-4 py-2.5 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-700 transition" data-ms="↻ Mula Semula" data-en="↻ Restart">
+          <button id="reset-quiz-btn" type="button" class="rounded-xl border border-slate-300 dark:border-slate-600 px-4 py-3 text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-700 transition" data-ms="↻ Mula Semula" data-en="↻ Restart">
             ↻ Mula Semula
           </button>
         </div>
@@ -532,17 +599,22 @@
     </section>
 
     <!-- SCRATCHPAD -->
-    <section class="glass-card p-5 sm:p-7 space-y-4 rounded-3xl shadow-sm">
+    <section class="glass-card p-5 sm:p-7 space-y-4">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p class="text-xs font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400" data-ms="Ruang Kendiri" data-en="Personal Space">
-            Ruang Kendiri
+          <p class="text-xs font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-300" data-ms="RUANG KENDIRI" data-en="PERSONAL SPACE">
+            RUANG KENDIRI
           </p>
-          <h2 class="section-title text-xl font-black text-slate-900 dark:text-white mt-1" data-ms="Buku Catatan Matematik 📝" data-en="Mathematics Notebook 📝">Buku Catatan Matematik 📝</h2>
-          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1" data-ms="Catat langkah pengiraan atau contoh soalan anda di sini." data-en="Write down calculation steps or practice questions here.">
+          <h2 class="section-title mt-1" data-ms="📝 Buku Catatan Matematik" data-en="📝 Mathematics Notebook">
+            📝 Buku Catatan Matematik
+          </h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-2"
+             data-ms="Catat langkah pengiraan atau contoh soalan anda di sini."
+             data-en="Write down calculation steps or practice questions here.">
             Catat langkah pengiraan atau contoh soalan anda di sini.
           </p>
         </div>
+
         <span id="save-status" class="text-xs text-emerald-600 dark:text-emerald-400 font-bold" data-ms="✓ Simpanan automatik" data-en="✓ Auto-save">
           ✓ Simpanan automatik
         </span>
@@ -552,45 +624,57 @@
         id="scratchpad"
         rows="4"
         maxlength="10000"
-        class="field w-full p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs sm:text-sm font-mono resize-y"
+        class="field resize-y text-xs"
         placeholder="Contoh: RM5.00 + RM2.50 = RM7.50"></textarea>
 
       <div class="no-print flex flex-wrap items-center justify-between gap-3">
         <p class="text-xs text-slate-400" data-ms="Catatan disimpan dalam pelayar pada peranti ini." data-en="Notes are saved in your local browser storage.">
           Catatan disimpan dalam pelayar pada peranti ini.
         </p>
+
         <button
           id="clear-notes-btn"
           type="button"
-          class="rounded-xl border border-rose-200 dark:border-rose-900 px-4 py-2 text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition"
-          data-ms="🗑️ Padam Catatan" data-en="🗑️ Clear Notes"
-        >
+          class="rounded-xl border border-rose-200 dark:border-rose-900 px-4 py-2 text-xs font-bold text-rose-600 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition"
+          data-ms="🗑️ Padam Catatan"
+          data-en="🗑️ Clear Notes">
           🗑️ Padam Catatan
         </button>
       </div>
     </section>
 
-    <!-- FINISH CTA -->
-    <section class="no-print rounded-3xl bg-gradient-to-r from-indigo-600 to-violet-600 p-6 sm:p-8 text-white text-center shadow-lg">
+    <!-- PRACTICE CALL-TO-ACTION -->
+    <section class="no-print rounded-3xl bg-gradient-to-r from-indigo-600 to-violet-600 p-6 sm:p-8 text-white text-center">
       <div class="text-4xl">🚀</div>
-      <h2 class="text-2xl font-black mt-3 text-white" data-ms="Sudah Bersedia untuk Berlatih?" data-en="Ready to Practise?">Sudah Bersedia untuk Berlatih?</h2>
-      <p class="text-sm text-indigo-50 max-w-xl mx-auto mt-2 leading-relaxed font-semibold" data-ms="Gunakan pengetahuan yang anda pelajari untuk menyelesaikan cabaran wang bersama MathBuddy." data-en="Apply your knowledge to conquer currency quests in MathBuddy!">
+      <h2 class="text-2xl font-black mt-3" data-ms="Sudah Bersedia untuk Berlatih?" data-en="Ready to Practise?">
+        Sudah Bersedia untuk Berlatih?
+      </h2>
+      <p class="text-sm text-indigo-100 max-w-xl mx-auto mt-2 leading-relaxed"
+         data-ms="Gunakan pengetahuan yang anda pelajari untuk menyelesaikan cabaran wang bersama MathBuddy."
+         data-en="Apply your knowledge to conquer currency quests in MathBuddy!">
         Gunakan pengetahuan yang anda pelajari untuk menyelesaikan cabaran wang bersama MathBuddy.
       </p>
+
       <div class="mt-5 flex flex-col sm:flex-row justify-center gap-3">
-        <a href="wang.html" class="inline-flex justify-center rounded-xl bg-white text-indigo-700 px-6 py-3 font-extrabold text-sm hover:bg-indigo-50 shadow transition active:scale-95" data-ms="Mula Latihan Mata Wang →" data-en="Start Currency Practice →">
+        <a href="wang.html"
+           class="inline-flex justify-center rounded-xl bg-white text-indigo-700 px-6 py-3 font-extrabold text-sm hover:bg-indigo-50 shadow transition"
+           data-ms="Mula Latihan Mata Wang →"
+           data-en="Start Currency Practice →">
           Mula Latihan Mata Wang →
         </a>
-        <button onclick="window.print()" class="rounded-xl border border-white/30 bg-white/15 px-6 py-3 font-extrabold text-sm hover:bg-white/25 transition text-white active:scale-95" data-ms="🖨️ Cetak Nota" data-en="🖨️ Print Notes">
+
+        <button onclick="window.print()"
+                class="rounded-xl border border-white/30 bg-white/10 px-6 py-3 font-extrabold text-sm hover:bg-white/20 transition"
+                data-ms="🖨️ Cetak Nota"
+                data-en="🖨️ Print Notes">
           🖨️ Cetak Nota
         </button>
       </div>
     </section>
   </main>
-
-  <footer class="no-print text-center px-4 py-6 text-xs text-slate-500 dark:text-slate-400">
-    <p class="font-bold">MathBuddy · Belajar Matematik dengan Seronok 💜</p>
-    <p class="mt-1" data-ms="Nota pembelajaran mata wang untuk murid Tahun 4." data-en="Currency learning notes for Year 4 pupils.">Nota pembelajaran mata wang untuk murid Tahun 4.</p>
+  
+  <footer class="adventure-footer" data-i18n="footer_text">
+    MathBuddy: Media Pembelajaran Interaktif STEM (Matematik Tahun 4 KSSR)
   </footer>
 
   <script>
@@ -644,7 +728,7 @@
     senInput.addEventListener("input", updateSenToRinggit);
 
     // 3. Interactive Quiz
-    const quizState = { questionNumber: 1, correct: 0, answered: 0, current: null, answeredCurrent: false };
+    const quizState = { questionNumber: 1, correct: 0, answered: 0, current: null, answeredCurrent: false, feedback: null };
 
     function formatCurrency(sen) {
       return "RM " + (sen / 100).toFixed(2);
@@ -674,9 +758,12 @@
       }
 
       quizState.answeredCurrent = false;
+      quizState.feedback = null;
       renderQuizQuestion();
       document.getElementById("quiz-answer").value = "";
-      document.getElementById("quiz-feedback").className = "hidden mt-4 feedback p-3 rounded-xl text-sm font-bold";
+      const feedback = document.getElementById("quiz-feedback");
+      feedback.textContent = "";
+      feedback.className = "hidden mt-4 feedback";
     }
 
     function renderQuizQuestion() {
@@ -698,11 +785,9 @@
 
     function showQuizFeedback(ms, en, type) {
       const feedback = document.getElementById("quiz-feedback");
+      quizState.feedback = { ms, en, type };
       feedback.textContent = textFor(ms, en);
-      feedback.className = "mt-4 p-3 rounded-xl text-xs sm:text-sm font-bold " + 
-        (type === 'success' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-200 border border-emerald-300' :
-         type === 'error' ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-200 border border-rose-300' :
-         'bg-blue-100 text-blue-800 dark:bg-blue-950/70 dark:text-blue-200 border border-blue-300');
+      feedback.className = "mt-4 feedback " + type;
     }
 
     document.getElementById("quiz-form").addEventListener("submit", function (e) {
@@ -771,8 +856,8 @@
       localStorage.setItem(SCRATCHPAD_KEY, scratchpad.value);
       saveStatus.textContent = textFor("✓ Catatan disimpan", "✓ Notes saved");
       clearTimeout(scratchpad.timer);
-      scratchpad.timer = setTimeout(() => { 
-        saveStatus.textContent = textFor("✓ Simpanan automatik", "✓ Auto-save"); 
+      scratchpad.timer = setTimeout(() => {
+        saveStatus.textContent = textFor("✓ Simpanan automatik", "✓ Auto-save");
       }, 1500);
     });
 
@@ -789,6 +874,9 @@
       renderQuizQuestion();
       updateRinggitToSen();
       updateSenToRinggit();
+      if (quizState.feedback) {
+        showQuizFeedback(quizState.feedback.ms, quizState.feedback.en, quizState.feedback.type);
+      }
     };
 
     // Rekod pembacaan nota untuk unlock pencapaian "Ulat Buku"
