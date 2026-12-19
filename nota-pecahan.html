@@ -1081,9 +1081,7 @@
       }
     });
 
-    localStorage.setItem("MATH_NOTES_FRACTION_OPENED", "true");
     localStorage.setItem("MATH_READ_NOTES", "true");
-
     if (window.Gamification) Gamification.reportQuestProgress("read_note", 1);
     loadPad();
     generateQuestion();
